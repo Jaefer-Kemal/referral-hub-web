@@ -66,6 +66,21 @@ const RESEND_COOLDOWN_SECONDS = 60;
 const SMS_OTP_AVAILABLE =
   process.env.NEXT_PUBLIC_SMS_OTP_ENABLED === "true";
 
+// Public read-only demo: one-click sign-in as each role, using the sample
+// accounts from the back end's seeder. The back end must run with
+// DEMO_READ_ONLY=true so nothing can be changed.
+const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "";
+const DEMO_ACCOUNTS = [
+  { role: "Referring doctor", email: "doctor.ta@hospital.et", note: "Creates referrals" },
+  { role: "Liaison officer", email: "liaison.ta@hospital.et", note: "Checks and forwards them" },
+  { role: "Receiving specialist", email: "specialist.ta@hospital.et", note: "Accepts, with the AI urgency score" },
+  { role: "Receptionist", email: "reception.ta@hospital.et", note: "Schedules arrivals" },
+  { role: "Department head", email: "depthead.ta@hospital.et", note: "Watches the queue" },
+  { role: "Hospital admin", email: "admin.ta@hospital.et", note: "Manages staff" },
+  { role: "Ministry analyst", email: "analyst@moh.gov.et", note: "Sees national reports" },
+];
+
 // ─── Schemas ───────────────────────────────────────────────────────────────
 
 const loginSchema = z.object({
@@ -178,7 +193,7 @@ const Login = () => {
             © 2026 Hospital Referral Hub — Ethiopia
           </p>
           <p className="text-xs text-muted-foreground">
-            Ministry of Health Digital Health Initiative
+            A university capstone project. Not affiliated with the Ministry of Health.
           </p>
         </div>
       </footer>
@@ -259,6 +274,35 @@ function CredentialsForm({
           Sign in to access the referral system
         </p>
       </div>
+
+      {DEMO_MODE && DEMO_PASSWORD && (
+        <div className="rounded-lg border border-border bg-muted/40 p-4 space-y-3">
+          <div>
+            <p className="font-semibold text-foreground">Try the demo</p>
+            <p className="text-sm text-muted-foreground">
+              Sign in as any role with sample data. Nothing can be changed, and every patient is fictional.
+            </p>
+          </div>
+          <div className="grid gap-2">
+            {DEMO_ACCOUNTS.map((account) => (
+              <button
+                key={account.email}
+                type="button"
+                disabled={isLoading}
+                onClick={() => {
+                  form.setValue("email", account.email);
+                  form.setValue("password", DEMO_PASSWORD);
+                  form.handleSubmit(onSubmit)();
+                }}
+                className="flex items-center justify-between gap-3 rounded-md border border-border bg-background px-3 py-2 text-left hover:border-foreground/40 transition-colors disabled:opacity-60"
+              >
+                <span className="font-medium text-foreground">{account.role}</span>
+                <span className="text-xs text-muted-foreground">{account.note}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
