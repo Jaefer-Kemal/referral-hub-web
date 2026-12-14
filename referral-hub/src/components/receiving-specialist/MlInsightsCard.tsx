@@ -213,9 +213,14 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
     referral.ml_severity_tier,
   ]);
 
-  const explanationItems = collectExplanationItems(referral, prediction);
   const modelVersion =
     prediction?.model_version ?? referral.ml_model_version ?? "—";
+  // The public demo doesn't run the AI model; a rule-based stand-in on the API
+  // produces sample scores marked with a "demo-sample" model version.
+  const isDemoSample = String(modelVersion).startsWith("demo-sample");
+  const explanationItems = collectExplanationItems(referral, prediction).filter(
+    (item) => !(isDemoSample && item.startsWith("Sample score")),
+  );
 
   const handleRerun = async () => {
     try {
@@ -270,12 +275,19 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
             variant="secondary"
             className="border-0 bg-blue-500/30 text-[10px] uppercase tracking-wider text-white hover:bg-blue-500/30"
           >
-            {modelVersion}
+            {isDemoSample ? "Sample score" : modelVersion}
           </Badge>
         ) : null}
       </div>
 
       <CardContent className="space-y-4 p-5">
+        {isDemoSample && !isManualOverride ? (
+          <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            This demo doesn&apos;t run the AI model. The score below is a sample
+            from a simple rule based on the vitals and the doctor&apos;s
+            condition label, so you can see how the feature works.
+          </p>
+        ) : null}
         {showAnalyzing ? (
           <div className="flex flex-col items-center justify-center gap-3 py-8 text-center">
             <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
@@ -464,7 +476,9 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
 
         {mlStatus === "SUCCESS" || mlStatus === "FAILED" || showAnalyzing ? (
           <p className="text-center text-[11px] font-medium italic text-slate-500">
-            AI-generated suggestion. Please verify clinically.
+            {isDemoSample
+              ? "Sample score for the demo. Not for clinical use."
+              : "AI-generated suggestion. Please verify clinically."}
           </p>
         ) : null}
 

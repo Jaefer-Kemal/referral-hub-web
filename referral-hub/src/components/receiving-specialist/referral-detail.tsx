@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { IS_DEMO } from "@/lib/demo";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -181,7 +182,8 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
         toast.success("Referral marked as read.");
       }
     } catch (error) {
-      lastReadKeyRef.current = null;
+      // Keep lastReadKeyRef set: clearing it made the effect below retry
+      // forever, with a new error toast each time.
       toast.error(getApiErrorMessage(error, "Failed to mark referral as read."));
     }
   };
@@ -189,6 +191,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
   useEffect(() => {
     const status = referral?.status;
     if (
+      !IS_DEMO &&
       (status === "FORWARDED" || status === "REDIRECTED") &&
       lastReadKeyRef.current !== `${referralId}:${status}` &&
       !isMarkingRead
@@ -803,7 +806,16 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
               </div>
             </CardHeader>
             <CardContent className="p-5 space-y-5">
-              {isPendingSpecialistRead && (
+              {isPendingSpecialistRead && IS_DEMO && (
+                <p className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                  In the live system, opening a referral starts the
+                  specialist&apos;s review and shows Accept, Reject and Redirect
+                  here. This demo is read-only, so the review isn&apos;t
+                  started.
+                </p>
+              )}
+
+              {isPendingSpecialistRead && !IS_DEMO && (
                 <div className="flex flex-col items-center justify-center py-8 space-y-3">
                   <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
                   <p className="text-sm font-medium text-blue-600 animate-pulse">

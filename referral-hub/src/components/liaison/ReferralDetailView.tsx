@@ -1,4 +1,5 @@
 "use client";
+import { IS_DEMO } from "@/lib/demo";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -148,7 +149,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
   const hasReadRef = useRef(false);
 
   useEffect(() => {
-    if (referral && !hasReadRef.current) {
+    if (referral && !hasReadRef.current && !IS_DEMO) {
       hasReadRef.current = true;
       readReferral(referral_id).catch((err) =>
         console.error("Failed to mark as read", err),
