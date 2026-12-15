@@ -181,7 +181,7 @@ export function CapacityCalendar({
         {WEEKDAY_LABELS.map((d) => (
           <div
             key={d}
-            className="text-center text-[10px] font-semibold uppercase tracking-wider text-muted-foreground py-1"
+            className="text-center text-xs font-semibold text-muted-foreground py-1"
           >
             {d}
           </div>

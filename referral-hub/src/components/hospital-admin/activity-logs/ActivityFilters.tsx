@@ -44,7 +44,7 @@ export const ActivityFilters = ({
     <div className="flex flex-col gap-4 mb-6">
       <div className="flex flex-wrap items-end gap-3">
         <div className="space-y-1">
-          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <label className="text-xs font-bold text-slate-400">
             Action type (API)
           </label>
           <Input
@@ -55,7 +55,7 @@ export const ActivityFilters = ({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <label className="text-xs font-bold text-slate-400">
             Start date
           </label>
           <Input
@@ -66,7 +66,7 @@ export const ActivityFilters = ({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <label className="text-xs font-bold text-slate-400">
             End date
           </label>
           <Input

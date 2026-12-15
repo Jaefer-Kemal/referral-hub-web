@@ -234,7 +234,7 @@ export function SystemAdminUserForm({
         <form className="space-y-6" onSubmit={handleSubmit}>
           {/* Identity */}
           <section className="space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-xs font-semibold text-muted-foreground">
               Identity
             </h3>
             <div className="grid gap-4 md:grid-cols-3">
@@ -318,7 +318,7 @@ export function SystemAdminUserForm({
 
           {/* Access & assignment */}
           <section className="space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-xs font-semibold text-muted-foreground">
               Access &amp; assignment
             </h3>
             <div className="grid gap-4 md:grid-cols-2">

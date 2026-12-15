@@ -289,7 +289,7 @@ export function IcdCodePicker({
                             {item.code}
                           </span>
                           {item.category && (
-                            <span className="text-[9px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-semibold">
+                            <span className="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground font-semibold">
                               {item.category}
                             </span>
                           )}

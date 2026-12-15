@@ -365,7 +365,7 @@ function CredentialsForm({
 
           {SMS_OTP_AVAILABLE && (
             <div className="space-y-2">
-              <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <Label className="text-xs font-semibold text-muted-foreground">
                 Send verification code via
               </Label>
               <div className="grid grid-cols-2 gap-2">

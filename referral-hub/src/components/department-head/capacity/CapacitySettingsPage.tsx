@@ -69,7 +69,7 @@ function NumberStepper({
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div className="text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+        <p className="text-[11px] font-semibold text-muted-foreground">
           {label}
         </p>
 

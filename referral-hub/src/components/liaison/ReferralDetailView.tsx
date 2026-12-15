@@ -15,8 +15,6 @@ import {
   User,
   Stethoscope,
   CheckSquare,
-  CheckCircle2,
-  Undo2,
   XCircle,
   History,
   PlusCircle,
@@ -58,6 +56,7 @@ import {
 import type { LiaisonReviewChecklist } from "@/types/liaison";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/apiError";
+import { StatusBadge, UrgencyBadge } from "@/components/StatusBadge";
 
 interface ReferralDetailViewProps {
   referral_id: string;
@@ -76,7 +75,7 @@ function formatDateTime(value: string | null | undefined) {
   if (!value) return "Not recorded";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Not recorded";
-  return date.toLocaleString();
+  return date.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 function formatBytes(bytes: number | null | undefined) {
@@ -323,22 +322,22 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
     await handleReturnToDoctor();
   };
 
+  // Where the referral is on its way: 0 created, 1 liaison review,
+  // 2 receiving hospital deciding, 3 scheduled.
+  const stage = (() => {
+    const st = String(effectiveStatus ?? "").toUpperCase();
+    if (["SCHEDULED", "COMPLETED", "ARRIVED", "ADMITTED"].includes(st)) return 4;
+    if (["ACCEPTED", "REDIRECTED"].includes(st)) return 3;
+    if (["FORWARDED", "UNDER_SPECIALIST_REVIEW", "REJECTED_BY_SPECIALIST", "REJECTED_AFTER_SEND"].includes(st)) return 2;
+    return 1;
+  })();
   const steps = [
-    { label: "Created", icon: Check, active: true, completed: true },
-    {
-      label: "Liaison Review",
-      icon: MessageSquare,
-      active: true,
-      completed: false,
-    },
-    {
-      label: "Receiver Acceptance",
-      icon: Building,
-      active: false,
-      completed: false,
-    },
-    { label: "Scheduled", icon: CalendarDays, active: false, completed: false },
-  ];
+    { label: "Created", icon: Check },
+    { label: "Liaison review", icon: MessageSquare },
+    { label: "Hospital decision", icon: Building },
+    { label: "Scheduled", icon: CalendarDays },
+  ].map((step, idx) => ({ ...step, completed: idx < stage, active: idx === stage }));
+  const progressRight = `${10 + (1 - Math.min(stage, 3) / 3) * 80}%`;
 
   return (
     <div className="p-4 mx-auto space-y-6 bg-background min-h-screen">
@@ -356,32 +355,12 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
       <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b pb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <Badge
-              variant="outline"
-              className="text-primary border-primary/20 bg-primary/10 font-semibold uppercase"
-            >
-              Liaison Officer Review
-            </Badge>
-            <Badge
-              variant="outline"
-              className="uppercase font-semibold text-xs border-border"
-            >
-              Priority:{" "}
-              {referral.severity
-                ? Number(referral.severity) > 70
-                  ? "Critical"
-                  : "Standard"
-                : "N/A"}
-            </Badge>
-            {referral.status === "ACCEPTED" && (
-              <Badge className="bg-emerald-500 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-700 uppercase font-semibold text-xs">
-                Accepted
-              </Badge>
-            )}
+            <StatusBadge status={effectiveStatus} />
+            {referral.condition_at_referral ? <UrgencyBadge level={String(referral.condition_at_referral)} /> : null}
             {referral.status === "REJECTED" && (
               <Badge
                 variant="destructive"
-                className="uppercase font-semibold text-xs"
+                className="font-semibold text-xs"
               >
                 Rejected
               </Badge>
@@ -390,19 +369,19 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
               referral.status === "SUBMITTED") && (
               <Badge
                 variant="secondary"
-                className="bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200 hover:bg-amber-200 uppercase font-semibold text-xs"
+                className="bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200 hover:bg-amber-200 font-semibold text-xs"
               >
                 {referral.status}
               </Badge>
             )}
             {referral.status === "COMPLETED" && (
-              <Badge className="bg-primary hover:bg-primary/90 uppercase font-semibold text-xs">
+              <Badge className="bg-primary hover:bg-primary/90 font-semibold text-xs">
                 Completed
               </Badge>
             )}
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">
-            Referral
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            {[referral.patient?.first_name, referral.patient?.last_name].filter(Boolean).join(" ") || "Referral"}
           </h1>
           <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
             <DoctorIcon className="h-4 w-4" />
@@ -453,14 +432,14 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
           <CardContent className="flex items-center gap-3 p-4">
             <BrainCircuit className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[10px] uppercase font-bold text-muted-foreground">
-                Triage / ML
+              <p className="text-xs font-bold text-muted-foreground">
+                AI urgency score
               </p>
               <p className="text-sm font-semibold">
-                {humanize(referral.triage_status)} · {humanize(referral.ml_status)}
+                {referral.ml_severity_score != null ? Math.round(Number(referral.ml_severity_score)) : "Not scored yet"}
               </p>
               <p className="text-[11px] text-muted-foreground">
-                Retry {referral.ml_retry_count ?? 0}, Weight {referral.waiting_hours_weight ?? 0}
+                Shown to the receiving specialist
               </p>
             </div>
           </CardContent>
@@ -469,12 +448,12 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
           <CardContent className="flex items-center gap-3 p-4">
             <Building className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[10px] uppercase font-bold text-muted-foreground">
+              <p className="text-xs font-bold text-muted-foreground">
                 Receiving Hospital
               </p>
               <p className="text-sm font-semibold">{targetHospitalLabel}</p>
               <p className="text-[11px] text-muted-foreground">
-                Dept: {referral.target_dept_id}
+                {departments.find((d: { id: string; name?: string }) => d.id === referral.target_dept_id)?.name ?? "Department not set"}
               </p>
             </div>
           </CardContent>
@@ -483,8 +462,8 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
           <CardContent className="flex items-center gap-3 p-4">
             <Clock className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[10px] uppercase font-bold text-muted-foreground">
-                Last Updated
+              <p className="text-xs font-bold text-muted-foreground">
+                Last updated
               </p>
               <p className="text-sm font-semibold">{formatDateTime(referral.updated_at)}</p>
               <p className="text-[11px] text-muted-foreground">
@@ -497,14 +476,14 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
           <CardContent className="flex items-center gap-3 p-4">
             <ShieldCheck className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[10px] uppercase font-bold text-muted-foreground">
-                Record State
+              <p className="text-xs font-bold text-muted-foreground">
+                Attachments
               </p>
               <p className="text-sm font-semibold">
-                {referral.is_archived ? "Archived" : "Active"}
+                {attachments.length === 0 ? "None" : attachments.length}
               </p>
               <p className="text-[11px] text-muted-foreground">
-                Attachments: {attachments.length}
+                {referral.is_archived ? "Archived" : "Files sent with the referral"}
               </p>
             </div>
           </CardContent>
@@ -515,7 +494,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
       <div className="w-full py-6 px-4 bg-card rounded-lg border shadow-sm">
         <div className="flex items-center justify-between relative">
           <div className="absolute left-[10%] right-[10%] top-6 h-0.5 bg-muted -z-10" />
-          <div className="absolute left-[10%] right-[50%] top-6 h-0.5 bg-primary -z-10" />
+          <div className="absolute left-[10%] top-6 h-0.5 bg-primary -z-10" style={{ right: progressRight }} />
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
@@ -560,17 +539,11 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                 <User className="h-5 w-5 text-primary" />
                 <CardTitle className="text-lg">Patient Details</CardTitle>
               </div>
-              <Badge
-                variant="secondary"
-                className="bg-primary/10 text-primary hover:bg-primary/20 rounded-sm font-mono"
-              >
-                {referral.patient_id}
-              </Badge>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+                  <p className="text-xs font-bold text-muted-foreground">
                     Full Name
                   </p>
                   <p className="font-semibold text-foreground text-sm leading-snug">
@@ -578,20 +551,18 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+                  <p className="text-xs font-bold text-muted-foreground">
                     DOB / Sex
                   </p>
                   <p className="font-semibold text-foreground text-sm leading-snug">
                     {referral.patient?.date_of_birth
-                      ? new Date(
-                          referral.patient.date_of_birth,
-                        ).toLocaleDateString()
-                      : "N/A"}{" "}
-                    • {referral.patient?.sex}
+                      ? new Date(referral.patient.date_of_birth).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+                      : "Not recorded"}
+                    , {referral.patient?.sex === "female" ? "Female" : referral.patient?.sex === "male" ? "Male" : "Not recorded"}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+                  <p className="text-xs font-bold text-muted-foreground">
                     Contact
                   </p>
                   <p className="font-semibold text-primary text-sm leading-snug hover:underline cursor-pointer">
@@ -599,7 +570,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+                  <p className="text-xs font-bold text-muted-foreground">
                     SMS Consent
                   </p>
                   <p className="font-semibold text-foreground text-sm leading-snug">
@@ -607,7 +578,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+                  <p className="text-xs font-bold text-muted-foreground">
                     National ID
                   </p>
                   <p className="font-semibold text-foreground text-sm leading-snug">
@@ -625,7 +596,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-7 gap-4">
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       BP
                     </p>
                     <p className="font-semibold text-sm">
@@ -633,7 +604,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </p>
                   </div>
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       HR
                     </p>
                     <p className="font-semibold text-sm">
@@ -641,7 +612,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </p>
                   </div>
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       Temp
                     </p>
                     <p className="font-semibold text-sm">
@@ -649,7 +620,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </p>
                   </div>
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       Resp
                     </p>
                     <p className="font-semibold text-sm">
@@ -657,7 +628,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </p>
                   </div>
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       SpO2
                     </p>
                     <p className="font-semibold text-sm">
@@ -665,7 +636,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </p>
                   </div>
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       GCS
                     </p>
                     <p className="font-semibold text-sm">
@@ -673,7 +644,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </p>
                   </div>
                   <div className="bg-muted/30 p-3 rounded-md border text-center">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       Recorded
                     </p>
                     <p className="font-semibold text-xs">
@@ -695,7 +666,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="bg-primary/5 rounded-md p-4 border border-primary/10">
-                <p className="text-[10px] uppercase font-bold text-primary tracking-wider mb-1">
+                <p className="text-xs font-bold text-primary mb-1">
                   Primary Diagnosis
                 </p>
                 <p className="font-bold text-foreground text-sm mb-4">
@@ -704,7 +675,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     "N/A"}
                 </p>
 
-                <p className="text-[10px] uppercase font-bold text-primary tracking-wider mb-1">
+                <p className="text-xs font-bold text-primary mb-1">
                   Reason for Referral
                 </p>
                 <p className="font-semibold text-foreground text-sm leading-relaxed">
@@ -811,7 +782,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                   ],
                 ].map(([label, value]) => (
                   <div key={label} className="rounded-md border bg-muted/20 p-3">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
+                    <p className="text-xs font-bold text-muted-foreground mb-1">
                       {label}
                     </p>
                     <p className="text-sm font-semibold text-foreground">
@@ -931,13 +902,13 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
           <Card className="shadow-sm border bg-primary/5 overflow-hidden">
             <div className="h-1 bg-primary w-full" />
             <CardContent className="pt-5 pb-5">
-              <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-3 flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-primary mb-3 flex items-center gap-1.5">
                 <Building className="w-3.5 h-3.5" /> Assigned From
               </p>
               <div className="space-y-3">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground w-16">
+                    <p className="text-xs font-bold text-muted-foreground w-16">
                       Hospital
                     </p>
                     <Popover>
@@ -957,7 +928,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </Popover>
                   </div>
                   <div className="flex items-center gap-2">
-                    <p className="text-[10px] uppercase font-bold text-muted-foreground w-16">
+                    <p className="text-xs font-bold text-muted-foreground w-16">
                       Doctor
                     </p>
                     <Popover>
@@ -979,7 +950,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                 </div>
                 <div className="text-[10px] text-muted-foreground border-t pt-2.5 border-primary/20 flex items-center gap-2">
                   <Clock className="h-3 w-3" />
-                  Submitted on {new Date(referral.created_at).toLocaleString()}
+                  Submitted on {formatDateTime(referral.created_at)}
                 </div>
               </div>
             </CardContent>
@@ -1110,7 +1081,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                   </div>
                   <div>
                     <p className="text-[10px] text-muted-foreground font-semibold">
-                      {new Date(referral.created_at || "").toLocaleString()}
+                      {formatDateTime(referral.created_at)}
                     </p>
                     <p className="font-semibold text-sm text-foreground mt-0.5">
                       Referral Created
@@ -1144,7 +1115,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                       </div>
                       <div>
                         <p className="text-[10px] text-muted-foreground font-semibold">
-                          {new Date(comment.created_at).toLocaleString()}
+                          {formatDateTime(comment.created_at)}
                         </p>
                         <p className="font-semibold text-sm text-foreground mt-0.5">
                           Note Added

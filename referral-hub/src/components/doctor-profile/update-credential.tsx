@@ -20,7 +20,7 @@ const schema = z
       .string()
       .min(8, "New password must be at least 8 characters")
       .max(72, "Password is too long")
-      .regex(/[A-Z]/, "Must contain at least one uppercase letter")
+      .regex(/[A-Z]/, "Must contain at least one letter")
       .regex(/[a-z]/, "Must contain at least one lowercase letter")
       .regex(/[0-9]/, "Must contain at least one number"),
     confirm_password: z.string().min(1, "Please confirm your new password"),

@@ -141,7 +141,7 @@ function ConditionPill({ condition }: { condition?: Condition | '' | null }) {
   const cls = CONDITION_PILL[key] ?? CONDITION_PILL[''];
   return (
     <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
+      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${cls}`}
     >
       {key}
     </span>
@@ -174,7 +174,7 @@ function ReferralBadge({ status }: { status?: ReferralStatusEnum | string | null
     'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
   return (
     <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
+      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${cls}`}
     >
       {status}
     </span>
@@ -210,19 +210,19 @@ function BucketsChart({
         layout="vertical"
         margin={{ left: 0, right: 12, top: 0, bottom: 0 }}
       >
-        <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis type="number" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} />
+        <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="var(--border)" />
+        <XAxis type="number" tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }} />
         <YAxis
           type="category"
           dataKey="name"
           width={92}
-          tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+          tick={{ fontSize: 10, fill: 'var(--muted-foreground)' }}
         />
         <Tooltip
           contentStyle={{
             fontSize: 11,
-            background: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
+            background: 'var(--popover)',
+            border: '1px solid var(--border)',
             borderRadius: 6,
           }}
         />
@@ -468,7 +468,7 @@ export default function TriageQueuePage() {
         <CardContent className="p-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {/* Arrival status chips */}
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+            <span className="text-[11px] font-semibold text-muted-foreground mr-1">
               Arrival
             </span>
             {ARRIVAL_OPTIONS.map((opt) => {
@@ -694,7 +694,7 @@ export default function TriageQueuePage() {
                       ].map((h) => (
                         <th
                           key={h}
-                          className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap"
+                          className="px-4 py-3 text-left text-[11px] font-semibold text-muted-foreground whitespace-nowrap"
                         >
                           {h}
                         </th>

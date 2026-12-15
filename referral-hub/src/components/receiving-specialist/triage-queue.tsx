@@ -45,6 +45,8 @@ import type {
   TriageSortBy,
   TriageSortOrder,
 } from '@/types/specialist-triage';
+import { StatusBadge, UrgencyBadge } from "@/components/StatusBadge";
+import { formatDayTime, statusClasses } from "@/lib/referralStatus";
 
 // ─── Visual cookbook (matches §8.5 of FRONTEND_TRIAGE_QUEUE.md) ───────────────
 
@@ -128,44 +130,18 @@ function ScoreChip({ score }: { score: number }) {
   );
 }
 
-function ConditionPill({ condition }: { condition?: Condition | '' | null }) {
-  const key = (condition ?? '') as Condition | '';
-  if (!key) return <span className="text-muted-foreground text-xs">—</span>;
-  const cls = CONDITION_PILL[key] ?? CONDITION_PILL[''];
-  return (
-    <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
-    >
-      {key}
-    </span>
-  );
-}
 
 function ArrivalBadge({ status }: { status?: ArrivalStatus | string | null }) {
   const cfg = (status && ARRIVAL_BADGE[status as ArrivalStatus]) || ARRIVAL_FALLBACK;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${cfg.cls}`}
+      className={`inline-flex items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium ${statusClasses(status === 'PENDING' || status === 'SCHEDULED' ? 'EXPECTED' : status)}`}
     >
-      <span aria-hidden>{cfg.emoji}</span>
       {cfg.label}
     </span>
   );
 }
 
-function ReferralBadge({ status }: { status?: ReferralStatusEnum | string | null }) {
-  if (!status) return <span className="text-muted-foreground text-xs">—</span>;
-  const cls =
-    REFERRAL_BADGE[status as ReferralStatusEnum] ??
-    'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
-  return (
-    <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
-    >
-      {status}
-    </span>
-  );
-}
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -361,7 +337,7 @@ export function TriageQueue() {
       <Card className="border bg-card shadow-sm sticky top-2 z-10 backdrop-blur-sm">
         <CardContent className="p-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+            <span className="text-xs font-medium text-muted-foreground mr-1">
               Arrival
             </span>
             {ARRIVAL_OPTIONS.map((opt) => {
@@ -587,7 +563,7 @@ export function TriageQueue() {
                       ].map((h) => (
                         <th
                           key={h}
-                          className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap"
+                          className="px-4 py-3 text-left text-xs font-medium text-muted-foreground whitespace-nowrap"
                         >
                           {h}
                         </th>
@@ -667,21 +643,14 @@ function TriageRow({ patient }: { patient: TriageListItem }) {
         <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
           <Building2 className="h-3 w-3" />
           {patient.department_name || '—'}
-          {patient.queue_id ? (
-            <span
-              className="ml-2 cursor-help font-mono text-[10px] opacity-60"
-              title={`Audit ID: ${patient.queue_id}`}
-            >
-              #{patient.queue_id.slice(0, 6)}
-            </span>
-          ) : null}
+
         </div>
       </td>
       <td className="px-4 py-3.5">
-        <ConditionPill condition={patient.condition_at_referral} />
+        <UrgencyBadge level={patient.condition_at_referral} />
       </td>
       <td className="px-4 py-3.5">
-        <ReferralBadge status={patient.referral_status} />
+        <StatusBadge status={patient.referral_status} />
       </td>
       <td className="px-4 py-3.5">
         <ArrivalBadge status={patient.arrival_status} />
@@ -690,7 +659,7 @@ function TriageRow({ patient }: { patient: TriageListItem }) {
         {patient.appointment_date ? (
           <span className="inline-flex items-center gap-1 text-foreground">
             <Clock4 className="h-3 w-3 text-muted-foreground" />
-            {safeFormat(patient.appointment_date, 'MMM d · HH:mm')}
+            {formatDayTime(patient.appointment_date)}
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-muted-foreground">

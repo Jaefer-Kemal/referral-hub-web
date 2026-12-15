@@ -96,19 +96,19 @@ export const StaffGrid = ({
 
             <div className="flex flex-col gap-3">
               <div className="flex justify-between items-center">
-                <Badge variant="outline" className={`${hospitalStaffRoleBadgeClass(staff.role)} py-0.5 px-2 text-[10px] font-bold rounded-md uppercase tracking-wide border`}>
+                <Badge variant="outline" className={`${hospitalStaffRoleBadgeClass(staff.role)} py-0.5 px-2 text-xs font-bold rounded-md border`}>
                   {formatHospitalStaffRole(staff.role)}
                 </Badge>
                 <div className={`h-2.5 w-2.5 rounded-full ${staff.is_active ? 'bg-green-500' : 'bg-slate-300 dark:bg-slate-700'}`} />
               </div>
               
               <div className="text-sm text-slate-600 dark:text-slate-400">
-                <p className="font-medium text-[10px] text-slate-400 uppercase tracking-wider mb-1">Department</p>
+                <p className="font-medium text-xs text-slate-400 mb-1">Department</p>
                 <p>{deptLabel}</p>
               </div>
 
               <div className="pt-2 border-t border-slate-50 dark:border-slate-800">
-                <p className="font-medium text-[10px] text-slate-400 uppercase tracking-wider mb-2">Permissions</p>
+                <p className="font-medium text-xs text-slate-400 mb-2">Permissions</p>
                 <div className="flex gap-1.5 flex-wrap">
                   <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-medium px-2 py-0 border-none rounded-md">
                     Standard

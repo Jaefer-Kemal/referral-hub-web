@@ -143,22 +143,22 @@ export function AppointmentTable() {
         <Table className="min-w-[820px]">
           <TableHeader className="bg-slate-50/50">
             <TableRow className="border-none">
-              <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-6 px-4 sm:px-8">
+              <TableHead className="text-xs font-bold text-slate-400 py-6 px-4 sm:px-8">
                 Patient Details
               </TableHead>
-              <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-6">
+              <TableHead className="text-xs font-bold text-slate-400 py-6">
                 Appointment
               </TableHead>
-              <TableHead className="hidden md:table-cell text-[10px] font-bold text-slate-400 uppercase tracking-widest py-6">
+              <TableHead className="hidden md:table-cell text-xs font-bold text-slate-400 py-6">
                 Department
               </TableHead>
-              <TableHead className="hidden sm:table-cell text-[10px] font-bold text-slate-400 uppercase tracking-widest py-6 text-center">
+              <TableHead className="hidden sm:table-cell text-xs font-bold text-slate-400 py-6 text-center">
                 Urgency
               </TableHead>
-              <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-6">
+              <TableHead className="text-xs font-bold text-slate-400 py-6">
                 Status
               </TableHead>
-              <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-6 text-right px-4 sm:px-8">
+              <TableHead className="text-xs font-bold text-slate-400 py-6 text-right px-4 sm:px-8">
                 Actions
               </TableHead>
             </TableRow>
@@ -278,7 +278,7 @@ export function AppointmentTable() {
                               : "Assign Doctor"}
                           </Button>
                         ) : appt.arrival_status === "MISSED" ? (
-                          <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">
+                          <span className="text-xs font-bold text-red-500">
                             MISSED
                           </span>
                         ) : (

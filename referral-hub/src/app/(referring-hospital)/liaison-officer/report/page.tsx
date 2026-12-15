@@ -36,6 +36,7 @@ import type { ReferralListItem } from "@/types/referral-list";
 import { toast } from "sonner";
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { statusLabel } from "@/lib/referralStatus";
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
@@ -47,7 +48,7 @@ const formatDate = (dateString: string) => {
 };
 
 const formatStatus = (status: string) => {
-  return status.replace(/_/g, " ");
+  return statusLabel(status);
 };
 
 const STATUS_COLORS: Record<string, string> = {
@@ -284,12 +285,12 @@ export default function LiaisonReportsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground/60 mb-1">
             <span>Liaison Officer</span>
             <ChevronRight className="h-3 w-3" />
             <span className="text-primary/80">Reports Hub</span>
           </div>
-          <h1 className="text-3xl font-black tracking-tight text-slate-900 uppercase">Referral Reports Hub</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Referral Reports Hub</h1>
           <p className="text-sm text-slate-500 max-w-2xl mt-1">
             Generate comprehensive reports with real-time data from your hospital's referrals.
           </p>
@@ -319,19 +320,19 @@ export default function LiaisonReportsPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
-          <p className="text-xs font-bold text-slate-400 uppercase mb-2">Total Referrals</p>
+          <p className="text-xs font-bold text-slate-400 mb-2">Total Referrals</p>
           <p className="text-2xl font-bold text-slate-900">{totalReferrals.toLocaleString()}</p>
         </div>
         <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
-          <p className="text-xs font-bold text-slate-400 uppercase mb-2">Approval Rate</p>
+          <p className="text-xs font-bold text-slate-400 mb-2">Approval Rate</p>
           <p className="text-2xl font-bold text-green-500">{approvalRate}%</p>
         </div>
         <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
-          <p className="text-xs font-bold text-slate-400 uppercase mb-2">Rejection Rate</p>
+          <p className="text-xs font-bold text-slate-400 mb-2">Rejection Rate</p>
           <p className="text-2xl font-bold text-rose-500">{rejectionRate}%</p>
         </div>
         <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
-          <p className="text-xs font-bold text-slate-400 uppercase mb-2">Pending Review</p>
+          <p className="text-xs font-bold text-slate-400 mb-2">Pending Review</p>
           <p className="text-2xl font-bold text-amber-500">{pendingCount}</p>
         </div>
       </div>
@@ -375,19 +376,19 @@ export default function LiaisonReportsPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-slate-50 p-3 rounded-lg">
-                      <p className="text-[10px] text-slate-500 font-bold uppercase">Total Referrals</p>
+                      <p className="text-xs text-slate-500 font-bold">Total Referrals</p>
                       <p className="text-lg font-bold text-slate-900">{reportPreview.totalReferrals.toLocaleString()}</p>
                     </div>
                     <div className="bg-slate-50 p-3 rounded-lg">
-                      <p className="text-[10px] text-slate-500 font-bold uppercase">Approval Rate</p>
+                      <p className="text-xs text-slate-500 font-bold">Approval Rate</p>
                       <p className="text-lg font-bold text-green-600">{reportPreview.approvalRate}%</p>
                     </div>
                     <div className="bg-slate-50 p-3 rounded-lg">
-                      <p className="text-[10px] text-slate-500 font-bold uppercase">Rejection Rate</p>
+                      <p className="text-xs text-slate-500 font-bold">Rejection Rate</p>
                       <p className="text-lg font-bold text-rose-600">{reportPreview.rejectionRate}%</p>
                     </div>
                     <div className="bg-slate-50 p-3 rounded-lg">
-                      <p className="text-[10px] text-slate-500 font-bold uppercase">Pending</p>
+                      <p className="text-xs text-slate-500 font-bold">Pending</p>
                       <p className="text-lg font-bold text-amber-600">{reportPreview.pendingCount}</p>
                     </div>
                   </div>
@@ -446,18 +447,18 @@ export default function LiaisonReportsPage() {
       {exportHistory.length > 0 && (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-8 pb-4 flex items-center justify-between border-b border-slate-50">
-            <h2 className="text-base font-black text-slate-900 uppercase">Recent Exports</h2>
+            <h2 className="text-base font-semibold text-slate-900">Recent Exports</h2>
           </div>
 
           <div className="overflow-x-auto">
             <Table>
               <TableHeader className="bg-slate-50/50">
                 <TableRow className="border-none">
-                  <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest pl-8 py-5">Report Name</TableHead>
-                  <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-5">Format</TableHead>
-                  <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-5">Timestamp</TableHead>
-                  <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest py-5">Generated By</TableHead>
-                  <TableHead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center py-5">Status</TableHead>
+                  <TableHead className="text-xs font-bold text-slate-400 pl-8 py-5">Report Name</TableHead>
+                  <TableHead className="text-xs font-bold text-slate-400 py-5">Format</TableHead>
+                  <TableHead className="text-xs font-bold text-slate-400 py-5">Timestamp</TableHead>
+                  <TableHead className="text-xs font-bold text-slate-400 py-5">Generated By</TableHead>
+                  <TableHead className="text-xs font-bold text-slate-400 text-center py-5">Status</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -484,7 +485,7 @@ export default function LiaisonReportsPage() {
                       <span className="text-[13px] font-bold text-slate-600">{row.author}</span>
                     </TableCell>
                     <TableCell className="text-center py-5">
-                      <Badge variant="secondary" className="bg-green-100 text-green-600 font-black text-[9px] uppercase tracking-wider px-3">
+                      <Badge variant="secondary" className="bg-green-100 text-green-600 font-semibold text-xs px-3">
                         <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-green-500" />
                         {row.status}
                       </Badge>

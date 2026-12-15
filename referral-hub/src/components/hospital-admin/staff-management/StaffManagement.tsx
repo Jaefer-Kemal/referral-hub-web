@@ -209,7 +209,7 @@ export const StaffManagement = () => {
 
       {/* Pagination */}
       <div className="flex items-center justify-between mt-auto py-4">
-        <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+        <p className="text-xs font-bold text-slate-400">
           SHOWING {totalItems > 0 ? (page - 1) * PAGE_SIZE + 1 : 0}-{Math.min(page * PAGE_SIZE, totalItems)} OF {totalItems}
         </p>
         <div className="flex items-center gap-2">

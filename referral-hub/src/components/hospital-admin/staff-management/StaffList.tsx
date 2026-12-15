@@ -61,12 +61,12 @@ export const StaffList = ({
       <Table>
         <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
           <TableRow>
-            <TableHead className="py-4 px-6 text-[10px] font-bold tracking-wider uppercase text-slate-400">NAME & ID</TableHead>
-            <TableHead className="py-4 px-6 text-[10px] font-bold tracking-wider uppercase text-slate-400">ROLE</TableHead>
-            <TableHead className="py-4 px-6 text-[10px] font-bold tracking-wider uppercase text-slate-400">DEPARTMENT</TableHead>
-            <TableHead className="py-4 px-6 text-[10px] font-bold tracking-wider uppercase text-slate-400">PERMISSIONS</TableHead>
-            <TableHead className="py-4 px-6 text-[10px] font-bold tracking-wider uppercase text-slate-400">STATUS</TableHead>
-            <TableHead className="py-4 px-6 text-[10px] font-bold tracking-wider uppercase text-slate-400 text-right">ACTIONS</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">NAME & ID</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">ROLE</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">DEPARTMENT</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">PERMISSIONS</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">STATUS</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400 text-right">ACTIONS</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -109,7 +109,7 @@ export const StaffList = ({
                     </div>
                   </TableCell>
                   <TableCell className="py-4 px-6">
-                    <Badge variant="outline" className={`${hospitalStaffRoleBadgeClass(staff.role)} py-0.5 px-2 text-[10px] font-bold rounded-md uppercase tracking-wide border`}>
+                    <Badge variant="outline" className={`${hospitalStaffRoleBadgeClass(staff.role)} py-0.5 px-2 text-xs font-bold rounded-md border`}>
                       {formatHospitalStaffRole(staff.role)}
                     </Badge>
                   </TableCell>

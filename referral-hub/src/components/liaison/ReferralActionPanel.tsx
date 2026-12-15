@@ -1,9 +1,9 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2, Loader2, Undo2, XCircle } from "lucide-react";
+import { StatusBadge } from "@/components/StatusBadge";
 
 type ReasonAction = "reject" | "return";
 
@@ -70,27 +70,18 @@ export function ReferralActionPanel({
                 ) : (
                   <XCircle className="mr-1 h-3 w-3" />
                 )}
-                Reject Case
+                Decline
               </Button>
             </div>
           </>
         ) : (
           <div className="rounded-lg border bg-card p-4 text-center space-y-2">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-              Referral Status
+            <p className="text-xs text-muted-foreground font-semibold">
+              Status
             </p>
-            <Badge
-              variant={
-                effectiveStatus === "REJECTED" ? "destructive" : "secondary"
-              }
-              className="uppercase font-semibold"
-            >
-              {effectiveStatus === "RETURNED"
-                ? "Returned to Doctor"
-                : effectiveStatus}
-            </Badge>
+            <StatusBadge status={effectiveStatus === "RETURNED" ? "NEED_REVISION" : effectiveStatus} />
             <p className="text-xs text-muted-foreground">
-              This case has already been reviewed. Actions are disabled.
+              You have already reviewed this referral, so there is nothing to do here.
             </p>
           </div>
         )}

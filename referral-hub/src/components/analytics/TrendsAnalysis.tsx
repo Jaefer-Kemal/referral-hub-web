@@ -91,7 +91,7 @@ const MetricCard = ({
 
   return (
     <div className={cn(mohMetricTile)}>
-      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">
+      <p className="text-xs font-bold text-muted-foreground mb-1">
         {label}
       </p>
       <p className="text-xl font-black text-foreground">{value}</p>
@@ -296,12 +296,12 @@ export function TrendsAnalysis() {
     <div className={mohPageShell}>
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 lg:gap-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground/60 mb-1">
             <span>Analytics</span>
             <ChevronRight className="h-3 w-3" />
             <span className="text-primary/80">Trends Analysis</span>
           </div>
-          <h1 className={cn(mohHeading, "font-black uppercase")}>
+          <h1 className={cn(mohHeading, "font-semibold")}>
             Health Indicator Longitudinal Study
           </h1>
           <p className={cn(mohSubheading, "max-w-2xl mt-1")}>
@@ -426,7 +426,7 @@ export function TrendsAnalysis() {
                 isLoading={trendsLoading}
               />
               <div className={cn(mohMetricTile, "overflow-hidden")}>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">
+                <p className="text-xs font-bold text-muted-foreground mb-1">
                   Acceptance Rate
                 </p>
                 <div className="flex items-end justify-between gap-4">
@@ -502,7 +502,7 @@ export function TrendsAnalysis() {
         <div className="xl:col-span-4 flex flex-col gap-4 lg:gap-6 min-w-0">
           <div className="bg-muted rounded-2xl p-6 sm:p-8 text-foreground flex flex-col shadow-lg relative overflow-hidden border border-border">
             <div className="flex items-center justify-between mb-6 relative z-10">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
+              <h2 className="text-sm font-bold text-muted-foreground">
                 Period projection (estimated)
               </h2>
               <TrendingUp className="h-5 w-5 text-muted-foreground" />
@@ -513,7 +513,7 @@ export function TrendsAnalysis() {
             </p>
             <div className="space-y-6 relative z-10">
               <div>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">
+                <p className="text-xs font-bold text-muted-foreground mb-1">
                   Projected next period
                 </p>
                 <div className="flex items-end gap-3">
@@ -533,7 +533,7 @@ export function TrendsAnalysis() {
               </div>
               <div className="space-y-4 pt-4 border-t border-border">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase">
+                  <span className="text-xs font-bold text-muted-foreground">
                     Estimate confidence
                   </span>
                   <span className="text-[10px] font-black">
@@ -548,7 +548,7 @@ export function TrendsAnalysis() {
           <div className={cn(mohCard, "p-4 sm:p-6 flex flex-col")}>
             <div className="flex items-center gap-2 mb-6">
               <AlertTriangle className="h-4 w-4 text-blue-500" />
-              <h2 className="text-sm font-black text-foreground uppercase">
+              <h2 className="text-sm font-semibold text-foreground">
                 Strategic Insights
               </h2>
             </div>
@@ -572,7 +572,7 @@ export function TrendsAnalysis() {
             <Activity className="h-6 w-6 text-blue-500" />
           </div>
           <div>
-            <h3 className="text-xs font-black text-foreground uppercase mb-1">
+            <h3 className="text-xs font-semibold text-foreground mb-1">
               Total Accepted
             </h3>
             <p className="text-2xl font-black text-foreground">
@@ -585,7 +585,7 @@ export function TrendsAnalysis() {
             <Zap className="h-6 w-6 text-green-500" />
           </div>
           <div>
-            <h3 className="text-xs font-black text-foreground uppercase mb-1">
+            <h3 className="text-xs font-semibold text-foreground mb-1">
               Admitted Patients
             </h3>
             <p className="text-2xl font-black text-foreground">
@@ -598,7 +598,7 @@ export function TrendsAnalysis() {
             <FlaskConical className="h-6 w-6 text-orange-500" />
           </div>
           <div>
-            <h3 className="text-xs font-black text-foreground uppercase mb-1">
+            <h3 className="text-xs font-semibold text-foreground mb-1">
               Avg Severity
             </h3>
             <p className="text-2xl font-black text-foreground">

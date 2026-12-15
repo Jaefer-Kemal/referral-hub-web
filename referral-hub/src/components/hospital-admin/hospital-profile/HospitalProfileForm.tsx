@@ -72,7 +72,7 @@ function ProfileField({
 }) {
   return (
     <div className="space-y-1">
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="text-xs font-semibold text-muted-foreground">
         {label}
       </p>
       <div className="flex items-start gap-2">
@@ -205,7 +205,7 @@ export function HospitalProfileForm() {
               </h2>
               <div className="flex flex-wrap items-center gap-2">
                 {profile.tier_level ? (
-                  <Badge className="border-white/25 bg-white/15 text-[10px] font-bold uppercase tracking-wide text-white hover:bg-white/20">
+                  <Badge className="border-white/25 bg-white/15 text-xs font-bold text-white hover:bg-white/20">
                     {profile.tier_level}
                   </Badge>
                 ) : null}

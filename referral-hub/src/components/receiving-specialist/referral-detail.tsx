@@ -48,6 +48,8 @@ import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/apiError";
 import { useRouter } from "next/navigation";
 import { useMlRunState } from "@/hooks/useMlRunState";
+import { StatusBadge } from "@/components/StatusBadge";
+import { shortRef } from "@/lib/referralStatus";
 
 function formatBytes(bytes?: number) {
   if (!bytes || bytes <= 0) return "—";
@@ -347,7 +349,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
       .join(" ") || "Unknown Patient";
   const dob = patient?.date_of_birth ? new Date(patient.date_of_birth) : null;
   const age = dob ? differenceInYears(new Date(), dob) : null;
-  const dobLabel = dob ? dob.toLocaleDateString() : "Unknown";
+  const dobLabel = dob ? dob.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Unknown";
   const sexLabel = patient?.sex
     ? patient.sex.charAt(0).toUpperCase() + patient.sex.slice(1)
     : "Unknown";
@@ -402,12 +404,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
             <h1 className="text-2xl font-bold tracking-tight">
               {patientFullName}
             </h1>
-            <Badge
-              variant="secondary"
-              className="bg-orange-100 text-orange-700 hover:bg-orange-100 uppercase text-xs"
-            >
-              {displayStatus}
-            </Badge>
+            <StatusBadge status={referral.status} />
             {referral.ml_severity_score != null ? (
               <Badge
                 variant="outline"
@@ -417,9 +414,9 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     : "border-blue-200 bg-blue-50 text-blue-700 text-xs"
                 }
               >
-                Severity: {referral.ml_severity_score.toFixed(1)}
+                AI urgency score {referral.ml_severity_score.toFixed(0)}
                 {referral.ml_status?.toUpperCase() === "MANUAL"
-                  ? " (Manually Overridden)"
+                  ? ", changed by the specialist"
                   : ""}
               </Badge>
             ) : null}
@@ -434,7 +431,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
             {referral.triage_status ? (
               <Badge
                 variant="outline"
-                className="border-blue-200 bg-blue-50 text-blue-700 text-[10px] uppercase tracking-wider"
+                className="border-blue-200 bg-blue-50 text-blue-700 text-xs"
               >
                 Triage: {humanize(referral.triage_status)}
               </Badge>
@@ -467,7 +464,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                  <p className="text-xs font-medium text-muted-foreground mb-1">
                     Age / Gender
                   </p>
                   <p className="font-medium">
@@ -475,13 +472,13 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                  <p className="text-xs font-medium text-muted-foreground mb-1">
                     DOB
                   </p>
                   <p className="font-medium">{dobLabel}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                  <p className="text-xs font-medium text-muted-foreground mb-1">
                     Phone
                   </p>
                   <p className="font-medium">
@@ -489,7 +486,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                  <p className="text-xs font-medium text-muted-foreground mb-1">
                     Home Region
                   </p>
                   <p className="font-medium">{patient?.home_region || "—"}</p>
@@ -509,14 +506,14 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                 variant="outline"
                 className="bg-blue-50 text-blue-700 border-blue-200"
               >
-                Referral ID: {referral.id}
+                Referral {shortRef(referral.id)}
               </Badge>
             </CardHeader>
             <CardContent className="p-6 space-y-8">
               {/* Vitals */}
               <div>
                 <div className="flex items-baseline justify-between mb-3">
-                  <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+                  <h3 className="text-sm font-semibold text-muted-foreground">
                     Latest Vitals
                   </h3>
                   {vitalsRecordedAt ? (
@@ -588,7 +585,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   {referralForm?.reason_for_referral_category ? (
                     <Badge
                       variant="outline"
-                      className="text-[10px] uppercase tracking-wider"
+                      className="text-xs"
                     >
                       {humanize(referralForm.reason_for_referral_category)}
                     </Badge>
@@ -596,7 +593,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   {referralForm?.condition_at_referral ? (
                     <Badge
                       variant="outline"
-                      className="text-[10px] uppercase tracking-wider"
+                      className="text-xs"
                     >
                       Condition:{" "}
                       {humanize(referralForm.condition_at_referral)}
@@ -605,7 +602,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   {referralForm?.mode_of_transport ? (
                     <Badge
                       variant="outline"
-                      className="text-[10px] uppercase tracking-wider"
+                      className="text-xs"
                     >
                       Transport: {humanize(referralForm.mode_of_transport)}
                     </Badge>
@@ -654,13 +651,13 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                               {diagnosis.icd_code}
                             </span>
                             {diagnosis.is_primary ? (
-                              <Badge className="bg-blue-600 hover:bg-blue-600 text-[10px] uppercase tracking-wider">
+                              <Badge className="bg-primary text-primary-foreground hover:bg-primary text-xs">
                                 Primary
                               </Badge>
                             ) : null}
                             <Badge
                               variant="outline"
-                              className="text-[10px] uppercase tracking-wider"
+                              className="text-xs"
                             >
                               {humanize(diagnosis.diagnosis_certainty)}
                             </Badge>
@@ -729,7 +726,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   </h3>
                   <Badge
                     variant="outline"
-                    className="text-[10px] uppercase tracking-wider"
+                    className="text-xs"
                   >
                     {attachments.length} file
                     {attachments.length === 1 ? "" : "s"}
@@ -869,7 +866,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     disabled={isAccepting}
                   >
                     <CheckCircle2 className="h-5 w-5" />
-                    Accept Referral
+                    Accept referral
                   </Button>
 
                   {canRedirect && (
@@ -881,7 +878,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                       disabled={isRedirecting}
                     >
                       <Share2 className="h-4 w-4" />
-                      Redirect Referral
+                      Redirect to another hospital
                     </Button>
                   )}
 
@@ -894,7 +891,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                       disabled={isRejecting}
                     >
                       <XCircle className="h-4 w-4" />
-                      Reject
+                      Decline
                     </Button>
                     <Button
                       type="button"
@@ -917,7 +914,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   </div>
                   <Badge
                     variant="secondary"
-                    className="bg-orange-100 text-orange-700 hover:bg-orange-100 uppercase text-xs px-4 py-1"
+                    className="bg-orange-100 text-orange-700 hover:bg-orange-100 text-xs px-4 py-1"
                   >
                     {displayStatus}
                   </Badge>
@@ -947,7 +944,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
 
           {/* Lifecycle Tracking */}
           <div className="p-6">
-            <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider text-center mb-6">
+            <h3 className="text-xs font-bold text-muted-foreground text-center mb-6">
               Referral Lifecycle
             </h3>
 

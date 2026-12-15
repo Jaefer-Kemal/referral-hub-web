@@ -9,7 +9,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -20,10 +19,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  FileText,
-  Clock,
-  CheckCircle2,
-  XCircle,
   Inbox,
   ArrowRight,
   ClipboardList,
@@ -43,48 +38,35 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useDepartmentNameMap } from "@/hooks/useDepartmentNameMap";
-
-type StatTone = "default" | "warning" | "success" | "destructive";
+import { statusLabel } from "@/lib/referralStatus";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatStrip } from "@/components/shared/StatStrip";
+import { StatusBadge } from "@/components/StatusBadge";
 
 const STAT_CARD_DEFINITIONS: Array<{
   key: keyof LiaisonDashboardStats;
   label: string;
   description: string;
-  icon: typeof FileText;
-  accent: string;
-  tone: StatTone;
 }> = [
   {
     key: "total_referrals",
-    label: "Total referrals",
-    description: "All cases in your queue",
-    icon: FileText,
-    accent: "bg-blue-500/10 text-blue-600 dark:text-blue-300",
-    tone: "default",
+    label: "All referrals",
+    description: "from your hospital",
   },
   {
     key: "pending_review",
-    label: "Pending review",
-    description: "Awaiting liaison decision",
-    icon: Clock,
-    accent: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
-    tone: "warning",
+    label: "Waiting for you",
+    description: "need a decision",
   },
   {
     key: "approved_today",
-    label: "Approved today",
-    description: "Cleared for dispatch today",
-    icon: CheckCircle2,
-    accent: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
-    tone: "success",
+    label: "Sent today",
+    description: "to receiving hospitals",
   },
   {
     key: "rejected",
-    label: "Rejected",
-    description: "Declined or returned",
-    icon: XCircle,
-    accent: "bg-rose-500/10 text-rose-600 dark:text-rose-300",
-    tone: "destructive",
+    label: "Declined or returned",
+    description: "all time",
   },
 ];
 
@@ -96,8 +78,8 @@ type QueueFilter = "all" | "approved" | "rejected";
 
 const QUEUE_FILTER_TABS: Array<{ value: QueueFilter; label: string }> = [
   { value: "all", label: "All" },
-  { value: "approved", label: "Approved" },
-  { value: "rejected", label: "Rejected" },
+  { value: "approved", label: "Sent" },
+  { value: "rejected", label: "Declined or returned" },
 ];
 
 const VIEW_ALL_HREF: Record<QueueFilter, string> = {
@@ -106,62 +88,18 @@ const VIEW_ALL_HREF: Record<QueueFilter, string> = {
   rejected: "/liaison-officer/referrals/rejected",
 };
 
-const STATUS_STYLES: Record<string, string> = {
-  SUBMITTED:
-    "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-200",
-  UNDER_LIAISON_REVIEW:
-    "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200",
-  FORWARDED:
-    "border-purple-200 bg-purple-50 text-purple-800 dark:border-purple-800 dark:bg-purple-950/50 dark:text-purple-200",
-  UNDER_SPECIALIST_REVIEW:
-    "border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200",
-  ACCEPTED:
-    "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200",
-  SCHEDULED:
-    "border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-200",
-  REJECTED_BY_LIAISON:
-    "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200",
-  REJECTED_BY_SPECIALIST:
-    "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200",
-  REJECTED_AFTER_SEND:
-    "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200",
-  NEED_REVISION:
-    "border-orange-200 bg-orange-50 text-orange-800 dark:border-orange-800 dark:bg-orange-950/50 dark:text-orange-200",
-  COMPLETED:
-    "border-border bg-muted text-muted-foreground",
-};
-
-function formatDelta(change: number) {
-  if (!Number.isFinite(change) || change === 0) return "No change";
-  const sign = change > 0 ? "+" : "";
-  return `${sign}${change}% vs prior period`;
-}
-
-function getDeltaPillClasses(change: number, tone: StatTone) {
-  if (!Number.isFinite(change) || change === 0) {
-    return "text-muted-foreground";
-  }
-  const isImprovement = tone === "destructive" ? change < 0 : change > 0;
-  return isImprovement
-    ? "text-emerald-600 dark:text-emerald-400"
-    : "text-rose-600 dark:text-rose-400";
-}
 
 function formatDate(dateString: string) {
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-US", {
-    month: "short",
+  return date.toLocaleDateString("en-GB", {
     day: "numeric",
-    year: "numeric",
+    month: "short",
     hour: "2-digit",
     minute: "2-digit",
   });
 }
 
-function formatStatus(status: string) {
-  return status.replace(/_/g, " ");
-}
 
 function formatPatientName(referral: ReferralListItem) {
   return [
@@ -173,20 +111,6 @@ function formatPatientName(referral: ReferralListItem) {
     .join(" ");
 }
 
-function StatCardSkeleton() {
-  return (
-    <Card className="border bg-card shadow-sm">
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between">
-          <div className="h-3 w-24 animate-pulse rounded bg-muted" />
-          <div className="h-9 w-9 animate-pulse rounded-lg bg-muted" />
-        </div>
-        <div className="mt-4 h-9 w-16 animate-pulse rounded bg-muted" />
-        <div className="mt-3 h-3 w-32 animate-pulse rounded bg-muted" />
-      </CardContent>
-    </Card>
-  );
-}
 
 function matchesSearch(referral: ReferralListItem, query: string) {
   const q = query.trim().toLowerCase();
@@ -194,7 +118,7 @@ function matchesSearch(referral: ReferralListItem, query: string) {
   const patient = formatPatientName(referral).toLowerCase();
   const departmentName = (referral.department ?? "").toLowerCase();
   const diagnosis = (referral.diagnosis ?? "").toLowerCase();
-  const status = referral.status.replace(/_/g, " ").toLowerCase();
+  const status = statusLabel(referral.status).toLowerCase();
   return (
     patient.includes(q) ||
     departmentName.includes(q) ||
@@ -265,95 +189,34 @@ const LiaisonDashboard = () => {
 
   return (
     <div className="mx-auto space-y-8">
-      {/* Page header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-            Liaison officer
-          </p>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Referral review desk
-          </h1>
-          <p className="max-w-xl text-sm text-muted-foreground">
-            Monitor incoming referrals, clear pending reviews, and route approved
-            cases to receiving hospitals.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" className="rounded-lg" asChild>
-            <Link href="/liaison-officer/referrals/approved">
-              <CheckCircle2 className="mr-1.5 h-4 w-4" />
-              Approved
-            </Link>
-          </Button>
-          <Button variant="outline" size="sm" className="rounded-lg" asChild>
-            <Link href="/liaison-officer/referrals/rejected">
-              <XCircle className="mr-1.5 h-4 w-4" />
-              Rejected
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title="Referrals to review"
+        description="Check each referral from your hospital, send it to the receiving hospital, or return it to the doctor with a note."
+        actions={
+          <>
+            <Button variant="outline" asChild>
+              <Link href="/liaison-officer/referrals/approved">Sent</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link href="/liaison-officer/referrals/rejected">Declined or returned</Link>
+            </Button>
+          </>
+        }
+      />
 
-      {/* Stats */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {statsLoading
-          ? STAT_CARD_DEFINITIONS.map((card) => (
-              <StatCardSkeleton key={card.key} />
-            ))
-          : STAT_CARD_DEFINITIONS.map((card) => {
-              const Icon = card.icon;
-              const item = stats?.[card.key] ?? EMPTY_STAT;
-              const deltaClass = getDeltaPillClasses(item.change, card.tone);
-
-              return (
-                <Card
-                  key={card.key}
-                  className="border bg-card shadow-sm transition-shadow hover:shadow-md"
-                >
-                  <CardContent className="p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 space-y-1">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          {card.label}
-                        </p>
-                        <p className="text-xs text-muted-foreground/80">
-                          {card.description}
-                        </p>
-                      </div>
-                      <div
-                        className={cn(
-                          "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                          card.accent,
-                        )}
-                      >
-                        <Icon className="h-4 w-4" />
-                      </div>
-                    </div>
-                    <div className="mt-4">
-                      {statsError ? (
-                        <p className="text-sm text-destructive">
-                          Unable to load
-                        </p>
-                      ) : (
-                        <p className="text-3xl font-bold tabular-nums tracking-tight">
-                          {item.count}
-                        </p>
-                      )}
-                      <p
-                        className={cn(
-                          "mt-1.5 text-xs font-medium",
-                          deltaClass,
-                        )}
-                      >
-                        {formatDelta(item.change)}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-      </div>
+      {statsError ? (
+        <p className="text-sm text-destructive">The summary could not be loaded. Refresh the page to try again.</p>
+      ) : (
+        <StatStrip
+          loading={statsLoading}
+          stats={STAT_CARD_DEFINITIONS.map((card) => ({
+            label: card.label,
+            hint: card.description,
+            value: (stats?.[card.key] ?? EMPTY_STAT).count,
+            attention: card.key === "pending_review",
+          }))}
+        />
+      )}
 
       {/* Referrals table */}
       <Card className="overflow-hidden border bg-card shadow-sm">
@@ -512,22 +375,13 @@ const LiaisonDashboard = () => {
                           </p>
                         </TableCell>
                         <TableCell className="hidden text-muted-foreground sm:table-cell">
-                          {getDepartmentName(referral.department)}
+                          {referral.department || getDepartmentName(referral.department_id)}
                         </TableCell>
                         <TableCell className="hidden max-w-[220px] truncate text-muted-foreground md:table-cell">
                           {referral.diagnosis || "—"}
                         </TableCell>
                         <TableCell>
-                          <Badge
-                            variant="outline"
-                            className={cn(
-                              "font-medium capitalize",
-                              STATUS_STYLES[referral.status] ??
-                                "border-border bg-muted",
-                            )}
-                          >
-                            {formatStatus(referral.status)}
-                          </Badge>
+                          <StatusBadge status={referral.status} />
                         </TableCell>
                         <TableCell className="hidden text-sm tabular-nums text-muted-foreground sm:table-cell">
                           {formatDate(referral.created_at)}

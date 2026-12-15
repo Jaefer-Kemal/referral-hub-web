@@ -54,15 +54,14 @@ export function AuditLogUserCell({ userId }: AuditLogUserCellProps) {
             Loading…
           </span>
         ) : isError || !user ? (
-          <span className="font-mono text-xs text-slate-600 dark:text-slate-300 break-all">
-            {userId.slice(0, 8)}…
+          <span className="text-xs text-slate-600 dark:text-slate-300">
+            {userId ? "Staff member" : "System"}
           </span>
         ) : (
           <>
             <span className="block text-sm font-medium text-primary group-hover:underline truncate">
               {label}
             </span>
-            <span className="block font-mono text-[10px] text-slate-400 truncate">{userId}</span>
           </>
         )}
       </button>

@@ -46,7 +46,7 @@ export function DoctorProfileCard({ userId }: { userId: string }) {
         <div>
           <p className="text-base font-bold text-foreground">Dr. {user.first_name} {user.last_name}</p>
           <div className="flex items-center gap-1.5 mt-0.5">
-             <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-[10px] py-0 px-1.5 leading-tight font-bold uppercase">
+             <Badge variant="secondary" className="bg-primary/10 text-primary hover:bg-primary/20 text-xs py-0 px-1.5 leading-tight font-bold">
                {user.role?.replace('_', ' ')}
              </Badge>
           </div>

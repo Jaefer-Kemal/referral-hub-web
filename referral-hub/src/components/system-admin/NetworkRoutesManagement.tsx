@@ -279,7 +279,7 @@ export function NetworkRoutesManagement() {
                           {hospitalMap.get(route.sender_hospital_id) ??
                             route.sender_hospital_id}
                         </span>
-                        <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {route.sender_hospital_id}
                         </span>
                       </div>
@@ -293,7 +293,7 @@ export function NetworkRoutesManagement() {
                           {hospitalMap.get(route.receiver_hospital_id) ??
                             route.receiver_hospital_id}
                         </span>
-                        <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {route.receiver_hospital_id}
                         </span>
                       </div>

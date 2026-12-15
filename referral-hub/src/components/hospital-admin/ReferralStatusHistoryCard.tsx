@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, Loader2 } from "lucide-react";
 import { useGetReferralStatusHistoryQuery } from "@/features/hospitalAdmin/hospitalAdminApi";
+import { statusLabel } from "@/lib/referralStatus";
 
 function formatStatus(status: string) {
-  return status.replace(/_/g, " ");
+  return statusLabel(status);
 }
 
 function formatTimestamp(value: string) {
@@ -31,7 +32,7 @@ export function ReferralStatusHistoryCard() {
   return (
     <Card className="border-none shadow-sm rounded-2xl bg-white h-full">
       <CardHeader className="border-b border-slate-50 py-5 px-8">
-        <CardTitle className="text-sm font-bold text-slate-700 uppercase tracking-widest">
+        <CardTitle className="text-sm font-bold text-slate-700">
           Referral Status History Lookup
         </CardTitle>
       </CardHeader>

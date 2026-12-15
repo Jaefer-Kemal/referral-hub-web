@@ -977,7 +977,7 @@ const CreateReferral = () => {
                     <span className="font-medium flex items-center gap-2">
                       {referralData.reason_for_referral_category}
                       {referralData.reason_for_referral_category === "EMERGENCY" && (
-                        <span className="bg-destructive/10 text-destructive text-[10px] px-1.5 py-0.5 rounded font-bold uppercase">
+                        <span className="bg-destructive/10 text-destructive text-xs px-1.5 py-0.5 rounded font-bold">
                           Urgent
                         </span>
                       )}

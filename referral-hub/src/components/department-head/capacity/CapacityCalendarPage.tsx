@@ -322,7 +322,7 @@ export default function CapacityCalendarPage() {
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
               <div
                 key={d}
-                className="text-center text-[11px] font-semibold uppercase tracking-wider text-muted-foreground py-2"
+                className="text-center text-[11px] font-semibold text-muted-foreground py-2"
               >
                 {d}
               </div>

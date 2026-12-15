@@ -10,6 +10,7 @@ import {
   useGetReferralStatsByStatusQuery,
 } from "@/features/hospitalAdmin/hospitalAdminApi";
 import { HospitalAdminReferralsTable, type HospitalAdminReferralTab } from "./HospitalAdminReferralsTable";
+import { statusLabel } from "@/lib/referralStatus";
 
 const TAB_LABELS: Record<HospitalAdminReferralTab, string> = {
   log: "All logs",
@@ -69,7 +70,7 @@ export function HospitalAdminReferralsContainer() {
           <Card key={row.status}>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">
-                {row.status.replace(/_/g, " ")}
+                {statusLabel(row.status)}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -87,7 +88,7 @@ export function HospitalAdminReferralsContainer() {
           <CardContent className="flex flex-wrap gap-2">
             {stats.map((row) => (
               <Badge key={row.status} variant="secondary" className="text-xs">
-                {row.status.replace(/_/g, " ")}: {row.count}
+                {statusLabel(row.status)}: {row.count}
               </Badge>
             ))}
           </CardContent>

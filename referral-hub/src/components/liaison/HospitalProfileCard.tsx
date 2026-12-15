@@ -41,7 +41,7 @@ export function HospitalProfileCard({ hospitalId }: { hospitalId: string }) {
           {hospitalName}
         </h4>
         <div className="flex items-center gap-2 mt-1.5">
-          <Badge variant="outline" className="text-[10px] py-0 px-1.5 border-primary/20 text-primary bg-primary/5 font-bold uppercase">
+          <Badge variant="outline" className="text-xs py-0 px-1.5 border-primary/20 text-primary bg-primary/5 font-bold">
             {tierLevel}
           </Badge>
           <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -59,7 +59,7 @@ export function HospitalProfileCard({ hospitalId }: { hospitalId: string }) {
           <span>{contactPhone}</span>
         </div>
         <div className="space-y-1">
-          <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mb-0.5">Location Address</p>
+          <p className="text-xs font-bold text-muted-foreground mb-0.5">Location Address</p>
           <p className="text-xs text-muted-foreground leading-relaxed italic">{address}</p>
         </div>
       </div>

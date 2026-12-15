@@ -140,7 +140,7 @@ export function ReferralLists({
                   return (
                     <TableHead
                       key={header.id}
-                      className="h-12 px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted-foreground"
+                      className="h-12 px-4 py-3 text-xs font-bold text-muted-foreground"
                     >
                       {header.isPlaceholder
                         ? null

@@ -29,7 +29,7 @@ export function NextArrival() {
     return (
       <Card className="border-none shadow-md overflow-hidden bg-white">
         <CardHeader className="py-5 sm:py-6 px-4 sm:px-6 pb-2">
-          <CardTitle className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Next Arrival</CardTitle>
+          <CardTitle className="text-xs font-bold text-slate-400">Next Arrival</CardTitle>
         </CardHeader>
         <CardContent className="px-4 sm:px-6 pb-6 sm:pb-8 flex flex-col items-center text-center justify-center min-h-[180px] sm:min-h-[200px]">
           <Loader2 className="h-8 w-8 animate-spin text-slate-300" />
@@ -52,7 +52,7 @@ export function NextArrival() {
   return (
     <Card className="border-none shadow-md overflow-hidden bg-white">
       <CardHeader className="py-5 sm:py-6 px-4 sm:px-6 pb-2">
-        <CardTitle className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Next Arrival</CardTitle>
+        <CardTitle className="text-xs font-bold text-slate-400">Next Arrival</CardTitle>
       </CardHeader>
       <CardContent className="px-4 sm:px-6 pb-6 sm:pb-8 flex flex-col items-center text-center">
         {nextArrival ? (

@@ -9,7 +9,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
@@ -33,9 +32,7 @@ import {
   Bell,
   LogOut,
   Settings,
-  Mail,
   MessageSquare,
-  IdCard,
   ChevronRight,
   Activity,
   Sliders,
@@ -277,6 +274,16 @@ const ROLE_MAP: Record<string, RoleKey> = {
   RECEIVING_SPECIALIST: "receiving_specialist",
 };
 
+const ROLE_LABEL: Record<RoleKey, string> = {
+  referring_doctor: "Referring doctor",
+  hospital_admin: "Hospital admin",
+  liaison_officer: "Liaison officer",
+  receptionist: "Receptionist",
+  dept_head: "Department head",
+  moh_analyst: "Ministry analyst",
+  receiving_specialist: "Receiving specialist",
+};
+
 const PROFILE_PATH_BY_ROLE: Record<RoleKey, string> = {
   referring_doctor: "/referring-doctor/profile",
   hospital_admin: "/hospital-admin/profile",
@@ -331,53 +338,38 @@ export function DashboardSidebar() {
             </span>
           </Link>
 
-          <div className="rounded-2xl bg-background px-4 py-5 shadow-sm ring-1 ring-border group-data-[collapsible=icon]:mt-3 group-data-[collapsible=icon]:rounded-full group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:shadow-none group-data-[collapsible=icon]:ring-0">
-            <div className="flex flex-col items-center text-center">
-              <div className="relative mb-3 group-data-[collapsible=icon]:mb-0">
-                <Avatar className="h-16 w-16 ring-4 ring-primary/10 group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-10">
-                  <AvatarImage src={userProfile?.profile_image_url || "/user.png"} alt="Dr. Sarah Jenkins" className="object-cover object-center" />
-                  <AvatarFallback>SJ</AvatarFallback>
-                </Avatar>
-                <span className="bg-success absolute bottom-1 right-0 h-3 w-3 rounded-full border-2 border-background group-data-[collapsible=icon]:hidden" />
-              </div>
-              <div className="group-data-[collapsible=icon]:hidden">
-                {isUserLoading ? (
-                  <div className="mx-auto h-4 w-32 animate-pulse rounded bg-muted" />
-                ) : (
-                  <p className="text-sm font-semibold">
-                    {userProfile
-                      ? `Dr. ${userProfile.first_name} ${userProfile.last_name}`
-                      : "Unknown User"}
-                  </p>
-                )}
-                {isHospitalLoading ? (
-                  <div className="mx-auto mt-2 h-3 w-24 animate-pulse rounded bg-muted" />
-                ) : (
-                  <p className="text-xs font-medium text-primary mt-1">
-                    {hospital?.name || "Unknown Hospital"}
-                  </p>
-                )}
-              </div>
-              <div className="mt-4 space-y-2 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
-                <div className="flex items-center justify-center gap-2">
-                  <Mail className="h-3 w-3" />
-                  <span>
-                    {isUserLoading
-                      ? "Loading..."
-                      : userProfile?.email || "No email"}
-                  </span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                  <IdCard className="h-3 w-3" />
-                  <span>
-                    {isUserLoading
-                      ? "Loading..."
-                      : userProfile?.national_id || "No National ID"}
-                  </span>
-                </div>
-              </div>
+          <Link
+            href={profilePath || "#"}
+            className="flex items-center gap-3 rounded-xl px-2 py-2 ring-1 ring-border transition-colors hover:bg-background group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:ring-0"
+          >
+            <Avatar className="h-9 w-9 shrink-0">
+              {userProfile?.profile_image_url && (
+                <AvatarImage src={userProfile.profile_image_url} alt="" className="object-cover object-center" />
+              )}
+              <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                {userProfile ? `${userProfile.first_name?.[0] ?? ""}${userProfile.last_name?.[0] ?? ""}` : ""}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+              {isUserLoading ? (
+                <div className="h-4 w-28 animate-pulse rounded bg-muted" />
+              ) : (
+                <p className="truncate text-sm font-semibold text-foreground">
+                  {userProfile ? `${userProfile.first_name} ${userProfile.last_name}` : "Signed in"}
+                </p>
+              )}
+              <p className="truncate text-xs text-muted-foreground">
+                {role ? ROLE_LABEL[role] : ""}
+                {role === "moh_analyst"
+                  ? ", Ministry of Health"
+                  : isHospitalLoading
+                    ? ""
+                    : hospital?.name
+                      ? `, ${hospital.name}`
+                      : ""}
+              </p>
             </div>
-          </div>
+          </Link>
         </SidebarHeader>
 
         <SidebarGroup>

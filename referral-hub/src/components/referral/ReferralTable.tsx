@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { differenceInYears, formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 import {
   Table,
   TableBody,
@@ -12,46 +11,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import { useGetDepartmentByIdQuery } from "@/features/department/department";
 import { ReferralListItem } from "@/types/referral-list";
-
-// ── Status badge ──────────────────────────────────────────────────────────────
-const STATUS_STYLES: Record<string, string> = {
-  DRAFT:     "bg-slate-100 text-slate-700 border-slate-200",
-  SUBMITTED: "bg-blue-100 text-blue-700 border-blue-200",
-  PENDING:   "bg-amber-100 text-amber-700 border-amber-200",
-  ACCEPTED:  "bg-emerald-100 text-emerald-700 border-emerald-200",
-  REJECTED:  "bg-red-100 text-red-700 border-red-200",
-  COMPLETED: "bg-gray-100 text-gray-700 border-gray-200",
-};
-
-function StatusBadge({ status }: { status: string }) {
-  const cls = STATUS_STYLES[status?.toUpperCase()] ?? "bg-gray-100 text-gray-600 border-gray-200";
-  return (
-    <Badge variant="outline" className={`text-[11px] font-medium capitalize ${cls}`}>
-      {status?.toLowerCase()}
-    </Badge>
-  );
-}
-
-// ── Condition chip ────────────────────────────────────────────────────────────
-const CONDITION_STYLES: Record<string, string> = {
-  CRITICAL:  "bg-red-50 text-red-700 ring-red-100",
-  UNSTABLE:  "bg-orange-50 text-orange-700 ring-orange-100",
-  STABLE:    "bg-emerald-50 text-emerald-700 ring-emerald-100",
-  IMPROVING: "bg-blue-50 text-blue-700 ring-blue-100",
-};
-function ConditionChip({ value }: { value: string }) {
-  const cls = CONDITION_STYLES[value?.toUpperCase()] ?? "bg-gray-50 text-gray-600 ring-gray-100";
-  return (
-    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 capitalize ${cls}`}>
-      {value?.toLowerCase() ?? "—"}
-    </span>
-  );
-}
+import { StatusBadge, UrgencyBadge } from "@/components/StatusBadge";
 
 // ── Department Resolver ────────────────────────────────────────────────────────
 function DepartmentName({
@@ -103,7 +67,7 @@ function ListDepartmentLabel({ referral }: { referral: ReferralListItem }) {
 function RowSkeleton() {
   return (
     <TableRow>
-      {[80, 140, 160, 100, 80, 72, 90].map((w, i) => (
+      {[140, 160, 100, 80, 72, 90].map((w, i) => (
         <TableCell key={i} className="py-3 px-4">
           <Skeleton className="h-4 rounded" style={{ width: w }} />
         </TableCell>
@@ -156,29 +120,27 @@ export function ReferralTable({
         <Table className="min-w-[720px]">
           <TableHeader className="sticky top-0 z-10 bg-muted/60 backdrop-blur-sm">
             <TableRow className="hover:bg-transparent border-b border-border/60">
-              <TableHead className="w-[90px] px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                ID
-              </TableHead>
-              <TableHead className="px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+
+              <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
                 Patient
               </TableHead>
-              <TableHead className="hidden md:table-cell px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <TableHead className="hidden md:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
                 Diagnosis
               </TableHead>
-              <TableHead className="hidden sm:table-cell px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <TableHead className="hidden sm:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
                 Department
               </TableHead>
-              <TableHead className="hidden md:table-cell px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <TableHead className="hidden md:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
                 Condition
               </TableHead>
-              <TableHead className="px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
                 Status
               </TableHead>
-              <TableHead className="hidden lg:table-cell px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              <TableHead className="hidden lg:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
                 Date
               </TableHead>
               {actionSlot && (
-                <TableHead className="px-4 py-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
                   Actions
                 </TableHead>
               )}
@@ -191,7 +153,7 @@ export function ReferralTable({
               : rows.length === 0
               ? (
                 <TableRow>
-                  <TableCell colSpan={actionSlot ? 8 : 7} className="py-16 text-center">
+                  <TableCell colSpan={actionSlot ? 7 : 6} className="py-16 text-center">
                     <div className="flex flex-col items-center gap-2 text-muted-foreground">
                       <FileText className="h-8 w-8 opacity-30" />
                       <p className="text-sm">No referrals found</p>
@@ -202,7 +164,6 @@ export function ReferralTable({
               : rows.map((ref) => {
                   const fullName = [ref.patient_first_name, ref.patient_middle_name, ref.patient_last_name]
                     .filter(Boolean).join(" ");
-                  const shortId  = ref.id?.slice(0, 8) ?? "—";
                   const dateStr  = ref.created_at
                     ? formatDistanceToNow(new Date(ref.created_at), { addSuffix: true })
                     : "—";
@@ -212,15 +173,7 @@ export function ReferralTable({
                       key={ref.id}
                       className="group border-b border-border/40 transition-colors hover:bg-muted/40"
                     >
-                      {/* ID — the entire row is navigable via this Link spanning the cell */}
-                      <TableCell className="p-0 w-[90px]">
-                        <Link
-                          href={`${detailHrefPrefix}/${ref.id}`}
-                          className="flex items-center px-4 py-3 h-full font-mono text-xs text-muted-foreground group-hover:text-foreground"
-                        >
-                          {shortId}
-                        </Link>
-                      </TableCell>
+
 
                       <TableCell className="p-0">
                         <Link href={`${detailHrefPrefix}/${ref.id}`} className="flex flex-col px-4 py-3 h-full gap-0.5">
@@ -231,8 +184,8 @@ export function ReferralTable({
                       </TableCell>
 
                       <TableCell className="hidden md:table-cell p-0">
-                        <Link href={`${detailHrefPrefix}/${ref.id}`} className="flex items-center px-4 py-3 h-full text-sm text-foreground/80">
-                          {ref.diagnosis || "—"}
+                        <Link href={`${detailHrefPrefix}/${ref.id}`} className="flex items-center px-4 py-3 h-full text-sm text-foreground/80 max-w-[22rem]">
+                          <span className="line-clamp-2">{ref.diagnosis || "—"}</span>
                         </Link>
                       </TableCell>
 
@@ -244,7 +197,7 @@ export function ReferralTable({
 
                       <TableCell className="hidden md:table-cell p-0">
                         <Link href={`${detailHrefPrefix}/${ref.id}`} className="flex items-center px-4 py-3 h-full">
-                          <ConditionChip value={ref.condition_at_referral} />
+                          <UrgencyBadge level={ref.condition_at_referral} />
                         </Link>
                       </TableCell>
 

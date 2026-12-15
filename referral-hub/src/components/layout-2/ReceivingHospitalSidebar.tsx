@@ -207,7 +207,7 @@ export function ReceivingHospitalSidebar() {
 
         <div className="mt-4 flex flex-col items-center justify-center gap-2 rounded-2xl border border-border/60 bg-background/80 p-3 text-center shadow-sm backdrop-blur-sm">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
               <Sparkles className="h-3 w-3" />
               Active role
             </span>
@@ -226,7 +226,7 @@ export function ReceivingHospitalSidebar() {
       <SidebarContent className="p-3 pt-5 gap-1">
         {groupedNav.map((section) => (
           <SidebarGroup key={section.group}>
-            <div className="px-2 pb-2 pt-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
+            <div className="px-2 pb-2 pt-2 text-xs font-semibold text-muted-foreground">
               {section.group}
             </div>
             <SidebarGroupContent>

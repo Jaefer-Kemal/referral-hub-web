@@ -110,7 +110,7 @@ export const ReferralLogsStats = ({
               )}
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500 tracking-wider uppercase mb-1">
+              <p className="text-xs font-semibold text-slate-500 mb-1">
                 {stat.label}
               </p>
               <h3 className="text-3xl font-bold text-slate-900 dark:text-slate-50 mb-1">{stat.value}</h3>

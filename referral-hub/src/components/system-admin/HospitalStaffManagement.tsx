@@ -470,7 +470,7 @@ function HospitalCard({ hospital, onSelect }: HospitalCardProps) {
       </div>
 
       <div className="mt-auto flex items-center justify-between border-t border-border/60 pt-3">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <span className="text-xs font-semibold text-muted-foreground">
           {hospital.tier_level || "—"}
         </span>
         <span className="inline-flex items-center gap-1 text-xs font-medium text-primary group-hover:underline">

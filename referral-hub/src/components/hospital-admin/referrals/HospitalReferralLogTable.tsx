@@ -18,9 +18,10 @@ import {
 } from "@/components/ui/table";
 import { useGetReferralsLogQuery } from "@/features/hospitalAdmin/hospitalAdminApi";
 import type { HospitalReferralLogEntry } from "@/types/hospital-admin";
+import { statusLabel } from "@/lib/referralStatus";
 
 function formatStatus(status: string) {
-  return status.replace(/_/g, " ");
+  return statusLabel(status);
 }
 
 function formatLogTimestamp(value: string) {

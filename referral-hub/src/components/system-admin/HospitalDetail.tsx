@@ -312,7 +312,7 @@ export function HospitalDetail({ hospitalId }: HospitalDetailProps) {
           <div className="flex items-start gap-2">
             <MapPin className="mt-0.5 h-4 w-4 text-muted-foreground" />
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Address
               </p>
               <p className="text-foreground">{hospital.address || "-"}</p>
@@ -321,26 +321,26 @@ export function HospitalDetail({ hospitalId }: HospitalDetailProps) {
           <div className="flex items-start gap-2">
             <Phone className="mt-0.5 h-4 w-4 text-muted-foreground" />
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Contact phone
               </p>
               <p className="text-foreground">{hospital.contact_phone || "-"}</p>
             </div>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Region
             </p>
             <p className="text-foreground">{hospital.region || "-"}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Tier level
             </p>
             <p className="text-foreground">{hospital.tier_level || "-"}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Created at
             </p>
             <p className="text-foreground">
@@ -348,7 +348,7 @@ export function HospitalDetail({ hospitalId }: HospitalDetailProps) {
             </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Updated at
             </p>
             <p className="text-foreground">
@@ -487,13 +487,13 @@ export function HospitalDetail({ hospitalId }: HospitalDetailProps) {
           <Table>
             <TableHeader>
               <TableRow className="border-border/60 bg-muted/40 hover:bg-muted/40">
-                <TableHead className="px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                <TableHead className="px-6 py-4 text-xs font-semibold text-muted-foreground">
                   Department
                 </TableHead>
-                <TableHead className="px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                <TableHead className="px-6 py-4 text-xs font-semibold text-muted-foreground">
                   Daily limit
                 </TableHead>
-                <TableHead className="px-6 py-4 text-right text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                <TableHead className="px-6 py-4 text-right text-xs font-semibold text-muted-foreground">
                   Actions
                 </TableHead>
               </TableRow>

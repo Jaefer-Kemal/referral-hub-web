@@ -338,7 +338,7 @@ const ReferralReview = () => {
       {/* ═══════════ Returned Referral Cards Strip ═══════════ */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
+          <h2 className="text-sm font-bold text-muted-foreground">
             Returned Referrals ({returnedReferrals.length})
           </h2>
           <div className="flex gap-2">
@@ -388,7 +388,7 @@ const ReferralReview = () => {
                           {r.patient_first_name} {r.patient_last_name}
                         </h3>
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground uppercase tracking-widest">
+                          <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
                             #REF-{r.id.slice(0, 8)}
                           </span>
                         </div>
@@ -407,7 +407,7 @@ const ReferralReview = () => {
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">Department</p>
+                        <p className="text-xs font-bold text-muted-foreground/70">Department</p>
                         <div className="flex items-center gap-1.5 overflow-hidden">
                           <div className={`p-1 rounded-md ${selectedId === r.id ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                             <Stethoscope className="h-3 w-3" />
@@ -419,7 +419,7 @@ const ReferralReview = () => {
                       </div>
 
                       <div className="space-y-1.5">
-                        <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/70">Returned Date</p>
+                        <p className="text-xs font-bold text-muted-foreground/70">Returned Date</p>
                         <div className="flex items-center gap-1.5">
                           <div className={`p-1 rounded-md ${selectedId === r.id ? "bg-amber-50 text-amber-600" : "bg-muted text-muted-foreground"}`}>
                             <Clock className="h-3 w-3" />
@@ -466,7 +466,7 @@ const ReferralReview = () => {
                     </blockquote>
                     <div className="flex items-center gap-2">
                       <div className="h-px w-6 bg-rose-300" />
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                      <p className="text-[11px] font-bold text-rose-700">
                         — {referral?.comments?.[referral.comments.length - 1]?.author || "INTAKE SPECIALIST"}
                       </p>
                     </div>
@@ -488,14 +488,14 @@ const ReferralReview = () => {
               <CardContent className="p-6">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Full Name</p>
+                    <p className="text-xs font-bold text-muted-foreground">Full Name</p>
                     <p className="text-sm font-bold text-foreground">
                       {referral?.patient?.first_name} {referral?.patient?.middle_name || ""}{" "}
                       {referral?.patient?.last_name}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <p className="text-xs font-bold text-muted-foreground">
                       Date of Birth
                     </p>
                     <p className="text-sm font-bold text-foreground">
@@ -509,7 +509,7 @@ const ReferralReview = () => {
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <p className="text-xs font-bold text-muted-foreground">
                       National ID
                     </p>
                     <p className="text-sm font-bold text-foreground">
@@ -517,19 +517,19 @@ const ReferralReview = () => {
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Sex</p>
+                    <p className="text-xs font-bold text-muted-foreground">Sex</p>
                     <p className="text-sm font-bold text-foreground capitalize">
                       {referral?.patient?.sex || "N/A"}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Phone</p>
+                    <p className="text-xs font-bold text-muted-foreground">Phone</p>
                     <p className="text-sm font-bold text-foreground">
                       {referral?.patient?.phone_number || "N/A"}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <p className="text-xs font-bold text-muted-foreground">
                       Home Region
                     </p>
                     <p className="text-sm font-bold text-foreground">
@@ -1056,7 +1056,7 @@ const ReferralReview = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <div className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <span className="text-[11px] font-bold text-muted-foreground">
                       Editing Draft
                     </span>
                   </div>
@@ -1080,7 +1080,7 @@ const ReferralReview = () => {
                 </div>
 
                 <div className="pt-6 border-t border-dashed border-border/60">
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4">
+                  <h4 className="text-xs font-bold text-muted-foreground mb-4">
                     Submission Summary
                   </h4>
                   <div className="space-y-4">

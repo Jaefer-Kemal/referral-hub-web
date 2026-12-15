@@ -15,21 +15,11 @@ import {
   Pie,
 } from "recharts";
 import {
-  ChevronRight,
-  BarChart3,
-  CheckCircle2,
-  XCircle,
-  Building2,
-  Clock,
-  ArrowUpRight,
-  ArrowDownRight,
   AlertOctagon,
   ShieldAlert,
   Activity,
-  FlaskConical,
-} from "lucide-react";
+  } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Progress } from "@/components/ui/progress";
 import {
   Table,
   TableBody,
@@ -38,7 +28,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
 import {
   useGetDashboardSummaryQuery,
   useGetDiseaseHotspotsQuery,
@@ -66,19 +55,10 @@ import {
   mohPageShell,
   mohTableWrap,
 } from "@/lib/mohAnalyticsUi";
+import { StatStrip } from "@/components/shared/StatStrip";
 
 // --- Sub-component Types ---
 
-interface KPICardProps {
-  title: string;
-  value: string;
-  trend?: string;
-  trendType?: "up" | "down" | "stable";
-  icon: React.ElementType;
-  iconBg: string;
-  iconColor: string;
-  isLoading?: boolean;
-}
 
 const DashboardProgress = ({ value, className, color }: { value: number; className?: string; color: string }) => (
   <div className={cn("relative h-2 w-full overflow-hidden rounded-full bg-muted/50", className)}>
@@ -121,14 +101,10 @@ export function AnalyticsHeader({
   return (
     <div className="flex flex-col space-y-6 md:flex-row md:items-center md:justify-between md:space-y-0 pb-2">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase">
-          <span>MOH Analytics</span>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-primary/80">National Dashboard</span>
-        </div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          National Healthcare Overview
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          National referrals
         </h1>
+        <p className="text-sm text-muted-foreground">Referrals between hospitals across the country, for the period you choose.</p>
       </div>
       <MohAnalyticsFilters
         regionOptions={regionOptions}
@@ -148,111 +124,31 @@ export function AnalyticsHeader({
   );
 }
 
-function KPICard({ title, value, trend, trendType, icon: Icon, iconBg, iconColor, isLoading }: KPICardProps) {
-  if (isLoading) {
-    return (
-      <div className="bg-card rounded-xl p-5 border border-border/40 shadow-sm animate-pulse">
-        <div className="flex items-start justify-between mb-4">
-          <div className={cn("p-2.5 rounded-lg", iconBg)}>
-            <Icon className={cn("h-5 w-5", iconColor)} />
-          </div>
-        </div>
-        <div>
-          <div className="h-3 bg-muted rounded w-20 mb-2"></div>
-          <div className="h-8 bg-muted rounded w-24"></div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-card rounded-xl p-5 border border-border/40 shadow-sm hover:shadow-md transition-all duration-200">
-      <div className="flex items-start justify-between mb-4">
-        <div className={cn("p-2.5 rounded-lg", iconBg)}>
-          <Icon className={cn("h-5 w-5", iconColor)} />
-        </div>
-        {trend && (
-          <div className={cn(
-            "flex items-center gap-0.5 px-2 py-1 rounded-full text-[10px] font-bold",
-            trendType === "up" && "bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20",
-            trendType === "down" && "bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20",
-            trendType === "stable" && "bg-muted text-muted-foreground border border-border"
-          )}>
-            {trendType === "up" && <ArrowUpRight className="h-3 w-3" />}
-            {trendType === "down" && <ArrowDownRight className="h-3 w-3" />}
-            {trend}
-          </div>
-        )}
-      </div>
-      <div>
-        <p className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest mb-1">{title}</p>
-        <p className="text-2xl font-bold tracking-tight text-foreground">{value}</p>
-      </div>
-    </div>
-  );
-}
-
 export function KPICards({ queryParams }: { queryParams: MohQueryParams }) {
   const { data: summary, isLoading, isError, refetch } =
     useGetDashboardSummaryQuery(queryParams);
 
-  const metrics = [
-    {
-      title: "Total Referrals",
-      value: summary?.total_referrals?.toLocaleString() || "0",
-      icon: BarChart3,
-      iconBg: "bg-blue-500/10",
-      iconColor: "text-blue-500",
-    },
-    {
-      title: "Accepted Rate",
-      value: `${summary?.acceptance_rate_percentage?.toFixed(1) || 0}%`,
-      icon: CheckCircle2,
-      iconBg: "bg-green-500/10",
-      iconColor: "text-green-500",
-    },
-    {
-      title: "Rejected",
-      value: summary?.total_rejected?.toLocaleString() || "0",
-      icon: XCircle,
-      iconBg: "bg-red-500/10",
-      iconColor: "text-red-500",
-    },
-    {
-      title: "Admitted",
-      value: summary?.total_admitted?.toLocaleString() || "0",
-      icon: Building2,
-      iconBg: "bg-indigo-500/10",
-      iconColor: "text-indigo-500",
-    },
-    {
-      title: "Avg. Processing",
-      value: `${summary?.average_turnaround_hours?.toFixed(1) || 0} hrs`,
-      icon: Clock,
-      iconBg: "bg-orange-500/10",
-      iconColor: "text-orange-500",
-    },
-    {
-      title: "Avg. Severity",
-      value: summary?.average_ml_severity_score?.toFixed(1) || "0",
-      icon: FlaskConical,
-      iconBg: "bg-purple-500/10",
-      iconColor: "text-purple-500",
-    },
-  ];
-
   if (isError) {
-    return (
-      <MohQueryState isLoading={false} isError onRetry={() => refetch()} />
-    );
+    return <MohQueryState isLoading={false} isError onRetry={() => refetch()} />;
   }
 
+  const completed = summary?.total_admitted ?? 0;
+  const hours = summary?.average_turnaround_hours ?? 0;
+  const turnaround =
+    completed === 0 ? "–" : hours < 1 ? "Under 1 hour" : hours < 48 ? `${hours.toFixed(1)} hours` : `${(hours / 24).toFixed(1)} days`;
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-      {metrics.map((metric, i) => (
-        <KPICard key={i} {...metric} isLoading={isLoading} />
-      ))}
-    </div>
+    <StatStrip
+      loading={isLoading}
+      stats={[
+        { label: "Referrals", value: (summary?.total_referrals ?? 0).toLocaleString() },
+        { label: "Accepted", value: `${(summary?.acceptance_rate_percentage ?? 0).toFixed(0)}%`, hint: "of referrals with a decision" },
+        { label: "Declined", value: (summary?.total_rejected ?? 0).toLocaleString() },
+        { label: "Completed", value: completed.toLocaleString() },
+        { label: "Time to completion", value: turnaround, hint: "average, from referral" },
+        { label: "AI urgency score", value: (summary?.average_ml_severity_score ?? 0).toFixed(0), hint: "average, 0 to 100" },
+      ]}
+    />
   );
 }
 
@@ -273,7 +169,7 @@ export function ReferralTrends({ queryParams }: { queryParams: MohQueryParams })
     <div className="bg-card rounded-xl p-6 border border-border/40 shadow-sm h-full flex flex-col">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-sm font-bold text-foreground">National Referral Trends</h2>
+          <h2 className="text-sm font-semibold text-foreground">Referrals over time</h2>
           <p className="text-[10px] text-muted-foreground/60 font-medium">
             Volume by period ({queryParams.granularity ?? "month"})
           </p>
@@ -300,17 +196,17 @@ export function ReferralTrends({ queryParams }: { queryParams: MohQueryParams })
               />
               <YAxis hide />
               <Tooltip
-                cursor={{ fill: "hsl(var(--muted))", radius: 4 }}
+                cursor={{ fill: "var(--muted)", radius: 4 }}
                 content={({ active, payload }) => {
                   if (active && payload?.length && payload[0]?.payload) {
                     const p = payload[0].payload as (typeof chartData)[0];
                     return (
                       <div className="bg-popover text-popover-foreground p-2 border border-border shadow-xl rounded-lg text-xs space-y-0.5">
-                        <p className="font-bold text-muted-foreground uppercase">{p.period}</p>
+                        <p className="font-semibold text-muted-foreground">{p.period}</p>
                         <p>Total: {p.total?.toLocaleString()}</p>
                         <p className="text-green-600">Accepted: {p.accepted?.toLocaleString()}</p>
-                        <p className="text-red-600">Rejected: {p.rejected?.toLocaleString()}</p>
-                        <p className="text-orange-600">Emergency: {p.emergency?.toLocaleString()}</p>
+                        <p className="text-red-600">Declined: {p.rejected?.toLocaleString()}</p>
+                        <p className="text-muted-foreground">Critical or emergency: {p.emergency?.toLocaleString()}</p>
                       </div>
                     );
                   }
@@ -318,9 +214,9 @@ export function ReferralTrends({ queryParams }: { queryParams: MohQueryParams })
                 }}
               />
               <Legend wrapperStyle={{ fontSize: 10 }} />
-              <Bar dataKey="accepted" name="Accepted" stackId="a" fill="#22c55e" radius={[0, 0, 0, 0]} />
-              <Bar dataKey="rejected" name="Rejected" stackId="a" fill="#ef4444" />
-              <Bar dataKey="emergency" name="Emergency" fill="#f97316" radius={[4, 4, 0, 0]} barSize={20} />
+              <Bar dataKey="total" name="All referrals" fill="var(--muted-foreground)" fillOpacity={0.35} radius={[3, 3, 0, 0]} maxBarSize={32} />
+              <Bar dataKey="accepted" name="Accepted" fill="var(--primary)" radius={[3, 3, 0, 0]} maxBarSize={32} />
+              <Bar dataKey="rejected" name="Declined" fill="var(--destructive)" fillOpacity={0.8} radius={[3, 3, 0, 0]} maxBarSize={32} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -374,7 +270,7 @@ export function DiseaseHeatmap({ queryParams }: { queryParams: MohQueryParams })
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
           </div>
-          <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Active</span>
+          <span className="text-xs font-bold text-red-500">Active</span>
         </div>
       </div>
       
@@ -411,7 +307,7 @@ export function DiseaseHeatmap({ queryParams }: { queryParams: MohQueryParams })
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-sm font-black text-foreground">{hotspot.referral_count}</p>
-                      <p className="text-[9px] text-muted-foreground/60 font-bold uppercase">Cases</p>
+                      <p className="text-xs text-muted-foreground/60 font-bold">Cases</p>
                     </div>
                   </div>
                   
@@ -640,7 +536,7 @@ export function SeverityDistribution({ queryParams }: { queryParams: MohQueryPar
                 ? `${(totalReferrals / 1000).toFixed(1)}k`
                 : totalReferrals.toLocaleString()}
             </p>
-            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+            <p className="text-xs font-bold text-muted-foreground">
               Total
             </p>
           </div>
@@ -688,9 +584,9 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
     ).toFixed(0);
     alerts.push({
       id: "capacity",
-      title: "High Capacity Alert",
-      description: `${hospital.hospital_name} operating at ${capacityRate}% capacity with ${hospital.total_referrals_received} referrals.`,
-      status: "Critical Priority",
+      title: "Accepting almost every referral",
+      description: `${hospital.hospital_name} accepted ${capacityRate}% of ${hospital.total_referrals_received} referrals. Check it is not over capacity.`,
+      status: "Check capacity",
       priority: "critical",
       icon: AlertOctagon
     });
@@ -701,9 +597,9 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
   if (topHotspot && topHotspot.referral_count > 50) {
     alerts.push({
       id: "hotspot",
-      title: "Disease Hotspot Detected",
+      title: "Cluster of referrals",
       description: `${topHotspot.department_name} cases concentrated in ${topHotspot.region} with ${topHotspot.referral_count} referrals.`,
-      status: "Active Monitoring",
+      status: "Keep watching",
       priority: "warning",
       icon: ShieldAlert
     });
@@ -717,9 +613,9 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
   if (highRejectionHospitals.length > 0) {
     alerts.push({
       id: "rejection",
-      title: "High Rejection Rate",
-      description: `${highRejectionHospitals.length} hospital(s) with rejection rates above 30%. Review capacity and resources.`,
-      status: "Action Required",
+      title: "Many referrals declined",
+      description: `${highRejectionHospitals.length === 1 ? "One hospital declines" : `${highRejectionHospitals.length} hospitals decline`} more than 30% of referrals it receives.`,
+      status: "Review",
       priority: "warning",
       icon: Activity
     });
@@ -735,9 +631,9 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
   if (totalReferrals > 0 && parseFloat(criticalPercentage) > 15) {
     alerts.push({
       id: "critical",
-      title: "High Critical Cases",
-      description: `${criticalPercentage}% of referrals are critical severity (${totalCritical} cases). Ensure adequate emergency capacity.`,
-      status: "Monitoring",
+      title: "Many critical cases",
+      description: `${criticalPercentage}% of referrals (${totalCritical}) were critical when sent.`,
+      status: "Keep watching",
       priority: "info",
       icon: Activity
     });
@@ -747,9 +643,9 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
   if (summary && summary.acceptance_rate_percentage < 70) {
     alerts.push({
       id: "acceptance",
-      title: "Low National Acceptance Rate",
-      description: `Overall acceptance rate at ${summary.acceptance_rate_percentage.toFixed(1)}%. Consider capacity expansion initiatives.`,
-      status: "Strategic Review",
+      title: "Low acceptance nationally",
+      description: `${summary.acceptance_rate_percentage.toFixed(0)}% of decided referrals were accepted.`,
+      status: "Review",
       priority: "info",
       icon: Activity
     });
@@ -759,9 +655,9 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
   if (alerts.length === 0) {
     alerts.push({
       id: "normal",
-      title: "System Operating Normally",
-      description: "All metrics within acceptable ranges. No critical alerts at this time.",
-      status: "All Clear",
+      title: "Nothing unusual",
+      description: "No hospital or region stands out in this period.",
+      status: "No action needed",
       priority: "info",
       icon: Activity
     });
@@ -769,20 +665,14 @@ export function CriticalAlerts({ queryParams }: { queryParams: MohQueryParams })
 
   return (
     <div className="space-y-4">
-      <h2 className="text-sm font-bold text-foreground px-1">Critical Alerts</h2>
+      <h2 className="text-sm font-semibold text-foreground px-1">Worth a look</h2>
       <div className="space-y-3">
         {alerts.slice(0, 3).map((alert) => (
-          <div key={alert.id} className={cn("p-4 rounded-xl border flex gap-4 transition-all hover:translate-x-1 duration-200", alert.priority === "critical" && "bg-red-500/10 border-red-500/30", alert.priority === "warning" && "bg-orange-500/10 border-orange-500/30", alert.priority === "info" && "bg-blue-500/10 border-blue-500/30")}>
-            <div className={cn("h-10 w-10 shrink-0 rounded-lg flex items-center justify-center bg-card shadow-sm", alert.priority === "critical" && "text-red-500", alert.priority === "warning" && "text-orange-500", alert.priority === "info" && "text-blue-500")}>
-              <alert.icon className="h-5 w-5" />
-            </div>
-            <div className="space-y-1">
-              <h3 className="text-sm font-bold text-foreground">{alert.title}</h3>
+          <div key={alert.id} className={cn("p-4 rounded-xl border border-border bg-card border-l-4 flex gap-4", alert.priority === "critical" && "border-l-red-500", alert.priority === "warning" && "border-l-orange-500", alert.priority === "info" && "border-l-sky-500")}>
+                        <div className="space-y-1">
+              <h3 className="text-sm font-semibold text-foreground">{alert.title}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">{alert.description}</p>
-              <div className="pt-2 flex items-center gap-1.5">
-                <div className={cn("h-1.5 w-1.5 rounded-full", alert.priority === "critical" && "bg-red-500", alert.priority === "warning" && "bg-orange-500", alert.priority === "info" && "bg-blue-500")} />
-                <span className={cn("text-[10px] font-bold uppercase tracking-wider", alert.priority === "critical" && "text-red-600", alert.priority === "warning" && "text-orange-600", alert.priority === "info" && "text-blue-600")}>{alert.status}</span>
-              </div>
+              <p className="pt-1 text-xs font-medium text-foreground/80">{alert.status}</p>
             </div>
           </div>
         ))}
@@ -827,7 +717,7 @@ export function PerformanceMatrix({ queryParams }: { queryParams: MohQueryParams
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent border-none text-[10px] font-bold text-muted-foreground/60 uppercase tracking-widest">
+              <TableRow className="hover:bg-transparent border-none text-xs font-bold text-muted-foreground/60">
                 <TableHead className="py-4 pl-4">Hospital</TableHead>
                 <TableHead className="text-center">Total Referrals</TableHead>
                 <TableHead className="text-center">Acceptance Rate</TableHead>
@@ -888,14 +778,14 @@ export function UtilizationLeaderboard({ queryParams }: { queryParams: MohQueryP
     useGetHospitalLoadQuery(queryParams);
 
   const hospitals = hospitalLoadData?.data
-    ?.map((hospital, idx) => {
+    ?.map((hospital) => {
       const acceptanceRate = safePercent(
         hospital.total_accepted,
         hospital.total_referrals_received,
       );
       
       return {
-        id: String(idx + 1).padStart(2, '0'),
+        id: hospital.hospital_id ?? hospital.hospital_name,
         name: hospital.hospital_name,
         utilization: Math.round(acceptanceRate),
         totalReferrals: hospital.total_referrals_received,
@@ -930,21 +820,21 @@ export function UtilizationLeaderboard({ queryParams }: { queryParams: MohQueryP
 
   return (
     <div className="bg-card rounded-xl p-6 border border-border/40 shadow-sm h-full flex flex-col">
-      <h2 className="text-sm font-bold text-foreground mb-1">Acceptance Leaderboard</h2>
+      <h2 className="text-sm font-semibold text-foreground mb-1">Acceptance by hospital</h2>
       <p className="text-[10px] text-muted-foreground/60 mb-6">
-        Hospitals ranked by referral acceptance rate
+        Share of received referrals each hospital accepted
       </p>
       <div className="space-y-6 flex-1">
         {hospitals.length > 0 ? (
-          hospitals.map((hospital) => (
+          hospitals.map((hospital, rank) => (
             <div key={hospital.id} className="flex items-center gap-4">
-              <span className="text-xs font-black text-muted-foreground w-5">{hospital.id}</span>
+              <span className="w-5 text-xs font-semibold tabular-nums text-muted-foreground">{rank + 1}</span>
               <div className="flex-1 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-foreground">{hospital.name}</span>
-                  <span className="text-xs font-black text-foreground">{hospital.utilization}%</span>
+                  <span className="text-sm font-medium text-foreground">{hospital.name}</span>
+                  <span className="text-sm font-semibold tabular-nums text-foreground">{hospital.utilization}%</span>
                 </div>
-                <DashboardProgress value={hospital.utilization} className="h-1.5" color={hospital.utilization > 90 ? "bg-red-500" : "bg-blue-500"} />
+                <DashboardProgress value={hospital.utilization} className="h-1.5" color="bg-primary" />
               </div>
             </div>
           ))
@@ -954,9 +844,7 @@ export function UtilizationLeaderboard({ queryParams }: { queryParams: MohQueryP
           </div>
         )}
       </div>
-      <div className="pt-6 mt-6 border-t border-border/20">
-        <Button variant="ghost" className="w-full text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-muted-foreground hover:bg-muted/50">View All Rankings</Button>
-      </div>
+
     </div>
   );
 }

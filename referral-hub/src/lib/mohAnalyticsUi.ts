@@ -18,8 +18,8 @@ export const mohMetricTile =
 export const mohTableWrap = "w-full overflow-x-auto -mx-1 px-1";
 
 /** Recharts axis/grid strokes that work in light and dark */
-export const mohChartGridStroke = "hsl(var(--border))";
-export const mohChartTickFill = "hsl(var(--muted-foreground))";
+export const mohChartGridStroke = "var(--border)";
+export const mohChartTickFill = "var(--muted-foreground)";
 
 /** Icon wells that work in light and dark */
 export const mohIconBlue = "bg-blue-500/10";

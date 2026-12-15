@@ -16,11 +16,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import {
   formatReferralPatientName,
-  humanizeReferralValue,
   type ReferralListItem,
 } from "@/types/referral-list";
-import { StatusBadge } from "@/components/StatusBadge";
-import { cn } from "@/lib/utils";
+import { StatusBadge, UrgencyBadge } from "@/components/StatusBadge";
 
 interface ReferralDashboardTableProps {
   data?: ReferralListItem[];
@@ -33,26 +31,6 @@ interface ReferralDashboardTableProps {
   detailHrefPrefix?: string;
 }
 
-function ConditionBadge({ condition }: { condition?: string }) {
-  if (!condition) return <span className="text-xs text-muted-foreground">—</span>;
-  const normalized = condition.toUpperCase();
-  return (
-    <Badge
-      variant="outline"
-      className={cn(
-        "text-[10px] font-medium capitalize",
-        normalized === "CRITICAL" &&
-          "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200",
-        normalized === "UNSTABLE" &&
-          "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-        normalized === "STABLE" &&
-          "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200",
-      )}
-    >
-      {humanizeReferralValue(condition)}
-    </Badge>
-  );
-}
 
 export function ReferralDashboardTable({
   data = [],
@@ -78,19 +56,19 @@ export function ReferralDashboardTable({
         <Table className="min-w-[520px]">
           <TableHeader className="sticky top-0 z-10 border-b border-border/40 bg-muted/40 backdrop-blur-sm">
             <TableRow className="border-b-0 hover:bg-transparent">
-              <TableHead className="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <TableHead className="px-4 py-2.5 text-xs font-medium text-muted-foreground">
                 Patient
               </TableHead>
-              <TableHead className="hidden px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground md:table-cell">
+              <TableHead className="hidden px-4 py-2.5 text-xs font-medium text-muted-foreground md:table-cell">
                 Diagnosis
               </TableHead>
-              <TableHead className="hidden px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-muted-foreground sm:table-cell">
+              <TableHead className="hidden px-4 py-2.5 text-center text-xs font-medium text-muted-foreground sm:table-cell">
                 Condition
               </TableHead>
-              <TableHead className="px-4 py-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <TableHead className="px-4 py-2.5 text-center text-xs font-medium text-muted-foreground">
                 Status
               </TableHead>
-              <TableHead className="hidden px-4 py-2.5 text-right text-[10px] font-bold uppercase tracking-wider text-muted-foreground lg:table-cell">
+              <TableHead className="hidden px-4 py-2.5 text-right text-xs font-medium text-muted-foreground lg:table-cell">
                 Submitted
               </TableHead>
             </TableRow>
@@ -161,7 +139,7 @@ export function ReferralDashboardTable({
                           </Link>
                         </TableCell>
 
-                        <TableCell className="hidden p-0 md:table-cell">
+                        <TableCell className="hidden max-w-[16rem] p-0 md:table-cell xl:max-w-[22rem]">
                           <Link
                             href={detailHref}
                             className="flex min-w-0 flex-col gap-1 px-4 py-2.5"
@@ -185,7 +163,7 @@ export function ReferralDashboardTable({
                             href={detailHref}
                             className="flex items-center justify-center px-4 py-2.5"
                           >
-                            <ConditionBadge condition={ref.condition_at_referral} />
+                            <UrgencyBadge level={ref.condition_at_referral} />
                           </Link>
                         </TableCell>
 

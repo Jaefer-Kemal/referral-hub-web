@@ -83,7 +83,7 @@ export const ActivityStats = ({ logs, totalCount, isLoading }: ActivityStatsProp
                 <stat.icon className={`h-6 w-6 ${stat.iconColor}`} />
               </div>
               <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+                <p className="text-xs font-bold text-slate-400 mb-1">
                   {stat.label}
                 </p>
                 <div className="flex items-baseline gap-2">

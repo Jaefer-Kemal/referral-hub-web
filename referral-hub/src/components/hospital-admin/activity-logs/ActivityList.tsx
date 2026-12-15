@@ -115,25 +115,25 @@ export const ActivityList = ({
         <Table>
           <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
             <TableRow>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
                 Time
               </TableHead>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
                 User
               </TableHead>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
                 Action
               </TableHead>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
                 Resource
               </TableHead>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
                 Category
               </TableHead>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
                 IP
               </TableHead>
-              <TableHead className="text-[10px] font-bold uppercase tracking-wider text-slate-400 min-w-[200px]">
+              <TableHead className="text-xs font-bold text-slate-400 min-w-[200px]">
                 User agent
               </TableHead>
             </TableRow>
@@ -169,7 +169,7 @@ export const ActivityList = ({
                   <TableCell className="align-top py-3">
                     <Badge
                       variant="outline"
-                      className={`${getCategoryColor(category)} py-0 px-2 text-[10px] font-bold rounded-md uppercase tracking-wide border w-fit`}
+                      className={`${getCategoryColor(category)} py-0 px-2 text-xs font-bold rounded-md border w-fit`}
                     >
                       {category}
                     </Badge>
@@ -188,7 +188,7 @@ export const ActivityList = ({
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-2">
-        <div className="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-400">
           <span className="normal-case font-normal text-xs text-slate-600 dark:text-slate-400">
             {clientFilterActive ? (
               <>

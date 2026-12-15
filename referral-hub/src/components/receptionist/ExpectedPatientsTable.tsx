@@ -36,6 +36,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { ReceptionistMissReason } from "@/types/receptionist";
 import { useReceptionistDepartmentScope } from "@/lib/useReceptionistDepartmentScope";
+import { UrgencyBadge } from "@/components/StatusBadge";
+import { formatDayTime, shortRef } from "@/lib/referralStatus";
 
 export function ExpectedPatientsTable() {
   const [page, setPage] = useState(1);
@@ -163,15 +165,17 @@ export function ExpectedPatientsTable() {
 
   const filterLabel =
     arrivalFilter === "ALL"
-      ? "All Statuses"
-      : `${arrivalFilter[0]}${arrivalFilter.slice(1).toLowerCase()}`;
+      ? "All patients"
+      : arrivalFilter === "PENDING"
+        ? "Not arrived yet"
+        : `${arrivalFilter[0]}${arrivalFilter.slice(1).toLowerCase()}`;
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
-      <div className="px-4 py-4 sm:px-6 border-b border-slate-200 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-50">
+    <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+      <div className="px-4 py-4 sm:px-6 border-b border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-muted/40">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Expected Patients</h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h2 className="text-base font-semibold text-foreground">Expected patients</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">
             Scheduled arrivals for the next 48 hours
             {myDepartmentName ? ` · actions limited to ${myDepartmentName}` : ""}
           </p>
@@ -182,7 +186,7 @@ export function ExpectedPatientsTable() {
             <Button
               variant="outline"
               size="sm"
-              className="text-slate-600 border-slate-300 text-xs h-9"
+              className="text-muted-foreground border-border text-xs h-9"
             >
               <Filter className="mr-1.5 h-3.5 w-3.5" />
               {filterLabel}
@@ -195,7 +199,7 @@ export function ExpectedPatientsTable() {
                 setArrivalFilter("ALL");
               }}
             >
-              All Statuses
+              All patients
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
@@ -203,7 +207,7 @@ export function ExpectedPatientsTable() {
                 setArrivalFilter("PENDING");
               }}
             >
-              Pending
+              Not arrived yet
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
@@ -227,24 +231,24 @@ export function ExpectedPatientsTable() {
 
       <div className="overflow-x-auto">
         <Table className="min-w-[760px]">
-          <TableHeader className="bg-slate-50">
-            <TableRow className="border-b border-slate-200">
-              <TableHead className="text-xs font-semibold text-slate-600 uppercase tracking-wide py-3 px-4 sm:px-6">
+          <TableHeader className="bg-muted/40">
+            <TableRow className="border-b border-border">
+              <TableHead className="text-xs font-medium text-muted-foreground py-3 px-4 sm:px-6">
                 Patient
               </TableHead>
-              <TableHead className="hidden md:table-cell text-xs font-semibold text-slate-600 uppercase tracking-wide py-3">
+              <TableHead className="hidden md:table-cell text-xs font-medium text-muted-foreground py-3">
                 Department
               </TableHead>
-              <TableHead className="text-xs font-semibold text-slate-600 uppercase tracking-wide py-3">
+              <TableHead className="text-xs font-medium text-muted-foreground py-3">
                 Arrival
               </TableHead>
-              <TableHead className="hidden lg:table-cell text-xs font-semibold text-slate-600 uppercase tracking-wide py-3">
-                Source
+              <TableHead className="hidden lg:table-cell text-xs font-medium text-muted-foreground py-3">
+                Referred from
               </TableHead>
-              <TableHead className="hidden sm:table-cell text-xs font-semibold text-slate-600 uppercase tracking-wide py-3 text-center">
-                Urgency
+              <TableHead className="hidden sm:table-cell text-xs font-medium text-muted-foreground py-3 text-center">
+                Condition
               </TableHead>
-              <TableHead className="text-xs font-semibold text-slate-600 uppercase tracking-wide py-3 text-right px-4 sm:px-6">
+              <TableHead className="text-xs font-medium text-muted-foreground py-3 text-right px-4 sm:px-6">
                 Actions
               </TableHead>
             </TableRow>
@@ -253,7 +257,7 @@ export function ExpectedPatientsTable() {
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={6} className="py-12 text-center">
-                  <div className="flex flex-col items-center justify-center text-slate-400">
+                  <div className="flex flex-col items-center justify-center text-muted-foreground">
                     <Loader2 className="h-6 w-6 animate-spin mb-2" />
                     <p className="text-sm">Loading patients...</p>
                   </div>
@@ -267,7 +271,7 @@ export function ExpectedPatientsTable() {
               </TableRow>
             ) : patients.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-12 text-center text-slate-400">
+                <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
                   No expected patients found.
                 </TableCell>
               </TableRow>
@@ -276,55 +280,39 @@ export function ExpectedPatientsTable() {
                 const initials = `${patient.patient_first_name?.[0] || ""}${patient.patient_last_name?.[0] || ""}`;
                 const fullName = `${patient.patient_first_name || ""} ${patient.patient_last_name || ""}`;
 
-                let urgencyColor = "bg-blue-50 text-blue-600 border-blue-200";
-                if (patient.urgency === "HIGH" || patient.urgency === "EMERGENCY")
-                  urgencyColor = "bg-red-50 text-red-600 border-red-200";
-                if (patient.urgency === "URGENT")
-                  urgencyColor = "bg-orange-50 text-orange-600 border-orange-200";
-
                 return (
                   <TableRow
                     key={patient.id}
-                    className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
+                    className="border-b border-border hover:bg-muted/40 transition-colors"
                   >
                     <TableCell className="py-4 px-4 sm:px-6">
                       <div className="flex items-center gap-3">
-                        <Avatar className="h-9 w-9 rounded-full bg-slate-200">
-                          <AvatarFallback className="text-xs font-semibold text-slate-600 bg-slate-200">
+                        <Avatar className="h-9 w-9 rounded-full bg-muted">
+                          <AvatarFallback className="text-xs font-medium text-muted-foreground bg-muted">
                             {initials}
                           </AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="font-medium text-slate-900 text-sm">
+                          <p className="font-medium text-foreground text-sm">
                             {fullName}
                           </p>
-                          <p className="text-xs text-slate-500">
-                            {patient.referral_id || patient.id}
+                          <p className="text-xs text-muted-foreground">
+                            {shortRef(patient.referral_id || patient.id)}
                           </p>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
-                      <p className="text-sm text-slate-700">
+                      <p className="text-sm text-foreground/80">
                         {patient.department_name || "N/A"}
                       </p>
                     </TableCell>
                     <TableCell>
                       <div className="space-y-1">
-                        <p className="text-sm font-medium text-slate-900">
-                          {patient.scheduled_time ||
-                            (patient.appointment_date
-                              ? new Date(patient.appointment_date).toLocaleTimeString(
-                                  "en-US",
-                                  { hour: "2-digit", minute: "2-digit" },
-                                )
-                              : "—")}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {patient.scheduled_date ||
-                            (patient.appointment_date
-                              ? patient.appointment_date.slice(0, 10)
-                              : "Not scheduled")}
+                        <p className="text-sm font-medium text-foreground">
+                          {patient.appointment_date
+                            ? formatDayTime(patient.appointment_date)
+                            : patient.scheduled_date || "Not scheduled"}
                         </p>
                         {patient.arrival_status === "ARRIVED" ||
                         patient.arrival_status === "ADMITTED" ? (
@@ -338,7 +326,7 @@ export function ExpectedPatientsTable() {
                         ) : (
                           <Badge
                             variant="outline"
-                            className="text-[10px] text-slate-600"
+                            className="text-[10px] text-muted-foreground"
                           >
                             Awaiting arrival
                           </Badge>
@@ -346,17 +334,12 @@ export function ExpectedPatientsTable() {
                       </div>
                     </TableCell>
                     <TableCell className="hidden lg:table-cell">
-                      <p className="text-sm text-slate-700">
-                        {patient.source_facility || "Unknown"}
+                      <p className="text-sm text-foreground/80">
+                        {patient.source_facility || "—"}
                       </p>
                     </TableCell>
                     <TableCell className="hidden sm:table-cell text-center">
-                      <Badge
-                        variant="outline"
-                        className={`text-xs font-medium border ${urgencyColor}`}
-                      >
-                        {patient.urgency || "ROUTINE"}
-                      </Badge>
+                      <UrgencyBadge level={patient.urgency} />
                     </TableCell>
                     <TableCell className="text-right px-4 sm:px-6">
                       <div className="flex justify-end items-center gap-2">
@@ -372,8 +355,8 @@ export function ExpectedPatientsTable() {
                             disabled={isMarking || isRevokingDoctor || isReturning}
                           >
                             {patient.assigned_doctor_id
-                              ? "Reassign Doctor"
-                              : "Assign Doctor"}
+                              ? "Change doctor"
+                              : "Assign a doctor"}
                           </Button>
                         ) : patient.arrival_status === "MISSED" ? (
                           <Badge className="bg-red-100 text-red-700 hover:bg-red-100 text-xs">
@@ -386,7 +369,7 @@ export function ExpectedPatientsTable() {
                             size="sm"
                             className="h-8 text-xs"
                           >
-                            Check In
+                            Check in
                           </Button>
                         )}
                         <DropdownMenu>
@@ -394,7 +377,7 @@ export function ExpectedPatientsTable() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-slate-400 hover:text-slate-900"
+                              className="h-8 w-8 text-muted-foreground hover:text-foreground"
                             >
                               <MoreVertical className="h-4 w-4" />
                             </Button>
@@ -406,7 +389,7 @@ export function ExpectedPatientsTable() {
                                 setIsDetailsModalOpen(true);
                               }}
                             >
-                              View Details
+                              View details
                             </DropdownMenuItem>
                             {patient.arrival_status === "ARRIVED" &&
                               patient.assigned_doctor_id && (
@@ -416,7 +399,7 @@ export function ExpectedPatientsTable() {
                                   }
                                   className="text-amber-600"
                                 >
-                                  Revoke Doctor
+                                  Remove doctor
                                 </DropdownMenuItem>
                               )}
                             {patient.arrival_status === "PENDING" && (
@@ -454,13 +437,13 @@ export function ExpectedPatientsTable() {
         </Table>
       </div>
 
-      <div className="px-4 sm:px-6 py-3 border-t border-slate-200 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-50">
-        <p className="text-xs text-slate-500 text-center sm:text-left">
+      <div className="px-4 sm:px-6 py-3 border-t border-border flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-muted/40">
+        <p className="text-xs text-muted-foreground text-center sm:text-left">
           Showing {patients.length > 0 ? (page - 1) * 10 + 1 : 0} -{" "}
           {Math.min(page * 10, data?.total || 0)} of {data?.total || 0} patients
         </p>
         <div className="flex items-center justify-center gap-2">
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-muted-foreground">
             Page {page} of {totalPages}
           </span>
           <div className="flex gap-1">

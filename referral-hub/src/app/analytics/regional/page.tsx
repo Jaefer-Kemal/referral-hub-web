@@ -160,7 +160,7 @@ export default function RegionalPage() {
               <div className={cn("p-2 rounded-lg", mohIconBlue)}>
                 <Building2 className="h-5 w-5 text-blue-500" />
               </div>
-              <p className="text-xs font-bold text-muted-foreground uppercase">
+              <p className="text-xs font-bold text-muted-foreground">
                 Hospitals
               </p>
             </div>
@@ -172,7 +172,7 @@ export default function RegionalPage() {
               <div className={cn("p-2 rounded-lg", mohIconGreen)}>
                 <Users className="h-5 w-5 text-green-500" />
               </div>
-              <p className="text-xs font-bold text-muted-foreground uppercase">
+              <p className="text-xs font-bold text-muted-foreground">
                 Total Referrals
               </p>
             </div>
@@ -186,7 +186,7 @@ export default function RegionalPage() {
               <div className={cn("p-2 rounded-lg", mohIconIndigo)}>
                 <CheckCircle2 className="h-5 w-5 text-indigo-500" />
               </div>
-              <p className="text-xs font-bold text-muted-foreground uppercase">
+              <p className="text-xs font-bold text-muted-foreground">
                 Acceptance Rate
               </p>
             </div>
@@ -200,7 +200,7 @@ export default function RegionalPage() {
               <div className={cn("p-2 rounded-lg", mohIconOrange)}>
                 <Activity className="h-5 w-5 text-orange-500" />
               </div>
-              <p className="text-xs font-bold text-muted-foreground uppercase">
+              <p className="text-xs font-bold text-muted-foreground">
                 Avg Severity
               </p>
             </div>

@@ -51,7 +51,7 @@ function humanize(value?: string | null) {
   return value
     .replace(/_/g, " ")
     .toLowerCase()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    .replace(/^\w/, (char) => char.toUpperCase());
 }
 
 function scoreToTier(score: number) {
@@ -258,22 +258,22 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
 
   return (
     <Card className="overflow-hidden border-blue-200 bg-blue-50/30 shadow-sm">
-      <div className="flex items-center justify-between bg-blue-600 px-4 py-3 text-white">
+      <div className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
         <div className="flex items-center gap-2 font-semibold">
           <BrainCircuit className="h-5 w-5" />
-          ML Insights
+          AI urgency score
         </div>
         {isManualOverride ? (
           <Badge
             variant="secondary"
-            className="border-0 bg-amber-500/40 text-[10px] uppercase tracking-wider text-white hover:bg-amber-500/40"
+            className="border-0 bg-amber-500/40 text-xs text-white hover:bg-amber-500/40"
           >
             Manual Clinical Override
           </Badge>
         ) : mlStatus === "SUCCESS" ? (
           <Badge
             variant="secondary"
-            className="border-0 bg-blue-500/30 text-[10px] uppercase tracking-wider text-white hover:bg-blue-500/30"
+            className="border-0 bg-blue-500/30 text-xs text-white hover:bg-blue-500/30"
           >
             {isDemoSample ? "Sample score" : modelVersion}
           </Badge>
@@ -352,7 +352,7 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-amber-700">
+                <p className="mb-1 text-xs font-bold text-amber-700">
                   Clinical severity (manual)
                 </p>
                 <p
@@ -394,7 +394,7 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-blue-600">
+                <p className="mb-1 text-xs font-bold text-blue-600">
                   Triage severity
                 </p>
                 <p
@@ -434,7 +434,7 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
             ) : null}
 
             <div className="rounded-lg border border-blue-100 bg-white p-4 shadow-sm">
-              <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
+              <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-slate-700">
                 <AlertCircle className="h-3.5 w-3.5" />
                 Key factors
               </div>
@@ -515,7 +515,7 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
                 ? "Scheduling rerun…"
                 : cooldownRemaining > 0
                   ? `Rerun available in ${cooldownRemaining}s`
-                  : "Rerun ML Prediction"}
+                  : "Score again"}
             </Button>
             {referral.ml_successful_rerun_count != null &&
             referral.ml_successful_rerun_count > 0 ? (

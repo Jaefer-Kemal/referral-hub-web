@@ -3,21 +3,14 @@
 import Link from 'next/link';
 import { format } from 'date-fns';
 import {
-  LayoutDashboard,
   Zap,
-  ShieldAlert,
   ArrowRight,
-  TrendingUp,
-  AlertTriangle,
   CheckCircle2,
-  Calendar,
-  Clock,
   XCircle,
   BarChart3,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   BarChart,
@@ -27,8 +20,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  LineChart,
-  Line,
+  ReferenceLine,
 } from 'recharts';
 
 import {
@@ -41,222 +33,9 @@ import type {
   TrendEntry,
   TopWaiting,
 } from '@/types/department-head';
-
-// ─── Color tables ─────────────────────────────────────────────────────────────
-
-const STATUS_COLORS: Record<string, string> = {
-  ACCEPTED: '#3b82f6',
-  SCHEDULED: '#8b5cf6',
-  COMPLETED: '#10b981',
-  UNDER_SPECIALIST_REVIEW: '#f59e0b',
-  FORWARDED: '#6366f1',
-  REJECTED_BY_SPECIALIST: '#ef4444',
-  REJECTED: '#ef4444',
-  CANCELLED: '#9ca3af',
-};
-
-// ─── Capacity Today Card ──────────────────────────────────────────────────────
-
-function CapacityTodayCard({ stats }: { stats: DashboardStats }) {
-  const cap = stats.today_capacity;
-  if (!cap) {
-    return (
-      <Card className="border bg-card shadow-sm">
-        <CardContent className="p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Today&apos;s Capacity
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            No capacity computed for today
-          </p>
-        </CardContent>
-      </Card>
-    );
-  }
-  const pct = cap.max_slots > 0 ? (cap.booked_slots / cap.max_slots) * 100 : 0;
-  const barColor =
-    pct >= 100 ? 'bg-destructive' : pct >= 80 ? 'bg-amber-500' : 'bg-primary';
-
-  return (
-    <Link href="/department-head/capacity">
-      <Card className="border bg-card shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-        <CardContent className="p-5">
-          <div className="flex items-start justify-between">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Today&apos;s Capacity
-            </p>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <LayoutDashboard className="h-4 w-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2 flex-wrap">
-            <span className="text-4xl font-extrabold tabular-nums text-foreground">
-              {cap.booked_slots}
-            </span>
-            <span className="text-lg font-semibold text-muted-foreground">
-              / {cap.max_slots}
-            </span>
-            {cap.overbook_limit > 0 && (
-              <Badge variant="outline" className="text-[10px]">
-                +{cap.overbook_limit} overbook
-              </Badge>
-            )}
-          </div>
-          <div className="mt-3 h-2 w-full rounded-full bg-muted overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all ${barColor}`}
-              style={{ width: `${Math.min(pct, 100)}%` }}
-            />
-          </div>
-          <p className="mt-1.5 text-xs text-muted-foreground">
-            {pct.toFixed(0)}% utilized
-            {cap.is_full && (
-              <span className="ml-2 text-destructive font-semibold">• Full</span>
-            )}
-            {cap.has_override && (
-              <span className="ml-2 text-amber-600 font-semibold">• Override</span>
-            )}
-          </p>
-        </CardContent>
-      </Card>
-    </Link>
-  );
-}
-
-// ─── Waiting Queue Card ───────────────────────────────────────────────────────
-
-function WaitingQueueCard({ stats }: { stats: DashboardStats }) {
-  if (stats.waiting_queue_size === 0) {
-    return (
-      <Link href="/department-head/triage-queue">
-        <Card className="border bg-card shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-          <CardContent className="p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Waiting Queue
-            </p>
-            <div className="mt-4 flex items-center gap-2 text-emerald-600">
-              <CheckCircle2 className="h-5 w-5" />
-              <p className="text-sm font-semibold">No waiting patients</p>
-            </div>
-          </CardContent>
-        </Card>
-      </Link>
-    );
-  }
-  return (
-    <Link href="/department-head/triage-queue">
-      <Card className="border bg-card shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-        <CardContent className="p-5">
-          <div className="flex items-start justify-between">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Waiting Queue
-            </p>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-900/30">
-              <Clock className="h-4 w-4" />
-            </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-4xl font-extrabold tabular-nums text-foreground">
-              {stats.waiting_queue_size}
-            </span>
-            <span className="text-sm text-muted-foreground">patients</span>
-          </div>
-          {stats.oldest_waiting_days > 0 && (
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
-              <AlertTriangle className="h-3 w-3" />
-              Oldest: {stats.oldest_waiting_days}d waiting
-            </p>
-          )}
-        </CardContent>
-      </Card>
-    </Link>
-  );
-}
-
-// ─── Run Batch Card ───────────────────────────────────────────────────────────
-
-function RunBatchCard({ stats }: { stats: DashboardStats }) {
-  const hasWaiting = stats.waiting_queue_size > 0;
-  return (
-    <Card className="border bg-card shadow-sm h-full">
-      <CardContent className="p-5">
-        <div className="flex items-start justify-between">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-            Batch Scheduling
-          </p>
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Zap className="h-4 w-4" />
-          </div>
-        </div>
-        <p className="mt-3 text-sm text-muted-foreground">
-          {hasWaiting
-            ? `${stats.waiting_queue_size} patients waiting for scheduling`
-            : 'Queue is clear — nothing to schedule'}
-        </p>
-        <Link href="/department-head/schedule/batch">
-          <Button
-            className="mt-4 w-full gap-2 font-semibold"
-            disabled={!hasWaiting}
-          >
-            <Zap className="h-4 w-4" />
-            Run Batch Schedule
-          </Button>
-        </Link>
-      </CardContent>
-    </Card>
-  );
-}
-
-// ─── Mini KPI Card ────────────────────────────────────────────────────────────
-
-function KpiCard({
-  title,
-  value,
-  href,
-  accent,
-  icon: Icon,
-  emptyLabel,
-}: {
-  title: string;
-  value: number;
-  href: string;
-  accent?: 'red' | 'green';
-  icon: React.ComponentType<{ className?: string }>;
-  emptyLabel?: string;
-}) {
-  const isEmpty = value === 0;
-  const valueColor =
-    accent === 'red' && value > 0
-      ? 'text-destructive'
-      : accent === 'green'
-      ? 'text-emerald-600'
-      : 'text-foreground';
-
-  return (
-    <Link href={href}>
-      <Card className="border bg-card shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full">
-        <CardContent className="p-4">
-          <div className="flex items-start justify-between mb-2">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground leading-tight">
-              {title}
-            </p>
-            <Icon className="h-4 w-4 text-muted-foreground shrink-0" />
-          </div>
-          {isEmpty && emptyLabel ? (
-            <div className="flex items-center gap-1.5 text-emerald-600">
-              <CheckCircle2 className="h-4 w-4" />
-              <span className="text-xs font-semibold">{emptyLabel}</span>
-            </div>
-          ) : (
-            <p className={`text-3xl font-extrabold tabular-nums ${valueColor}`}>
-              {value}
-            </p>
-          )}
-        </CardContent>
-      </Card>
-    </Link>
-  );
-}
+import { statusLabel } from "@/lib/referralStatus";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatStrip } from "@/components/shared/StatStrip";
 
 // ─── Status Breakdown Chart ───────────────────────────────────────────────────
 
@@ -264,9 +43,9 @@ function StatusBreakdownChart({ stats }: { stats: DashboardStats }) {
   const data = (stats.status_counts || [])
     .filter((s) => s.count > 0)
     .map((s) => ({
-      name: s.status.replace(/_/g, ' '),
+      name: statusLabel(s.status),
       count: s.count,
-      fill: STATUS_COLORS[s.status] || '#9ca3af',
+      fill: 'var(--primary)',
     }));
 
   if (data.length === 0) {
@@ -285,24 +64,24 @@ function StatusBreakdownChart({ stats }: { stats: DashboardStats }) {
         layout="vertical"
         margin={{ left: 0, right: 16, top: 0, bottom: 0 }}
       >
-        <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis type="number" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
+        <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="var(--border)" />
+        <XAxis type="number" tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} />
         <YAxis
           type="category"
           dataKey="name"
           width={160}
-          tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }}
+          tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }}
         />
         <Tooltip
           contentStyle={{
-            background: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
+            background: 'var(--popover)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             fontSize: 12,
           }}
-          cursor={{ fill: 'hsl(var(--muted))' }}
+          cursor={{ fill: 'var(--muted)' }}
         />
-        <Bar dataKey="count" radius={[0, 4, 4, 0]} fill="#3b82f6" />
+        <Bar dataKey="count" radius={[0, 4, 4, 0]} fill="var(--primary)" />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -312,68 +91,59 @@ function StatusBreakdownChart({ stats }: { stats: DashboardStats }) {
 
 function TrendsChart({ data }: { data: TrendEntry[] }) {
   const chartData = data.map((d) => ({
-    date: format(new Date(d.date), 'MMM d'),
+    date: format(new Date(d.date), 'd MMM'),
     booked: d.booked_slots,
-    max: d.max_slots,
-    utilization: Math.round(d.utilization * 100),
+    capacity: d.max_slots,
   }));
+  const capacity = chartData.length ? chartData[chartData.length - 1].capacity : 0;
 
   return (
     <ResponsiveContainer width="100%" height={220}>
-      <LineChart data={chartData} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-        <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
-        <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} />
+      <BarChart data={chartData} margin={{ top: 8, right: 16, bottom: 0, left: -16 }}>
+        <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--border)" />
+        <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} interval="preserveStartEnd" />
+        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--muted-foreground)' }} domain={[0, Math.max(capacity, 1)]} />
         <Tooltip
+          formatter={(value, name) => [value, name === 'booked' ? 'Patients booked' : 'Daily capacity']}
           contentStyle={{
-            background: 'hsl(var(--popover))',
-            border: '1px solid hsl(var(--border))',
+            background: 'var(--popover)',
+            border: '1px solid var(--border)',
             borderRadius: 8,
             fontSize: 12,
           }}
+          cursor={{ fill: 'var(--muted)' }}
         />
-        <Line
-          type="monotone"
-          dataKey="max"
-          stroke="hsl(var(--muted-foreground))"
-          strokeDasharray="4 2"
-          dot={false}
-        />
-        <Line
-          type="monotone"
-          dataKey="booked"
-          stroke="hsl(var(--primary))"
-          strokeWidth={2}
-          dot={false}
-          activeDot={{ r: 4 }}
-        />
-      </LineChart>
+        {capacity > 0 && (
+          <ReferenceLine y={capacity} stroke="var(--muted-foreground)" strokeDasharray="4 3" label={{ value: `Capacity ${capacity}`, position: 'insideTopRight', fontSize: 11, fill: 'var(--muted-foreground)' }} />
+        )}
+        <Bar dataKey="booked" fill="var(--primary)" radius={[3, 3, 0, 0]} maxBarSize={28} />
+      </BarChart>
     </ResponsiveContainer>
   );
 }
 
-// ─── Top Waiting List ─────────────────────────────────────────────────────────
+// ─── Highest priority list ────────────────────────────────────────────────────
+
+function waitingText(days: number) {
+  if (days <= 0) return 'Referred today';
+  if (days === 1) return 'Referred yesterday';
+  return `Referred ${days} days ago`;
+}
 
 function TopWaitingRow({ item }: { item: TopWaiting }) {
   return (
-    <Link href={`/department-head/triage-queue/${item.referral_id}`}>
-      <div className="flex items-center gap-3 py-2.5 hover:bg-muted/40 rounded-lg px-2 transition-colors cursor-pointer">
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-semibold text-foreground truncate">
-            {item.patient_name}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {item.waiting_days}d waiting
-          </p>
-        </div>
-        <div className="text-right shrink-0">
-          <p className="text-sm font-bold text-foreground tabular-nums">
-            {item.composite_score.toFixed(1)}
-          </p>
-          <p className="text-[10px] text-muted-foreground">score</p>
-        </div>
-        <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
-      </div>
+    <Link
+      href={`/department-head/triage-queue/${item.referral_id}`}
+      className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-muted/40"
+    >
+      <span className="inline-flex min-w-[3.25rem] justify-center rounded-md border border-border bg-muted px-1.5 py-0.5 text-sm font-semibold tabular-nums text-foreground">
+        {item.composite_score.toFixed(0)}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-medium text-foreground">{item.patient_name || 'Patient'}</span>
+        <span className="text-xs text-muted-foreground">{waitingText(item.waiting_days)}</span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
     </Link>
   );
 }
@@ -394,16 +164,13 @@ export default function DeptHeadDashboard() {
     pollingInterval: 90_000,
   });
 
-  const today = format(new Date(), 'EEEE, MMMM d, yyyy');
+  const today = format(new Date(), 'EEEE d MMMM yyyy');
 
   if (isStatsLoading) {
     return (
-      <div className="max-w-[1400px] mx-auto space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Skeleton className="h-32 rounded-xl" />
-          <Skeleton className="h-32 rounded-xl" />
-          <Skeleton className="h-32 rounded-xl" />
-        </div>
+      <div className="mx-auto max-w-[1400px] space-y-4">
+        <Skeleton className="h-12 w-72 rounded-lg" />
+        <Skeleton className="h-24 rounded-xl" />
         <Skeleton className="h-72 rounded-xl" />
       </div>
     );
@@ -411,20 +178,16 @@ export default function DeptHeadDashboard() {
 
   if (isStatsError || !stats) {
     return (
-      <div className="max-w-[1400px] mx-auto">
+      <div className="mx-auto max-w-[1400px]">
         <Card className="border-destructive/50 bg-destructive/5">
-          <CardContent className="p-8 flex flex-col items-center gap-4 text-center">
-            <XCircle className="h-12 w-12 text-destructive" />
+          <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+            <XCircle className="h-10 w-10 text-destructive" />
             <div>
-              <p className="font-semibold text-foreground">
-                Could not load dashboard
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Check your connection or contact support.
-              </p>
+              <p className="font-semibold text-foreground">The overview could not be loaded</p>
+              <p className="mt-1 text-sm text-muted-foreground">Check your connection, then try again.</p>
             </div>
             <Button variant="outline" onClick={() => window.location.reload()}>
-              Retry
+              Try again
             </Button>
           </CardContent>
         </Card>
@@ -432,84 +195,84 @@ export default function DeptHeadDashboard() {
     );
   }
 
+  const cap = stats.today_capacity;
+  const waiting = stats.waiting_queue_size ?? 0;
+
   return (
-    <div className="max-w-[1400px] mx-auto space-y-5">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Department Head Dashboard
-          </h1>
-          <p className="text-sm text-muted-foreground mt-0.5">{today}</p>
-        </div>
-        <Link href="/department-head/schedule/batch">
-          <Button className="gap-2 font-semibold">
-            <Zap className="h-4 w-4" />
-            Run Batch Schedule
+    <div className="mx-auto max-w-[1400px] space-y-6">
+      <PageHeader
+        title="Department overview"
+        description={today}
+        actions={
+          <Button asChild variant={waiting > 0 ? 'default' : 'outline'}>
+            <Link href="/department-head/schedule/batch">
+              <Zap className="h-4 w-4" />
+              {waiting > 0 ? `Schedule ${waiting} waiting ${waiting === 1 ? 'patient' : 'patients'}` : 'Batch scheduling'}
+            </Link>
           </Button>
-        </Link>
+        }
+      />
+
+      <StatStrip
+        stats={[
+          {
+            label: 'Booked today',
+            value: cap ? `${cap.booked_slots} of ${cap.max_slots}` : '–',
+            hint: cap
+              ? cap.is_full
+                ? 'Full today'
+                : stats.active_overrides > 0
+                  ? `${stats.active_overrides} capacity ${stats.active_overrides === 1 ? 'change' : 'changes'} active`
+                  : `${Math.max(cap.max_slots - cap.booked_slots, 0)} places left`
+              : 'No capacity set for today',
+            href: '/department-head/capacity',
+          },
+          { label: 'Waiting to be scheduled', value: waiting, href: '/department-head/triage-queue', attention: true },
+          { label: 'Booked next 7 days', value: stats.scheduled_next_7_days, href: '/department-head/schedule' },
+          { label: 'Missed in the last 7 days', value: stats.missed_last_7_days, href: '/department-head/schedule', attention: true },
+        ]}
+      />
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
+        <Card className="border bg-card shadow-none lg:col-span-2">
+          <CardHeader className="flex flex-row items-center justify-between border-b border-border px-5 py-3">
+            <div>
+              <CardTitle className="text-sm font-semibold">Highest priority</CardTitle>
+              <p className="mt-0.5 text-xs text-muted-foreground">Waiting or booked, by urgency score</p>
+            </div>
+            <Link href="/department-head/triage-queue" className="text-sm font-medium text-primary hover:underline">
+              Triage queue
+            </Link>
+          </CardHeader>
+          <CardContent className="p-0">
+            {!buckets?.top_waiting || buckets.top_waiting.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-10 text-muted-foreground">
+                <CheckCircle2 className="mb-2 h-8 w-8 opacity-40" />
+                <p className="text-sm">No patients in the queue</p>
+              </div>
+            ) : (
+              <div className="divide-y divide-border">
+                {buckets.top_waiting.slice(0, 5).map((item) => (
+                  <TopWaitingRow key={item.referral_id} item={item} />
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="border bg-card shadow-none lg:col-span-3">
+          <CardHeader className="border-b border-border px-5 py-3">
+            <CardTitle className="text-sm font-semibold">Referrals by status</CardTitle>
+          </CardHeader>
+          <CardContent className="p-5">
+            <StatusBreakdownChart stats={stats} />
+          </CardContent>
+        </Card>
       </div>
 
-      {/* Row 1: 3 main cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <CapacityTodayCard stats={stats} />
-        <WaitingQueueCard stats={stats} />
-        <RunBatchCard stats={stats} />
-      </div>
-
-      {/* Row 2: 3 mini KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <KpiCard
-          title="Scheduled Today"
-          value={stats.scheduled_today}
-          href={`/department-head/schedule/patients?date=${format(new Date(), 'yyyy-MM-dd')}`}
-          icon={Calendar}
-        />
-        <KpiCard
-          title="Next 7 Days"
-          value={stats.scheduled_next_7_days}
-          href="/department-head/capacity"
-          icon={TrendingUp}
-        />
-        <KpiCard
-          title="Missed Last 7 Days"
-          value={stats.missed_last_7_days}
-          href="/department-head/schedule"
-          accent="red"
-          emptyLabel="None missed"
-          icon={XCircle}
-        />
-      </div>
-
-      {/* Row 3: Active overrides + status breakdown */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <KpiCard
-          title="Active Overrides"
-          value={stats.active_overrides}
-          href="/department-head/capacity/overrides"
-          emptyLabel="None active"
-          icon={ShieldAlert}
-        />
-        <div className="sm:col-span-3">
-          <Card className="border bg-card shadow-sm h-full">
-            <CardHeader className="py-3 px-5 border-b border-border">
-              <CardTitle className="text-sm font-semibold">
-                Referral Status Breakdown
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-5">
-              <StatusBreakdownChart stats={stats} />
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-
-      {/* Row 4: Trends chart */}
-      <Card className="border bg-card shadow-sm">
-        <CardHeader className="py-3 px-5 border-b border-border">
-          <CardTitle className="text-sm font-semibold">
-            Capacity Utilization — Last 14 Days
-          </CardTitle>
+      <Card className="border bg-card shadow-none">
+        <CardHeader className="border-b border-border px-5 py-3">
+          <CardTitle className="text-sm font-semibold">Patients booked per day, last 14 days</CardTitle>
         </CardHeader>
         <CardContent className="p-5">
           {isTrendsLoading ? (
@@ -517,35 +280,8 @@ export default function DeptHeadDashboard() {
           ) : trends.length > 0 ? (
             <TrendsChart data={trends} />
           ) : (
-            <div className="flex items-center justify-center h-40 text-muted-foreground text-sm">
-              No trend data available
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Row 5: Top Waiting */}
-      <Card className="border bg-card shadow-sm">
-        <CardHeader className="py-3 px-5 border-b border-border flex flex-row items-center justify-between">
-          <CardTitle className="text-sm font-semibold">Top Waiting Patients</CardTitle>
-          <Link
-            href="/department-head/triage-queue"
-            className="text-xs text-primary hover:underline"
-          >
-            View queue
-          </Link>
-        </CardHeader>
-        <CardContent className="p-4">
-          {!buckets?.top_waiting || buckets.top_waiting.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
-              <CheckCircle2 className="h-8 w-8 opacity-30 mb-2" />
-              <p className="text-sm">Queue is clear</p>
-            </div>
-          ) : (
-            <div>
-              {buckets.top_waiting.slice(0, 5).map((item) => (
-                <TopWaitingRow key={item.referral_id} item={item} />
-              ))}
+            <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">
+              No bookings in the last 14 days
             </div>
           )}
         </CardContent>

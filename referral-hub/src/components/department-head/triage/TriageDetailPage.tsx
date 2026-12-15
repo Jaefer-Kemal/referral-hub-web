@@ -143,7 +143,7 @@ function ScoreMeter({ score }: { score: number }) {
         <span className="text-4xl font-extrabold tabular-nums text-foreground">
           {score.toFixed(1)}
         </span>
-        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${cfg.cls}`}>
+        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-bold ${cfg.cls}`}>
           {cfg.label}
         </span>
       </div>
@@ -346,7 +346,7 @@ export default function TriageDetailPage({ referralId }: Props) {
                     icon={Hash}
                   />
                 </div>
-                <p className="mt-4 text-[10px] uppercase tracking-wider text-muted-foreground">
+                <p className="mt-4 text-xs text-muted-foreground">
                   Patient ID & phone are hidden for department heads.
                 </p>
               </CardContent>
@@ -365,7 +365,7 @@ export default function TriageDetailPage({ referralId }: Props) {
                     const cls = CONDITION_PILL[condKey] ?? CONDITION_PILL[''];
                     return (
                       <span
-                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
+                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${cls}`}
                       >
                         {condKey}
                       </span>

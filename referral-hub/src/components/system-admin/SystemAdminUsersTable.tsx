@@ -88,19 +88,19 @@ export function SystemAdminUsersTable({
         <Table>
           <TableHeader>
             <TableRow className="border-border/60 bg-muted/40 hover:bg-muted/40">
-              <TableHead className="px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <TableHead className="px-6 py-4 text-xs font-semibold text-muted-foreground">
                 User
               </TableHead>
-              <TableHead className="px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <TableHead className="px-6 py-4 text-xs font-semibold text-muted-foreground">
                 Role
               </TableHead>
-              <TableHead className="px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <TableHead className="px-6 py-4 text-xs font-semibold text-muted-foreground">
                 Hospital
               </TableHead>
-              <TableHead className="px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <TableHead className="px-6 py-4 text-xs font-semibold text-muted-foreground">
                 Status
               </TableHead>
-              <TableHead className="px-6 py-4 text-right text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <TableHead className="px-6 py-4 text-right text-xs font-semibold text-muted-foreground">
                 Actions
               </TableHead>
             </TableRow>

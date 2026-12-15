@@ -169,10 +169,54 @@
     @apply outline-2 outline-offset-2 outline-ring;
   }
 
-  /* Ensure sufficient spacing between interactive elements */
-  button + button,
-  a + a,
-  input + input {
-    margin-left: 0.75rem;
+}
+
+/* ── Landing page: the referral route ─────────────────────────────────────
+   A line joins the five stops; on wide screens a single dot travels it once. */
+.route {
+  position: relative;
+}
+.route-stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 28px;
+  bottom: -2.5rem;
+  width: 2px;
+  background: color-mix(in oklch, var(--primary) 35%, transparent);
+}
+.route-node {
+  z-index: 1;
+}
+@keyframes route-travel-x {
+  from { left: 9px; opacity: 1; }
+  92% { opacity: 1; }
+  to { left: calc(80% + 14px); opacity: 0; }
+}
+@media (min-width: 1024px) {
+  .route-stop:not(:last-child)::before {
+    left: 28px;
+    right: -1.5rem;
+    top: 13px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .route::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 20%, transparent);
+    animation: route-travel-x 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route::after {
+    display: none;
   }
 }

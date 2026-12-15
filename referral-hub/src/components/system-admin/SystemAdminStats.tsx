@@ -25,7 +25,7 @@ function StatCard({
           <Icon className="h-5 w-5" />
         </div>
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             {title}
           </p>
           <p className="text-2xl font-semibold text-foreground">{value}</p>

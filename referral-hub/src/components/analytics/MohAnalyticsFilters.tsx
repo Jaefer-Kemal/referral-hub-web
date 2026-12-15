@@ -165,7 +165,7 @@ function FilterField({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-[10px] font-bold text-muted-foreground/60 uppercase px-1">
+      <span className="text-xs font-bold text-muted-foreground/60 px-1">
         {label}
       </span>
       {children}

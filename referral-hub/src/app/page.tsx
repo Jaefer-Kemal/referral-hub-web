@@ -1,486 +1,301 @@
 import Link from "next/link";
-import {
-  Activity,
-  ArrowRight,
-  BarChart3,
-  Bell,
-  Building2,
-  ClipboardList,
-  FileText,
-  Hospital,
-  LogIn,
-  MessageSquare,
-  Network,
-  Shield,
-  Stethoscope,
-  UserCog,
-  Users,
-} from "lucide-react";
+import { Activity, ArrowRight } from "lucide-react";
+import { IS_DEMO } from "@/lib/demo";
 
-const FEATURES = [
+const PORTFOLIO_URL = process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://jaeferkemal.pro.et";
+
+// The route a referral travels. Each stop is a role in the system.
+const ROUTE = [
   {
-    icon: FileText,
-    title: "Digital Referral Lifecycle",
-    description:
-      "Create structured referrals with clinical data, vitals, ICD-10 diagnoses, attachments, and full status tracking from submission to completion.",
-    accent: "bg-blue-500/10 text-blue-600 dark:text-blue-300",
+    place: "Referring hospital",
+    role: "Doctor",
+    title: "Writes the referral",
+    body: "Patient details, ICD-10 diagnosis, vitals, condition and any test results, in one structured form instead of a handwritten letter.",
   },
   {
-    icon: ClipboardList,
-    title: "Liaison Review & Approval",
-    description:
-      "Referring-hospital liaison officers validate cases, run review checklists, approve or return referrals, and forward them to receiving facilities.",
-    accent: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+    place: "Referring hospital",
+    role: "Liaison officer",
+    title: "Checks it and sends it",
+    body: "Works through a short checklist. If something is missing, the referral goes back to the doctor with a note. If not, it goes to the receiving hospital.",
   },
   {
-    icon: MessageSquare,
-    title: "Real-Time Clinical Chat",
-    description:
-      "Secure WebSocket messaging between care teams, with referral-scoped conversations, read tracking, and REST fallback when offline.",
-    accent: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+    place: "Receiving hospital",
+    role: "Specialist",
+    title: "Decides",
+    body: "Reads the case with an AI urgency score beside it, then accepts, declines with a reason, or redirects the patient to a hospital that can take them.",
   },
   {
-    icon: Bell,
-    title: "Notifications & Alerts",
-    description:
-      "Role-aware in-app notifications and urgent referral alerts so clinicians respond quickly when cases need attention.",
-    accent: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
+    place: "Receiving hospital",
+    role: "Department head",
+    title: "Books the visit",
+    body: "Accepted patients are scheduled against the department's daily capacity, most urgent first. Emergencies can be booked straight away.",
   },
   {
-    icon: Stethoscope,
-    title: "Triage & Specialist Routing",
-    description:
-      "Department heads and receiving specialists review incoming cases, manage triage queues, and accept or redirect patients to the right unit.",
-    accent: "bg-rose-500/10 text-rose-600 dark:text-rose-300",
-  },
-  {
-    icon: Building2,
-    title: "Hospital & Network Operations",
-    description:
-      "Hospital admins manage departments, staff, sessions, and referrals; system admins govern hospitals, users, and platform configuration.",
-    accent: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300",
+    place: "Receiving hospital",
+    role: "Reception",
+    title: "Checks the patient in",
+    body: "Marks the patient as arrived and assigns the treating doctor. The doctor who referred them can follow every step.",
   },
 ];
 
-const ROLE_GROUPS = [
-  {
-    label: "Referring hospital",
-    icon: Hospital,
-    roles: [
-      {
-        name: "Referring Doctor",
-        description: "Submits referrals, attaches records, and tracks case progress.",
-      },
-      {
-        name: "Liaison Officer",
-        description: "Reviews, approves, rejects, or returns referrals before dispatch.",
-      },
-    ],
-  },
-  {
-    label: "Receiving hospital",
-    icon: Stethoscope,
-    roles: [
-      {
-        name: "Department Head",
-        description: "Oversees triage queues and assigns cases within the department.",
-      },
-      {
-        name: "Receiving Specialist",
-        description: "Evaluates referrals and accepts, schedules, or redirects patients.",
-      },
-      {
-        name: "Receptionist",
-        description: "Tracks expected arrivals and records patient check-in status.",
-      },
-    ],
-  },
-  {
-    label: "Administration & oversight",
-    icon: UserCog,
-    roles: [
-      {
-        name: "Hospital Admin",
-        description: "Manages staff, departments, referrals hub, activity logs, and hospital profile.",
-      },
-      {
-        name: "System Super Admin",
-        description: "Governs hospitals, users, and platform-wide settings across the network.",
-      },
-      {
-        name: "MOH Analyst",
-        description: "Views ministry-level analytics and referral trends for policy and planning.",
-      },
-    ],
-  },
+const ROLES = [
+  { role: "Referring doctor", does: "Creates referrals and follows each patient to the end." },
+  { role: "Liaison officer", does: "Checks referrals before they leave the hospital." },
+  { role: "Receiving specialist", does: "Accepts, declines or redirects, with the AI urgency score." },
+  { role: "Department head", does: "Sets daily capacity and runs the schedule." },
+  { role: "Receptionist", does: "Checks patients in and assigns their doctor." },
+  { role: "Hospital admin", does: "Manages staff accounts and reads the activity log." },
+  { role: "Ministry analyst", does: "Sees referrals across every hospital and region." },
 ];
 
-const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#purpose", label: "Purpose" },
-  { href: "#solution", label: "Solution" },
-  { href: "#features", label: "Features" },
-  { href: "#roles", label: "Roles" },
+// Rows for the queue preview; the same fictional patients as the demo data.
+const QUEUE_PREVIEW = [
+  { score: 90, name: "Rahel Ayele", condition: "Critical", status: "Arrived", when: "Today" },
+  { score: 53, name: "Bethlehem Mengistu", condition: "Urgent", status: "Scheduled", when: "17 Dec" },
+  { score: 33, name: "Almaz Tefera", condition: "Stable", status: "Scheduled", when: "17 Dec" },
+  { score: 21, name: "Kidus Negash", condition: "Stable", status: "Scheduled", when: "16 Dec" },
 ];
 
-function SectionHeading({
-  eyebrow,
-  title,
-  description,
-}: {
-  eyebrow: string;
-  title: string;
-  description: string;
-}) {
+function scoreClass(score: number) {
+  if (score >= 75) return "bg-red-600 text-white";
+  if (score >= 40) return "bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100";
+  return "bg-muted text-foreground";
+}
+
+function QueuePreview() {
   return (
-    <div className="mx-auto max-w-3xl text-center">
-      <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground lg:text-4xl">
-        {title}
-      </h2>
-      <p className="mt-4 text-lg text-muted-foreground">{description}</p>
-    </div>
+    <figure className="w-full max-w-xl rounded-2xl border border-border bg-card shadow-[0_1px_0_rgba(0,0,0,0.04),0_24px_48px_-24px_rgba(16,40,40,0.25)]">
+      <div className="flex items-center justify-between border-b border-border px-5 py-3.5">
+        <div>
+          <p className="text-sm font-semibold text-foreground">Triage queue</p>
+          <p className="text-xs text-muted-foreground">Cardiology, Tikur Anbessa Specialized Hospital</p>
+        </div>
+        <span className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground">Highest score first</span>
+      </div>
+      <table className="w-full text-sm">
+        <thead className="sr-only">
+          <tr>
+            <th>AI urgency score</th>
+            <th>Patient</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border">
+          {QUEUE_PREVIEW.map((row) => (
+            <tr key={row.name}>
+              <td className="w-16 py-3 pl-5">
+                <span className={`inline-flex w-10 justify-center rounded-md py-0.5 text-sm font-semibold tabular-nums ${scoreClass(row.score)}`}>
+                  {row.score}
+                </span>
+              </td>
+              <td className="py-3 pr-2">
+                <span className="block font-medium text-foreground">{row.name}</span>
+                <span className="text-xs text-muted-foreground">{row.condition} when referred</span>
+              </td>
+              <td className="py-3 pr-5 text-right">
+                <span className="block text-foreground">{row.status}</span>
+                <span className="text-xs text-muted-foreground">{row.when}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption className="border-t border-border px-5 py-3 text-xs text-muted-foreground">
+        From the demo. Every patient in it is fictional.
+      </figcaption>
+    </figure>
   );
 }
 
 export default function LandingPage() {
+  const primaryLabel = IS_DEMO ? "Try the demo" : "Sign in";
+
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border bg-card/80 pt-4 backdrop-blur-md">
-        <nav className="container mx-auto grid grid-cols-[auto_1fr_auto] items-center gap-4 px-4 pb-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background text-foreground">
+      {/* ── Navigation ─────────────────────────────────────────────── */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <Link href="/" className="flex shrink-0 items-center gap-2">
-            <Activity className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold text-foreground">Referral Hub</span>
+            <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
+            <span className="text-base font-semibold">Referral Hub</span>
           </Link>
-          <div className="flex items-center justify-center gap-5 overflow-x-auto sm:gap-6 lg:gap-8">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="shrink-0 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {link.label}
+          <nav aria-label="Page sections" className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+            <a href="#how-it-works" className="inline-flex items-center hover:text-foreground">How it works</a>
+            <a href="#roles" className="inline-flex items-center hover:text-foreground">Who uses it</a>
+            <a href="#about" className="inline-flex items-center hover:text-foreground">About</a>
+          </nav>
+          <div className="flex shrink-0 items-center gap-2">
+            {IS_DEMO && (
+              <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm font-medium text-foreground hover:bg-muted sm:inline-flex">
+                Sign in
               </Link>
-            ))}
+            )}
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90"
+            >
+              {primaryLabel}
+            </Link>
           </div>
-          <Link
-            href="/login"
-            className="group relative inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-primary via-primary to-primary/80 px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/30 ring-1 ring-primary/20 transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/40"
-          >
-            <LogIn className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
-            <span className="relative z-10">Login</span>
-            <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            <span className="absolute inset-0 -translate-x-full skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-          </Link>
-        </nav>
+        </div>
       </header>
 
-      {/* Hero */}
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 to-background">
-        <div className="container mx-auto grid items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-          <div className="space-y-6">
-            <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              Hospital Referral Management Platform
-            </span>
-            <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground lg:text-5xl xl:text-6xl">
-              Coordinate patient referrals across{" "}
-              <span className="text-primary">Ethiopian hospitals</span>
+      <main>
+        {/* ── Hero ───────────────────────────────────────────────────── */}
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
+          <div>
+            <h1 className="text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+              Send a patient to the right hospital, and know where they are.
             </h1>
-            <p className="max-w-xl text-lg text-muted-foreground">
-              Referral Hub connects referring and receiving facilities on one
-              secure platform — replacing fragmented phone calls and paper
-              handoffs with structured digital workflows.
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              Referral Hub replaces phone calls and paper letters between hospitals in Ethiopia. The referral, the
+              decision, the appointment and the arrival all happen in one place, with the most urgent patients first.
             </p>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-lg ring-1 ring-border/60">
-            <div className="mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
-                  <Network className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-foreground">
-                    Referral in progress
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Cardiology · Dire Dawa → Addis Ababa
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-700 dark:text-amber-300">
-                Under review
-              </span>
-            </div>
-            <div className="space-y-3 rounded-xl bg-muted/40 p-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Patient</span>
-                <span className="font-medium text-foreground">Abel K. Mos</span>
-              </div>
-              <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Diagnosis</span>
-                <span className="text-right font-medium text-foreground">
-                  A001 · Cholera (ICD-10)
-                </span>
-              </div>
-              <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Condition</span>
-                <span className="font-medium text-foreground">Stable</span>
-              </div>
-              <div className="flex justify-between gap-4">
-                <span className="text-muted-foreground">Workflow</span>
-                <span className="font-medium text-foreground">
-                  Liaison → Specialist → Reception
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="py-16 lg:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="About the project"
-            title="A national referral coordination system for healthcare"
-            description="Referral Hub is a web platform built for Ethiopia's hospital referral ecosystem. It gives clinicians, administrators, and ministry analysts a shared workspace to move patients between facilities with clarity, accountability, and auditability."
-          />
-          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: Hospital,
-                title: "Multi-hospital network",
-                text: "Supports referring hospitals, receiving hospitals, and networked partners under one referral pipeline.",
-              },
-              {
-                icon: Shield,
-                title: "Role-based access",
-                text: "Every user sees only the tools and data their clinical or administrative role requires.",
-              },
-              {
-                icon: BarChart3,
-                title: "Ministry visibility",
-                text: "Aggregated analytics help the Ministry of Health monitor referral patterns and system performance.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-xl border border-border bg-card p-6 shadow-sm"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                  <item.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Purpose & Solution */}
-      <section
-        id="purpose"
-        className="border-y border-border bg-muted/30 py-16 lg:py-24"
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <div id="solution" className="space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                The problem we solve
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-foreground">
-                Referrals should not depend on phone calls and lost paperwork
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Today, inter-hospital transfers often lack a single source of
-                truth. Clinical details get delayed, liaison approvals are hard
-                to track, receiving teams cannot triage effectively, and
-                administrators have limited visibility into bottlenecks.
-              </p>
-              <ul className="space-y-3 text-sm text-muted-foreground">
-                {[
-                  "Delayed handoffs between referring and receiving clinicians",
-                  "No unified audit trail for approvals and status changes",
-                  "Poor visibility into department capacity and case urgency",
-                  "Fragmented communication during active referral cases",
-                ].map((point) => (
-                  <li key={point} className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-5 rounded-2xl border border-border bg-card p-8 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Our purpose
-              </p>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                One platform for the entire referral journey
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Referral Hub exists to make every transfer traceable from the
-                moment a referring doctor submits a case until the patient is
-                received, treated, or redirected — with the right people
-                involved at each step.
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  { step: "1", label: "Submit", detail: "Structured referral with clinical data" },
-                  { step: "2", label: "Review", detail: "Liaison validation and approval" },
-                  { step: "3", label: "Route", detail: "Triage and specialist assignment" },
-                  { step: "4", label: "Receive", detail: "Arrival tracking and case closure" },
-                ].map((item) => (
-                  <div
-                    key={item.step}
-                    className="rounded-lg border border-border/60 bg-muted/30 p-4"
-                  >
-                    <p className="text-xs font-bold text-primary">Step {item.step}</p>
-                    <p className="mt-1 font-semibold text-foreground">{item.label}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{item.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="py-16 lg:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Platform capabilities"
-            title="Six core features that power Referral Hub"
-            description="Each module maps to a real workflow in the system — from referral creation and liaison review to real-time chat and hospital administration."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature) => (
-              <div
-                key={feature.title}
-                className="flex flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div
-                  className={`mb-4 flex h-11 w-11 items-center justify-center rounded-lg ${feature.accent}`}
-                >
-                  <feature.icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Roles */}
-      <section
-        id="roles"
-        className="border-t border-border bg-muted/20 py-16 lg:py-24"
-      >
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Who uses the platform"
-            title="Role-based workspaces for every stakeholder"
-            description="Referral Hub serves the full referral chain — from the doctor who initiates a transfer to the ministry analyst who studies national trends."
-          />
-          <div className="mt-12 grid gap-8 lg:grid-cols-3">
-            {ROLE_GROUPS.map((group) => (
-              <div
-                key={group.label}
-                className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-              >
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                    <group.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {group.label}
-                  </h3>
-                </div>
-                <ul className="space-y-4">
-                  {group.roles.map((role) => (
-                    <li
-                      key={role.name}
-                      className="rounded-lg border border-border/60 bg-muted/20 px-4 py-3"
-                    >
-                      <p className="text-sm font-semibold text-foreground">
-                        {role.name}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                        {role.description}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-primary py-16 text-primary-foreground lg:py-20">
-        <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
-          <Users className="mx-auto mb-4 h-10 w-10 opacity-90" />
-          <h2 className="text-3xl font-bold tracking-tight lg:text-4xl">
-            Ready to streamline your hospital referrals?
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/85">
-            Sign in with your assigned role to access dashboards, referral
-            workflows, clinical messaging, and administrative tools.
-          </p>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer id="contact" className="border-t border-border bg-card py-12">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div>
-              <div className="flex items-center gap-2">
-                <Activity className="h-5 w-5 text-primary" />
-                <span className="font-bold text-foreground">Referral Hub</span>
-              </div>
-              <p className="mt-2 max-w-md text-sm text-muted-foreground">
-                A hospital referral management platform for Ethiopia — built to
-                improve coordination, transparency, and patient outcomes across
-                the care continuum.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-4 text-sm">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {link.label}
-                </Link>
-              ))}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/login"
-                className="font-medium text-primary hover:text-primary/80"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-semibold text-primary-foreground hover:opacity-90"
               >
-                Login
+                {primaryLabel}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a href="#how-it-works" className="rounded-full px-4 py-3 text-base font-medium text-foreground hover:bg-muted">
+                See how it works
+              </a>
+            </div>
+            {IS_DEMO && (
+              <p className="mt-4 text-sm text-muted-foreground">
+                Pick any of the seven roles. No account needed, and nothing you click changes the data.
+              </p>
+            )}
+          </div>
+          <div className="flex justify-center lg:justify-end">
+            <QueuePreview />
+          </div>
+        </section>
+
+        {/* ── The route ──────────────────────────────────────────────── */}
+        <section id="how-it-works" className="scroll-mt-20 border-t border-border bg-muted/40">
+          <div className="mx-auto max-w-6xl px-5 py-20">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-semibold tracking-tight">From referral to appointment</h2>
+              <p className="mt-3 text-lg text-muted-foreground">
+                Five people handle a referral. Each one sees only their step, and everyone can see where the patient is.
+              </p>
+            </div>
+
+            <ol className="route mt-14 grid gap-10 lg:grid-cols-5 lg:gap-6">
+              {ROUTE.map((stop, i) => (
+                <li key={stop.role} className="route-stop relative pl-10 lg:pl-0 lg:pt-12">
+                  <span
+                    aria-hidden="true"
+                    className="route-node absolute left-0 top-0.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-primary bg-background text-xs font-semibold text-primary lg:top-0"
+                  >
+                    {i + 1}
+                  </span>
+                  <p className="text-xs font-medium text-muted-foreground">{stop.place}</p>
+                  <h3 className="mt-1 text-lg font-semibold leading-snug text-foreground">
+                    {stop.role} <span className="font-normal text-muted-foreground">{stop.title.toLowerCase()}</span>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{stop.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── What changes ───────────────────────────────────────────── */}
+        <section className="mx-auto max-w-6xl px-5 py-20">
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">What changes for a hospital</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3">
+            <div className="border-t-2 border-foreground pt-5">
+              <h3 className="text-lg font-semibold">Nobody chases a referral by phone</h3>
+              <p className="mt-2 text-muted-foreground">
+                Every referral has a status the doctor, the liaison officer and the receiving team can all see. Questions
+                go in the referral&apos;s own chat.
+              </p>
+            </div>
+            <div className="border-t-2 border-foreground pt-5">
+              <h3 className="text-lg font-semibold">Urgent patients go first</h3>
+              <p className="mt-2 text-muted-foreground">
+                An AI model scores each referral from its vitals and diagnosis. The specialist always makes the call and
+                can change the score.
+              </p>
+            </div>
+            <div className="border-t-2 border-foreground pt-5">
+              <h3 className="text-lg font-semibold">Capacity is planned, not guessed</h3>
+              <p className="mt-2 text-muted-foreground">
+                Departments set how many patients they can see each day, and scheduling never books past it unless
+                someone chooses to.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Roles ──────────────────────────────────────────────────── */}
+        <section id="roles" className="scroll-mt-20 border-t border-border">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[1fr_1.4fr]">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight">One system, seven roles</h2>
+              <p className="mt-3 text-lg text-muted-foreground">
+                Each person signs in to the screens their job needs, and nothing else.
+              </p>
+              {IS_DEMO && (
+                <Link
+                  href="/login"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:bg-muted"
+                >
+                  Try any role in the demo
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+            <dl className="divide-y divide-border border-y border-border">
+              {ROLES.map((r) => (
+                <div key={r.role} className="grid gap-1 py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+                  <dt className="font-semibold text-foreground">{r.role}</dt>
+                  <dd className="text-muted-foreground">{r.does}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ── About ──────────────────────────────────────────────────── */}
+        <section id="about" className="scroll-mt-20 bg-foreground text-background">
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr] md:items-end">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight">About this project</h2>
+              <p className="mt-3 max-w-2xl leading-relaxed opacity-80">
+                Referral Hub was built as a university capstone project for the Ethiopian hospital referral network. It
+                includes ICD-10 diagnosis search with over 73,000 codes, encrypted patient records, optional sign-in
+                codes by email or SMS, and an urgency model trained for this project. It is not affiliated with the Ministry of
+                Health.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 md:justify-end">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:opacity-90"
+              >
+                {primaryLabel}
               </Link>
             </div>
           </div>
-          <p className="mt-8 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Referral Hub. Ministry of Health referral
-            coordination project.
-          </p>
+        </section>
+      </main>
+
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Referral Hub. A university capstone project, not affiliated with the Ministry of Health.</p>
+          {IS_DEMO && (
+            <p>
+              Demo hosted by{" "}
+              <a href={PORTFOLIO_URL} className="font-medium text-foreground underline-offset-4 hover:underline">
+                Jaefer Kemal
+              </a>
+            </p>
+          )}
         </div>
       </footer>
     </div>

@@ -123,7 +123,7 @@ export function ClinicalUpdatesPanel({
                 className="rounded-md border px-3 py-2 text-sm space-y-1"
               >
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-medium text-xs uppercase text-muted-foreground">
+                  <span className="font-medium text-xs text-muted-foreground">
                     {entry.update_reason?.replace(/_/g, " ")}
                   </span>
                   {entry.requires_review && (

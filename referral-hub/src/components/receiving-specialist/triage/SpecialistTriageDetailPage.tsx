@@ -149,7 +149,7 @@ function ReferralChip({ status }: { status?: ReferralStatusEnum | string | null 
     'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
   return (
     <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
+      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${cls}`}
     >
       {status}
     </span>
@@ -162,7 +162,7 @@ function ConditionChip({ condition }: { condition?: Condition | '' | string | nu
   const cls = CONDITION_PILL[key] ?? CONDITION_PILL[''];
   return (
     <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
+      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${cls}`}
     >
       {key}
     </span>
@@ -351,7 +351,7 @@ export function SpecialistTriageDetailPage({
               {detail.vitals ? (
                 <div>
                   <div className="flex items-baseline justify-between mb-2">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <h3 className="text-[11px] font-semibold text-muted-foreground">
                       Latest vitals
                     </h3>
                     {detail.vitals.recorded_at && (
@@ -397,7 +397,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.reason_of_referral && (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
                     Reason for referral
                   </h3>
                   <p className="text-sm whitespace-pre-line leading-relaxed">
@@ -408,7 +408,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.clinical_summary && (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
                     Clinical summary
                   </h3>
                   <p className="text-sm whitespace-pre-line leading-relaxed">
@@ -419,7 +419,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.diagnoses && detail.diagnoses.length > 0 && (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
                     Diagnoses
                   </h3>
                   <ul className="space-y-1.5">
@@ -445,7 +445,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.investigation_results && (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
+                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
                     Investigation results
                   </h3>
                   <p className="text-sm whitespace-pre-line leading-relaxed">
@@ -489,7 +489,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.consulting_doctors && detail.consulting_doctors.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <p className="text-[11px] font-semibold text-muted-foreground">
                     Consulting doctors
                   </p>
                   {detail.consulting_doctors.map((d) => (

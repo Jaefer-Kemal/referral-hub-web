@@ -93,7 +93,7 @@ function InfoTile({
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+        <p className="text-[11px] font-medium text-muted-foreground">
           {label}
         </p>
         <p className="text-sm font-medium text-foreground truncate">{value}</p>
@@ -309,7 +309,7 @@ export function DoctorProfile() {
           </CardHeader>
           <CardContent className="p-8 space-y-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+              <p className="text-xs font-semibold text-muted-foreground mb-1">
                 {department.name}
               </p>
               {department.description && (

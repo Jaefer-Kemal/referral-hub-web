@@ -9,6 +9,7 @@ import {
   useGetReferralByIdQuery,
   useGetReferralStatusHistoryQuery,
 } from "@/features/hospitalAdmin/hospitalAdminApi";
+import { statusLabel } from "@/lib/referralStatus";
 
 export function HospitalAdminReferralDetail({ referralId }: { referralId: string }) {
   const { data: referral, isLoading, error } = useGetReferralByIdQuery(referralId);
@@ -104,11 +105,11 @@ export function HospitalAdminReferralDetail({ referralId }: { referralId: string
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Badge variant="outline" className="text-[10px]">
-                        {item.from_status.replace(/_/g, " ")}
+                        {statusLabel(item.from_status)}
                       </Badge>
                       <span className="text-muted-foreground">→</span>
                       <Badge className="text-[10px]">
-                        {item.to_status.replace(/_/g, " ")}
+                        {statusLabel(item.to_status)}
                       </Badge>
                     </div>
                     <span className="text-xs text-muted-foreground">

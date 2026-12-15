@@ -118,7 +118,7 @@ function LockedField({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
-        <Label className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <Label className="text-[11px] font-semibold text-muted-foreground">
           {label}
         </Label>
         <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
@@ -221,7 +221,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
             </AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <p className="text-xs font-semibold text-muted-foreground">
               Live preview
             </p>
             <p className="text-base font-bold text-foreground truncate">
@@ -252,7 +252,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="first_name"
-                  className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-[11px] font-semibold text-muted-foreground"
                 >
                   First Name <span className="text-destructive">*</span>
                 </Label>
@@ -268,7 +268,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="middle_name"
-                  className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-[11px] font-semibold text-muted-foreground"
                 >
                   Middle Name
                 </Label>
@@ -285,7 +285,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="last_name"
-                  className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-[11px] font-semibold text-muted-foreground"
                 >
                   Last Name <span className="text-destructive">*</span>
                 </Label>
@@ -301,7 +301,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="phone_number"
-                  className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
+                  className="text-[11px] font-semibold text-muted-foreground"
                 >
                   Phone Number
                 </Label>

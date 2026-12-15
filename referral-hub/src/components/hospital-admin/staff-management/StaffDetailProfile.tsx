@@ -336,7 +336,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
                   </h2>
                   <Badge
                     variant="outline"
-                    className={`${hospitalStaffRoleBadgeClass(staff.role)} border font-bold text-[10px] uppercase tracking-wide`}
+                    className={`${hospitalStaffRoleBadgeClass(staff.role)} border font-bold text-xs`}
                   >
                     {formatHospitalStaffRole(staff.role)}
                   </Badge>
@@ -356,7 +356,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
               </div>
             </div>
             <div className="flex flex-col items-center md:items-end gap-2 shrink-0">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-xs font-bold text-slate-400">
                 Account status
               </span>
               <Badge
@@ -517,7 +517,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
             </CardHeader>
             <CardContent className="space-y-5 text-sm">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <p className="text-xs font-bold text-slate-400 mb-1">
                   Hospital
                 </p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
@@ -538,7 +538,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
               </div>
               <Separator />
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <p className="text-xs font-bold text-slate-400 mb-1">
                   Department
                 </p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">{departmentLabel}</p>
@@ -562,21 +562,21 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
               <div className="flex gap-3">
                 <UserCircle2 className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Staff ID</p>
+                  <p className="text-xs font-bold text-slate-400">Staff ID</p>
                   <p className="font-mono text-xs text-slate-700 dark:text-slate-300 break-all">{staff.id}</p>
                 </div>
               </div>
               <div className="flex gap-3">
                 <Calendar className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Created</p>
+                  <p className="text-xs font-bold text-slate-400">Created</p>
                   <p className="text-slate-700 dark:text-slate-300">{createdLabel}</p>
                 </div>
               </div>
               <div className="flex gap-3">
                 <Calendar className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Last updated</p>
+                  <p className="text-xs font-bold text-slate-400">Last updated</p>
                   <p className="text-slate-700 dark:text-slate-300">{updatedLabel}</p>
                 </div>
               </div>

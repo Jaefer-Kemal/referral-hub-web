@@ -65,17 +65,17 @@ export function ReferralDetailsModal({ open, onOpenChange, referralId }: Referra
               <div className="bg-slate-50 p-4 rounded-lg">
                 <div className="flex items-center gap-2 mb-3">
                   <User className="h-4 w-4 text-slate-500" />
-                  <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider">Patient Information</h3>
+                  <h3 className="text-sm font-bold text-slate-700">Patient Information</h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Full Name</p>
+                    <p className="text-xs font-bold text-slate-400">Full Name</p>
                     <p className="text-sm font-bold text-slate-900">
                       {data.patient_first_name} {data.patient_middle_name ? data.patient_middle_name + " " : ""}{data.patient_last_name}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Date of Birth</p>
+                    <p className="text-xs font-bold text-slate-400">Date of Birth</p>
                     <p className="text-sm font-bold text-slate-900">{data.dob || "N/A"}</p>
                   </div>
                 </div>
@@ -85,25 +85,25 @@ export function ReferralDetailsModal({ open, onOpenChange, referralId }: Referra
               <div className="bg-slate-50 p-4 rounded-lg">
                 <div className="flex items-center gap-2 mb-3">
                   <FileText className="h-4 w-4 text-slate-500" />
-                  <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider">Referral Information</h3>
+                  <h3 className="text-sm font-bold text-slate-700">Referral Information</h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Referral ID</p>
+                    <p className="text-xs font-bold text-slate-400">Referral ID</p>
                     <p className="text-sm font-bold text-slate-900 font-mono">{data.referral_id || data.id}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Status</p>
+                    <p className="text-xs font-bold text-slate-400">Status</p>
                     <p className="text-sm font-bold text-slate-900">{data.status}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Urgency</p>
+                    <p className="text-xs font-bold text-slate-400">Urgency</p>
                     <Badge className={`${getUrgencyColor(data.urgency)} border font-bold`}>
                       {data.urgency || "ROUTINE"}
                     </Badge>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Arrival Status</p>
+                    <p className="text-xs font-bold text-slate-400">Arrival Status</p>
                     <Badge className={`${getArrivalStatusColor(data.arrival_status || "PENDING")} border font-bold`}>
                       {data.arrival_status || "PENDING"}
                     </Badge>
@@ -116,24 +116,24 @@ export function ReferralDetailsModal({ open, onOpenChange, referralId }: Referra
                 <div className="bg-slate-50 p-4 rounded-lg">
                   <div className="flex items-center gap-2 mb-3">
                     <Calendar className="h-4 w-4 text-slate-500" />
-                    <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider">Scheduling</h3>
+                    <h3 className="text-sm font-bold text-slate-700">Scheduling</h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {data.scheduled_date && (
                       <div>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Scheduled Date</p>
+                        <p className="text-xs font-bold text-slate-400">Scheduled Date</p>
                         <p className="text-sm font-bold text-slate-900">{data.scheduled_date}</p>
                       </div>
                     )}
                     {data.scheduled_time && (
                       <div>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Scheduled Time</p>
+                        <p className="text-xs font-bold text-slate-400">Scheduled Time</p>
                         <p className="text-sm font-bold text-slate-900">{data.scheduled_time}</p>
                       </div>
                     )}
                     {data.arrival_time && (
                       <div>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Actual Arrival</p>
+                        <p className="text-xs font-bold text-slate-400">Actual Arrival</p>
                         <p className="text-sm font-bold text-slate-900">{data.arrival_time}</p>
                       </div>
                     )}
@@ -145,22 +145,22 @@ export function ReferralDetailsModal({ open, onOpenChange, referralId }: Referra
               <div className="bg-slate-50 p-4 rounded-lg">
                 <div className="flex items-center gap-2 mb-3">
                   <Building2 className="h-4 w-4 text-slate-500" />
-                  <h3 className="text-sm font-bold text-slate-700 uppercase tracking-wider">Facility Information</h3>
+                  <h3 className="text-sm font-bold text-slate-700">Facility Information</h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Source Facility</p>
+                    <p className="text-xs font-bold text-slate-400">Source Facility</p>
                     <p className="text-sm font-bold text-slate-900">{data.source_facility || data.referring_hospital_name || "N/A"}</p>
                   </div>
                   {data.department_name && (
                     <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Department</p>
+                      <p className="text-xs font-bold text-slate-400">Department</p>
                       <p className="text-sm font-bold text-slate-900">{data.department_name}</p>
                     </div>
                   )}
                   {data.assigned_doctor_name && (
                     <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Assigned Doctor</p>
+                      <p className="text-xs font-bold text-slate-400">Assigned Doctor</p>
                       <p className="text-sm font-bold text-slate-900">{data.assigned_doctor_name}</p>
                     </div>
                   )}

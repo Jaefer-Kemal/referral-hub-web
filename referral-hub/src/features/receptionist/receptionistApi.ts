@@ -152,7 +152,7 @@ function normalizeTriageListItem(raw: unknown): ReceptionistReferral {
     id: referralId,
     referral_id: referralId,
     status: asString(item.referral_status) ?? 'UNKNOWN',
-    urgency: asString(item.urgency) ?? 'ROUTINE',
+    urgency: asString(item.urgency) ?? asString(item.condition_at_referral) ?? '',
     arrival_status: arrival,
     patient_first_name:
       asString(item.patient_first_name) ?? nameParts.first,
@@ -165,6 +165,8 @@ function normalizeTriageListItem(raw: unknown): ReceptionistReferral {
     scheduled_time: dateTime.time,
     department_id: asString(item.department_id),
     department_name: asString(item.department_name),
+    source_facility: asString(item.referring_hospital_name),
+    referring_hospital_name: asString(item.referring_hospital_name),
     assigned_doctor_id: asString(item.assigned_doctor_id),
     assigned_doctor_name: asString(item.assigned_doctor_name),
     created_at: asString(item.created_at),
@@ -264,7 +266,9 @@ function normalizeScheduleItem(raw: unknown): ReceptionistScheduleItem {
       asString(queue.urgency) ??
       asString(referral.urgency) ??
       asString(referralForm.urgency_level) ??
-      'ROUTINE',
+      asString(queue.condition_at_referral) ??
+      asString(referralForm.condition_at_referral) ??
+      '',
     arrival_status: extractArrivalStatus(queue, referral) ?? 'PENDING',
     source_facility:
       asString(queue.source_facility) ??
@@ -334,7 +338,10 @@ function normalizeReferral(raw: unknown): ReceptionistReferral {
       asString(referral.urgency) ??
       asString(referralForm.urgency_level) ??
       asString(nestedReferralForm.urgency_level) ??
-      'ROUTINE',
+      asString(item.condition_at_referral) ??
+      asString(referralForm.condition_at_referral) ??
+      asString(nestedReferralForm.condition_at_referral) ??
+      '',
     arrival_status:
       extractArrivalStatus(item, referral, asRecord(item.triage_queue)) ??
       'PENDING',

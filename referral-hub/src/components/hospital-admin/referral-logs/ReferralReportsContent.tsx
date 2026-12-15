@@ -149,8 +149,8 @@ export const ReferralReportsContent = ({
           <Table>
             <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
               <TableRow>
-                <TableHead className="text-[10px] font-bold uppercase text-slate-400">Hospital</TableHead>
-                <TableHead className="text-[10px] font-bold uppercase text-slate-400 text-right">
+                <TableHead className="text-xs font-bold text-slate-400">Hospital</TableHead>
+                <TableHead className="text-xs font-bold text-slate-400 text-right">
                   Count
                 </TableHead>
               </TableRow>
@@ -184,8 +184,8 @@ export const ReferralReportsContent = ({
           <Table>
             <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
               <TableRow>
-                <TableHead className="text-[10px] font-bold uppercase text-slate-400">Department</TableHead>
-                <TableHead className="text-[10px] font-bold uppercase text-slate-400 text-right">
+                <TableHead className="text-xs font-bold text-slate-400">Department</TableHead>
+                <TableHead className="text-xs font-bold text-slate-400 text-right">
                   Referrals
                 </TableHead>
               </TableRow>

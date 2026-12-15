@@ -430,12 +430,12 @@ export function ReportingHub() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-muted-foreground/60 uppercase mb-1">
+          <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground/60 mb-1">
             <span>Analytics</span>
             <ChevronRight className="h-3 w-3" />
             <span className="text-primary/80">Reports Hub</span>
           </div>
-          <h1 className={cn(mohHeading, "uppercase font-black")}>
+          <h1 className={cn(mohHeading, "font-semibold")}>
             National Health Reporting Hub
           </h1>
           <p className={cn(mohSubheading, "max-w-2xl mt-1")}>
@@ -491,25 +491,25 @@ export function ReportingHub() {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div className={cn(mohCard, "p-5")}>
-            <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Total Referrals</p>
+            <p className="text-xs font-bold text-muted-foreground mb-2">Total Referrals</p>
             <p className="text-2xl font-bold text-foreground">
               {summaryData?.total_referrals?.toLocaleString() || 0}
             </p>
           </div>
           <div className={cn(mohCard, "p-5")}>
-            <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Acceptance Rate</p>
+            <p className="text-xs font-bold text-muted-foreground mb-2">Acceptance Rate</p>
             <p className="text-2xl font-bold text-green-500">
               {summaryData?.acceptance_rate_percentage?.toFixed(1) || 0}%
             </p>
           </div>
           <div className={cn(mohCard, "p-5")}>
-            <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Hospitals Tracked</p>
+            <p className="text-xs font-bold text-muted-foreground mb-2">Hospitals Tracked</p>
             <p className="text-2xl font-bold text-foreground">
               {hospitalData?.data?.length || 0}
             </p>
           </div>
           <div className={cn(mohCard, "p-5")}>
-            <p className="text-xs font-bold text-muted-foreground uppercase mb-2">Avg Turnaround</p>
+            <p className="text-xs font-bold text-muted-foreground mb-2">Avg Turnaround</p>
             <p className="text-2xl font-bold text-blue-500">
               {summaryData?.average_turnaround_hours?.toFixed(1) || 0}h
             </p>
@@ -539,7 +539,7 @@ export function ReportingHub() {
 
           <div className="flex-1 flex flex-col lg:flex-row lg:divide-x divide-border">
             <div className="w-full lg:w-56 p-4 sm:p-6 space-y-4 shrink-0 border-b lg:border-b-0 border-border max-h-[220px] lg:max-h-none overflow-y-auto">
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest px-1">Available Metrics</p>
+                <p className="text-xs font-semibold text-muted-foreground px-1">Available Metrics</p>
                 <div className="space-y-2">
                     {availableMetrics.map(metric => (
                       <MetricItem 
@@ -572,25 +572,25 @@ export function ReportingHub() {
                           <div className="grid grid-cols-2 gap-3">
                             {reportPreview.summary.total_referrals !== undefined && (
                               <div className="bg-muted/50 p-3 rounded-lg">
-                                <p className="text-[10px] text-muted-foreground font-bold uppercase">Total Referrals</p>
+                                <p className="text-xs text-muted-foreground font-bold">Total Referrals</p>
                                 <p className="text-lg font-bold text-foreground">{reportPreview.summary.total_referrals.toLocaleString()}</p>
                               </div>
                             )}
                             {reportPreview.summary.acceptance_rate_percentage !== undefined && (
                               <div className="bg-muted/50 p-3 rounded-lg">
-                                <p className="text-[10px] text-muted-foreground font-bold uppercase">Acceptance Rate</p>
+                                <p className="text-xs text-muted-foreground font-bold">Acceptance Rate</p>
                                 <p className="text-lg font-bold text-green-600">{reportPreview.summary.acceptance_rate_percentage.toFixed(1)}%</p>
                               </div>
                             )}
                             {reportPreview.summary.average_ml_severity_score !== undefined && (
                               <div className="bg-muted/50 p-3 rounded-lg">
-                                <p className="text-[10px] text-muted-foreground font-bold uppercase">Avg Severity</p>
+                                <p className="text-xs text-muted-foreground font-bold">Avg Severity</p>
                                 <p className="text-lg font-bold text-orange-600">{reportPreview.summary.average_ml_severity_score.toFixed(2)}</p>
                               </div>
                             )}
                             {reportPreview.summary.average_turnaround_hours !== undefined && (
                               <div className="bg-muted/50 p-3 rounded-lg">
-                                <p className="text-[10px] text-muted-foreground font-bold uppercase">Avg Turnaround</p>
+                                <p className="text-xs text-muted-foreground font-bold">Avg Turnaround</p>
                                 <p className="text-lg font-bold text-blue-600">{reportPreview.summary.average_turnaround_hours.toFixed(1)}h</p>
                               </div>
                             )}
@@ -677,7 +677,7 @@ export function ReportingHub() {
       {exportHistory.length > 0 && (
         <div className={cn(mohCard, "overflow-hidden")}>
           <div className={cn(mohCardPad, "pb-4 flex items-center justify-between border-b border-border")}>
-              <h2 className="text-base font-black text-foreground uppercase">Recent Exports</h2>
+              <h2 className="text-base font-semibold text-foreground">Recent Exports</h2>
               <Button 
                 variant="ghost" 
                 size="icon" 
@@ -692,11 +692,11 @@ export function ReportingHub() {
               <Table>
                   <TableHeader className="bg-muted/50">
                       <TableRow className="border-none">
-                          <TableHead className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest pl-4 sm:pl-8 py-5 min-w-[140px]">Report Name</TableHead>
-                          <TableHead className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest py-5">Format</TableHead>
-                          <TableHead className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest py-5">Timestamp</TableHead>
-                          <TableHead className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest py-5">Generated By</TableHead>
-                          <TableHead className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest text-center py-5">Status</TableHead>
+                          <TableHead className="text-xs font-bold text-muted-foreground pl-4 sm:pl-8 py-5 min-w-[140px]">Report Name</TableHead>
+                          <TableHead className="text-xs font-bold text-muted-foreground py-5">Format</TableHead>
+                          <TableHead className="text-xs font-bold text-muted-foreground py-5">Timestamp</TableHead>
+                          <TableHead className="text-xs font-bold text-muted-foreground py-5">Generated By</TableHead>
+                          <TableHead className="text-xs font-bold text-muted-foreground text-center py-5">Status</TableHead>
                       </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -725,7 +725,7 @@ export function ReportingHub() {
                                   <span className="text-[13px] font-bold text-muted-foreground">{row.author}</span>
                               </TableCell>
                               <TableCell className="text-center py-5">
-                                  <Badge variant="secondary" className="bg-green-500/10 text-green-600 dark:text-green-400 font-black text-[9px] uppercase tracking-wider px-3">
+                                  <Badge variant="secondary" className="bg-green-500/10 text-green-600 dark:text-green-400 font-semibold text-xs px-3">
                                       <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-green-500" />
                                       {row.status}
                                   </Badge>

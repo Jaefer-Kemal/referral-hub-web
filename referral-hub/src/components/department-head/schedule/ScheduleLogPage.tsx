@@ -207,7 +207,7 @@ function ScheduleCard({ schedule }: { schedule: DailySchedule }) {
         {/* Capacity breakdown */}
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="rounded-md bg-muted/40 px-2.5 py-1.5">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Routine left
             </p>
             <p className="font-bold tabular-nums text-foreground">
@@ -219,7 +219,7 @@ function ScheduleCard({ schedule }: { schedule: DailySchedule }) {
             </p>
           </div>
           <div className="rounded-md bg-muted/40 px-2.5 py-1.5">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Overbook
             </p>
             <p className="font-bold tabular-nums text-foreground">
@@ -381,7 +381,7 @@ export default function ScheduleLogPage() {
       {totals && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-lg border border-border bg-card px-4 py-3">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Days with schedule
             </p>
             <p className="text-xl font-bold tabular-nums text-foreground mt-0.5">
@@ -389,7 +389,7 @@ export default function ScheduleLogPage() {
             </p>
           </div>
           <div className="rounded-lg border border-border bg-card px-4 py-3">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Total booked
             </p>
             <p className="text-xl font-bold tabular-nums text-foreground mt-0.5">
@@ -397,7 +397,7 @@ export default function ScheduleLogPage() {
             </p>
           </div>
           <div className="rounded-lg border border-border bg-card px-4 py-3">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Routine capacity
             </p>
             <p className="text-xl font-bold tabular-nums text-foreground mt-0.5">
@@ -405,7 +405,7 @@ export default function ScheduleLogPage() {
             </p>
           </div>
           <div className="rounded-lg border border-border bg-card px-4 py-3">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Overbook buffer
             </p>
             <p className="text-xl font-bold tabular-nums text-foreground mt-0.5">
