@@ -400,7 +400,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
             Back
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
               {patientFullName}
             </h1>
@@ -414,7 +414,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     : "border-blue-200 bg-blue-50 text-blue-700 text-xs"
                 }
               >
-                AI urgency score {referral.ml_severity_score.toFixed(0)}
+                {IS_DEMO ? "Sample AI score" : "AI urgency score"} {referral.ml_severity_score.toFixed(0)}
                 {referral.ml_status?.toUpperCase() === "MANUAL"
                   ? ", changed by the specialist"
                   : ""}
@@ -517,7 +517,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     Latest Vitals
                   </h3>
                   {vitalsRecordedAt ? (
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Recorded {vitalsRecordedAt}
                     </span>
                   ) : null}
@@ -918,7 +918,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                   >
                     {displayStatus}
                   </Badge>
-                  <p className="text-[11px] text-muted-foreground mt-4 text-center">
+                  <p className="text-xs text-muted-foreground mt-4 text-center">
                     No actions available for this status.
                   </p>
                 </div>
@@ -959,7 +959,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     <span className="text-sm font-semibold text-foreground">
                       Referral Submitted
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {createdAtLabel}
                     </span>
                   </div>
@@ -976,7 +976,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     <span className="text-sm font-semibold text-foreground">
                       {humanize(referral.status) || "Specialist Review"}
                     </span>
-                    <span className="text-[10px] text-muted-foreground italic">
+                    <span className="text-xs text-muted-foreground italic">
                       {updatedAtLabel
                         ? `Last update ${updatedAtLabel}`
                         : "In progress..."}
@@ -995,7 +995,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                     <span className="text-sm font-semibold text-foreground">
                       Patient Notified
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       Pending decision
                     </span>
                   </div>

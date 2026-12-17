@@ -1,5 +1,6 @@
 "use client";
 
+import { RouteMark } from "@/components/brand/RouteMark";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,7 +18,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import {
-  Activity,
   ArrowLeft,
   ArrowRight,
   Eye,
@@ -74,9 +74,9 @@ const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "";
 const DEMO_ACCOUNTS = [
   { role: "Referring doctor", email: "doctor.ta@hospital.et", note: "Creates referrals" },
   { role: "Liaison officer", email: "liaison.ta@hospital.et", note: "Checks and forwards them" },
-  { role: "Receiving specialist", email: "specialist.ta@hospital.et", note: "Accepts, with the AI urgency score" },
-  { role: "Receptionist", email: "reception.ta@hospital.et", note: "Schedules arrivals" },
-  { role: "Department head", email: "depthead.ta@hospital.et", note: "Watches the queue" },
+  { role: "Receiving specialist", email: "specialist.ta@hospital.et", note: "Accepts or declines, with a sample AI score" },
+  { role: "Receptionist", email: "reception.ta@hospital.et", note: "Checks patients in" },
+  { role: "Department head", email: "depthead.ta@hospital.et", note: "Runs the daily schedule" },
   { role: "Hospital admin", email: "admin.ta@hospital.et", note: "Manages staff" },
   { role: "Ministry analyst", email: "analyst@moh.gov.et", note: "Sees national reports" },
 ];
@@ -266,7 +266,7 @@ function CredentialsForm({
 
   return (
     <>
-      <div className="space-y-2 text-center lg:text-left">
+      <div className="space-y-2 text-left">
         <h2 className="text-2xl font-bold tracking-tight text-foreground">
           Welcome back
         </h2>
@@ -301,6 +301,11 @@ function CredentialsForm({
               </button>
             ))}
           </div>
+          <p role="status" className="text-sm text-muted-foreground">
+            {isLoading
+              ? "Signing in. The first sign-in after a quiet period can take up to a minute while the free server wakes up."
+              : "The demo runs on free hosting that sleeps when idle, so the first sign-in can take up to a minute."}
+          </p>
         </div>
       )}
 
@@ -382,7 +387,7 @@ function CredentialsForm({
                   label="SMS"
                 />
               </div>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 SMS is sent to the phone number on your profile. Falls back
                 to email if no number is set.
               </p>
@@ -564,7 +569,7 @@ function MfaForm({
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-2 text-center lg:text-left">
+        <div className="space-y-2 text-left">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <ShieldCheck className="h-5 w-5" />
           </div>
@@ -655,6 +660,13 @@ function MfaForm({
 
 // ─── Layout pieces ─────────────────────────────────────────────────────────
 
+const ROUTE_STEPS = [
+  "The referring doctor writes the referral",
+  "The liaison officer checks it and sends it on",
+  "The specialist accepts, redirects or declines",
+  "The reception books the visit and checks the patient in",
+];
+
 function BrandPanel({
   title,
   subtitle,
@@ -663,21 +675,19 @@ function BrandPanel({
   subtitle: string;
 }) {
   return (
-    <div className="hidden lg:flex lg:w-1/2 items-center justify-center bg-primary p-12 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-[-10%] right-[-10%] w-125 h-125 rounded-full bg-primary-foreground/5" />
-        <div className="absolute bottom-[-15%] left-[-10%] w-150 h-150 rounded-full bg-primary-foreground/5" />
-        <div className="absolute top-[40%] left-[20%] w-50 h-50 rounded-full bg-primary-foreground/5" />
-      </div>
-
-      <div className="relative z-10 max-w-md text-center">
-        <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20">
-          <Activity className="h-10 w-10 text-primary-foreground" />
-        </div>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-primary-foreground">
-          {title}
-        </h1>
-        <p className="text-lg text-primary-foreground/70">{subtitle}</p>
+    <div className="hidden lg:flex lg:w-1/2 items-center bg-[#1E473B] p-14 text-[#eef4f0]">
+      <div className="max-w-md">
+        <RouteMark className="mb-8 h-5 w-14 text-[#eef4f0]" />
+        <h1 className="mb-4 text-4xl font-bold tracking-tight text-balance">{title}</h1>
+        <p className="text-lg leading-relaxed text-[#b6cdc3]">{subtitle}</p>
+        <ol className="mt-10 space-y-3 text-[0.95rem] text-[#dbe8e1]">
+          {ROUTE_STEPS.map((step, i) => (
+            <li key={step} className="flex gap-3">
+              <span className="font-semibold text-[#fff1b8]">{i + 1}.</span>
+              {step}
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );
@@ -685,13 +695,9 @@ function BrandPanel({
 
 function MobileLogo() {
   return (
-    <div className="flex flex-col items-center lg:hidden">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary">
-        <Activity className="h-7 w-7 text-primary-foreground" />
-      </div>
-      <h2 className="text-xl font-bold text-foreground">
-        Hospital Referral Hub
-      </h2>
+    <div className="flex flex-col items-start lg:hidden">
+      <RouteMark className="mb-3 h-4 w-12 text-primary" />
+      <h2 className="text-xl font-bold text-foreground">Hospital Referral Hub</h2>
     </div>
   );
 }

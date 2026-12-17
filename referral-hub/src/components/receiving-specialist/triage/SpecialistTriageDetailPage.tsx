@@ -134,7 +134,7 @@ function ArrivalChip({ status }: { status?: ArrivalStatus | string | null }) {
   const cfg = (status && ARRIVAL_BADGE[status as ArrivalStatus]) || ARRIVAL_FALLBACK;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${cfg.cls}`}
+      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold ${cfg.cls}`}
     >
       <span aria-hidden>{cfg.emoji}</span>
       {cfg.label}
@@ -351,11 +351,11 @@ export function SpecialistTriageDetailPage({
               {detail.vitals ? (
                 <div>
                   <div className="flex items-baseline justify-between mb-2">
-                    <h3 className="text-[11px] font-semibold text-muted-foreground">
+                    <h3 className="text-xs font-semibold text-muted-foreground">
                       Latest vitals
                     </h3>
                     {detail.vitals.recorded_at && (
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {safeFormat(detail.vitals.recorded_at, 'MMM d HH:mm') ?? '—'}
                       </span>
                     )}
@@ -379,7 +379,7 @@ export function SpecialistTriageDetailPage({
                         key={v.label}
                         className="rounded-md bg-muted/40 p-2"
                       >
-                        <p className="text-[10px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {v.label}
                         </p>
                         <p className="text-base font-bold tabular-nums">
@@ -397,7 +397,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.reason_of_referral && (
                 <div>
-                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-1.5">
                     Reason for referral
                   </h3>
                   <p className="text-sm whitespace-pre-line leading-relaxed">
@@ -408,7 +408,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.clinical_summary && (
                 <div>
-                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-1.5">
                     Clinical summary
                   </h3>
                   <p className="text-sm whitespace-pre-line leading-relaxed">
@@ -419,7 +419,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.diagnoses && detail.diagnoses.length > 0 && (
                 <div>
-                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-1.5">
                     Diagnoses
                   </h3>
                   <ul className="space-y-1.5">
@@ -428,12 +428,12 @@ export function SpecialistTriageDetailPage({
                         key={`${d.icd_code}-${i}`}
                         className="flex items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-sm"
                       >
-                        <span className="font-mono text-[11px] font-semibold">
+                        <span className="font-mono text-xs font-semibold">
                           {d.icd_code}
                         </span>
                         <span className="text-foreground">{d.description ?? '—'}</span>
                         {d.is_primary && (
-                          <Badge className="ml-auto bg-blue-600 hover:bg-blue-600 text-[9px]">
+                          <Badge className="ml-auto bg-blue-600 hover:bg-blue-600 text-xs">
                             Primary
                           </Badge>
                         )}
@@ -445,7 +445,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.investigation_results && (
                 <div>
-                  <h3 className="text-[11px] font-semibold text-muted-foreground mb-1.5">
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-1.5">
                     Investigation results
                   </h3>
                   <p className="text-sm whitespace-pre-line leading-relaxed">
@@ -472,7 +472,7 @@ export function SpecialistTriageDetailPage({
                     <p className="font-semibold">
                       {detail.treating_doctor.full_name ?? '—'}
                     </p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Treating doctor
                       {detail.treating_doctor.granted_at
                         ? ` · since ${safeFormat(detail.treating_doctor.granted_at, 'MMM d') ?? '—'}`
@@ -489,7 +489,7 @@ export function SpecialistTriageDetailPage({
 
               {detail.consulting_doctors && detail.consulting_doctors.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Consulting doctors
                   </p>
                   {detail.consulting_doctors.map((d) => (
@@ -500,7 +500,7 @@ export function SpecialistTriageDetailPage({
                       <User className="h-3 w-3 text-muted-foreground" />
                       <span className="font-medium">{d.full_name ?? '—'}</span>
                       {d.revoked_at && (
-                        <Badge variant="outline" className="ml-auto text-[9px]">
+                        <Badge variant="outline" className="ml-auto text-xs">
                           Revoked
                         </Badge>
                       )}
@@ -531,17 +531,17 @@ export function SpecialistTriageDetailPage({
                         <p className="text-sm font-medium text-foreground">
                           {e.event}
                         </p>
-                        <span className="text-[10px] text-muted-foreground tabular-nums">
+                        <span className="text-xs text-muted-foreground tabular-nums">
                           {safeFormat(e.at, 'MMM d HH:mm') ?? '—'}
                         </span>
                       </div>
                       {e.description && (
-                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                        <p className="text-xs text-muted-foreground mt-0.5">
                           {e.description}
                         </p>
                       )}
                       {e.actor_name && (
-                        <p className="text-[10px] text-muted-foreground italic">
+                        <p className="text-xs text-muted-foreground italic">
                           by {e.actor_name}
                         </p>
                       )}
@@ -633,7 +633,7 @@ export function SpecialistTriageDetailPage({
                   {!actions.schedule &&
                     !actions.emergency_schedule &&
                     !actions.return_to_triage && (
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         No scheduling actions are available for this referral
                         right now.
                       </p>
@@ -658,11 +658,11 @@ export function SpecialistTriageDetailPage({
             <CardContent className="p-4 space-y-1.5">
               <InfoRow
                 label="Referral ID"
-                value={<span className="font-mono text-[11px]">{detail.referral_id.slice(0, 8)}…</span>}
+                value={<span className="font-mono text-xs">{detail.referral_id.slice(0, 8)}…</span>}
               />
               <InfoRow
                 label="Queue ID"
-                value={<span className="font-mono text-[11px]">{detail.queue_id.slice(0, 8)}…</span>}
+                value={<span className="font-mono text-xs">{detail.queue_id.slice(0, 8)}…</span>}
               />
               <InfoRow
                 label="ML severity"

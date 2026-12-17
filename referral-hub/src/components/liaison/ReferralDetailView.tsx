@@ -438,7 +438,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
               <p className="text-sm font-semibold">
                 {referral.ml_severity_score != null ? Math.round(Number(referral.ml_severity_score)) : "Not scored yet"}
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Shown to the receiving specialist
               </p>
             </div>
@@ -452,7 +452,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                 Receiving Hospital
               </p>
               <p className="text-sm font-semibold">{targetHospitalLabel}</p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {departments.find((d: { id: string; name?: string }) => d.id === referral.target_dept_id)?.name ?? "Department not set"}
               </p>
             </div>
@@ -466,7 +466,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                 Last updated
               </p>
               <p className="text-sm font-semibold">{formatDateTime(referral.updated_at)}</p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Created {formatDateTime(referral.created_at)}
               </p>
             </div>
@@ -482,7 +482,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
               <p className="text-sm font-semibold">
                 {attachments.length === 0 ? "None" : attachments.length}
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {referral.is_archived ? "Archived" : "Files sent with the referral"}
               </p>
             </div>
@@ -870,7 +870,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                           <p className="text-xs text-muted-foreground">
                             {formatBytes(attachment.file_size)} · {humanize(attachment.category)}
                           </p>
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="text-xs text-muted-foreground">
                             {humanize(attachment.verification)} · Uploaded {formatDateTime(attachment.uploaded_at)}
                             {attachment.metadata?.width && attachment.metadata?.height
                               ? ` · ${attachment.metadata.width}x${attachment.metadata.height}`
@@ -948,7 +948,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     </Popover>
                   </div>
                 </div>
-                <div className="text-[10px] text-muted-foreground border-t pt-2.5 border-primary/20 flex items-center gap-2">
+                <div className="text-xs text-muted-foreground border-t pt-2.5 border-primary/20 flex items-center gap-2">
                   <Clock className="h-3 w-3" />
                   Submitted on {formatDateTime(referral.created_at)}
                 </div>
@@ -1080,7 +1080,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                     <PlusCircle className="h-3 w-3 text-primary" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-muted-foreground font-semibold">
+                    <p className="text-xs text-muted-foreground font-semibold">
                       {formatDateTime(referral.created_at)}
                     </p>
                     <p className="font-semibold text-sm text-foreground mt-0.5">
@@ -1114,7 +1114,7 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
                         <MessageSquare className="h-3 w-3 text-amber-600 dark:text-amber-400" />
                       </div>
                       <div>
-                        <p className="text-[10px] text-muted-foreground font-semibold">
+                        <p className="text-xs text-muted-foreground font-semibold">
                           {formatDateTime(comment.created_at)}
                         </p>
                         <p className="font-semibold text-sm text-foreground mt-0.5">

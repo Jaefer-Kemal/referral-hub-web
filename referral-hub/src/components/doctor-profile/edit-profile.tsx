@@ -118,10 +118,10 @@ function LockedField({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
-        <Label className="text-[11px] font-semibold text-muted-foreground">
+        <Label className="text-xs font-semibold text-muted-foreground">
           {label}
         </Label>
-        <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
           <Lock className="h-2.5 w-2.5" />
           Locked
         </span>
@@ -215,7 +215,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
         {/* Header preview */}
         <div className="flex items-center gap-4 rounded-2xl border border-border/50 bg-gradient-to-br from-primary/5 via-muted/30 to-transparent p-4">
           <Avatar className="h-14 w-14 ring-2 ring-background shadow-sm">
-            <AvatarImage src={user?.profile_image_url ?? "/user.png"} alt={previewName} />
+            <AvatarImage src={user?.profile_image_url || undefined} alt={previewName} />
             <AvatarFallback className="text-sm font-bold bg-primary/10 text-primary">
               {fallback}
             </AvatarFallback>
@@ -234,7 +234,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
             )}
           </div>
           {isDirty && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-2.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
               Unsaved
             </span>
           )}
@@ -252,7 +252,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="first_name"
-                  className="text-[11px] font-semibold text-muted-foreground"
+                  className="text-xs font-semibold text-muted-foreground"
                 >
                   First Name <span className="text-destructive">*</span>
                 </Label>
@@ -268,7 +268,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="middle_name"
-                  className="text-[11px] font-semibold text-muted-foreground"
+                  className="text-xs font-semibold text-muted-foreground"
                 >
                   Middle Name
                 </Label>
@@ -285,7 +285,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="last_name"
-                  className="text-[11px] font-semibold text-muted-foreground"
+                  className="text-xs font-semibold text-muted-foreground"
                 >
                   Last Name <span className="text-destructive">*</span>
                 </Label>
@@ -301,7 +301,7 @@ export function EditProfileForm({ onSuccess, onCancel }: EditProfileFormProps = 
               <div className="space-y-2">
                 <Label
                   htmlFor="phone_number"
-                  className="text-[11px] font-semibold text-muted-foreground"
+                  className="text-xs font-semibold text-muted-foreground"
                 >
                   Phone Number
                 </Label>

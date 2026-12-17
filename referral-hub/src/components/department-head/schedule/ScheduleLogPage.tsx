@@ -170,7 +170,7 @@ function ScheduleCard({ schedule }: { schedule: DailySchedule }) {
           </div>
           <Badge
             variant="outline"
-            className={`text-[10px] font-semibold tracking-wide shrink-0 ${fill.status.pillClass}`}
+            className={`text-xs font-semibold tracking-wide shrink-0 ${fill.status.pillClass}`}
           >
             {fill.status.label}
           </Badge>
@@ -185,7 +185,7 @@ function ScheduleCard({ schedule }: { schedule: DailySchedule }) {
             <span className="text-base text-muted-foreground tabular-nums">
               / {fill.routineCap}
             </span>
-            <span className="text-[11px] text-muted-foreground ml-1">
+            <span className="text-xs text-muted-foreground ml-1">
               booked
             </span>
           </div>
@@ -212,7 +212,7 @@ function ScheduleCard({ schedule }: { schedule: DailySchedule }) {
             </p>
             <p className="font-bold tabular-nums text-foreground">
               {Math.max(0, fill.routineCap - fill.routineBooked)}
-              <span className="text-muted-foreground font-normal text-[11px]">
+              <span className="text-muted-foreground font-normal text-xs">
                 {' '}
                 / {fill.routineCap}
               </span>
@@ -224,7 +224,7 @@ function ScheduleCard({ schedule }: { schedule: DailySchedule }) {
             </p>
             <p className="font-bold tabular-nums text-foreground">
               {fill.overbookUsed}
-              <span className="text-muted-foreground font-normal text-[11px]">
+              <span className="text-muted-foreground font-normal text-xs">
                 {' '}
                 / {fill.overbookCap}
               </span>

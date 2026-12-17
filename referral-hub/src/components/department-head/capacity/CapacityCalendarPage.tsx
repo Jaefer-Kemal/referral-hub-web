@@ -70,7 +70,7 @@ function DetailDrawer({ date, onClose }: { date: string; onClose: () => void }) 
                   / {detail.max_slots} booked
                 </span>
                 {detail.overbook_limit > 0 && (
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-xs">
                     +{detail.overbook_limit} overbook
                   </Badge>
                 )}
@@ -184,7 +184,7 @@ function CalendarCell({
 
       {entry && (
         <>
-          <p className="text-[10px] text-muted-foreground mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             {entry.booked_slots}/{entry.max_slots}
           </p>
           <div className="mt-1.5 h-1.5 w-full rounded-full bg-muted overflow-hidden">
@@ -322,7 +322,7 @@ export default function CapacityCalendarPage() {
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
               <div
                 key={d}
-                className="text-center text-[11px] font-semibold text-muted-foreground py-2"
+                className="text-center text-xs font-semibold text-muted-foreground py-2"
               >
                 {d}
               </div>

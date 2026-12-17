@@ -221,7 +221,7 @@ const ReferralDetail = ({
                   severity={severity}
                 />
                 {isEmergency && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-700 ring-1 ring-rose-100">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 ring-1 ring-rose-100">
                     <AlertTriangle className="h-3 w-3" />
                     Emergency
                   </span>
@@ -271,7 +271,7 @@ const ReferralDetail = ({
           <CardContent className="flex items-center gap-3 p-4">
             <Activity className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground">Sent to</p>
+              <p className="text-xs font-semibold text-muted-foreground">Sent to</p>
               <p className="text-sm font-semibold">{targetDepartmentName || "Department not set"}</p>
             </div>
           </CardContent>
@@ -280,7 +280,7 @@ const ReferralDetail = ({
           <CardContent className="flex items-center gap-3 p-4">
             <ShieldCheck className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground">AI urgency score</p>
+              <p className="text-xs font-semibold text-muted-foreground">AI urgency score</p>
               <p className="text-sm font-semibold">{referral.ml_severity_score != null ? Math.round(Number(referral.ml_severity_score)) : "Not scored yet"}</p>
             </div>
           </CardContent>
@@ -289,7 +289,7 @@ const ReferralDetail = ({
           <CardContent className="flex items-center gap-3 p-4">
             <Calendar className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground">Last Updated</p>
+              <p className="text-xs font-semibold text-muted-foreground">Last Updated</p>
               <p className="text-sm font-semibold">{formatDate(referral.updated_at)}</p>
             </div>
           </CardContent>
@@ -298,7 +298,7 @@ const ReferralDetail = ({
           <CardContent className="flex items-center gap-3 p-4">
             <Paperclip className="h-5 w-5 text-primary" />
             <div>
-              <p className="text-[11px] font-semibold text-muted-foreground">Attachments</p>
+              <p className="text-xs font-semibold text-muted-foreground">Attachments</p>
               <p className="text-sm font-semibold">{attachments.length} file(s)</p>
             </div>
           </CardContent>
@@ -316,7 +316,7 @@ const ReferralDetail = ({
                   <User className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-primary">
+                  <p className="text-xs font-semibold text-primary">
                     Clinical Overview
                   </p>
                   <CardTitle className="mt-1 text-sm font-semibold text-muted-foreground">
@@ -327,7 +327,7 @@ const ReferralDetail = ({
             </CardHeader>
             <CardContent className="space-y-6 border-t border-dashed border-border/60 pt-4 text-sm">
               <div className="space-y-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Clinical Summary
                 </p>
                 <p className="leading-relaxed text-muted-foreground">
@@ -336,7 +336,7 @@ const ReferralDetail = ({
               </div>
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="space-y-2">
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Patient History
                   </p>
                   <p className="leading-relaxed text-muted-foreground">
@@ -344,7 +344,7 @@ const ReferralDetail = ({
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Physical Examination Findings
                   </p>
                   <p className="leading-relaxed text-muted-foreground">
@@ -362,7 +362,7 @@ const ReferralDetail = ({
                   <AlertTriangle className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-rose-700">
+                  <p className="text-xs font-semibold text-rose-700">
                     Emergency Justification
                   </p>
                   <CardTitle className="mt-1 text-sm text-rose-950">
@@ -382,7 +382,7 @@ const ReferralDetail = ({
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Stethoscope className="h-4 w-4" />
               </div>
-              <p className="text-[11px] font-semibold text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Diagnoses
               </p>
             </CardHeader>
@@ -406,11 +406,11 @@ const ReferralDetail = ({
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {diagnosis.is_primary && (
-                          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+                          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
                             Primary
                           </span>
                         )}
-                        <span className="rounded-full bg-background px-2.5 py-1 text-[11px] font-semibold text-muted-foreground ring-1 ring-border/60">
+                        <span className="rounded-full bg-background px-2.5 py-1 text-xs font-semibold text-muted-foreground ring-1 ring-border/60">
                           {humanize(diagnosis.diagnosis_certainty)}
                         </span>
                       </div>
@@ -428,7 +428,7 @@ const ReferralDetail = ({
                 <HeartPulse className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-primary">
+                <p className="text-xs font-semibold text-primary">
                   Vitals
                 </p>
                 <p className="text-xs text-muted-foreground">
@@ -450,7 +450,7 @@ const ReferralDetail = ({
                     ["GCS Score", vital.gcs_score ?? "N/A", "/15"],
                   ].map(([label, value, unit]) => (
                     <div key={label} className="rounded-xl bg-muted/30 p-3 ring-1 ring-border/50">
-                      <p className="text-[11px] font-semibold text-muted-foreground">
+                      <p className="text-xs font-semibold text-muted-foreground">
                         {label}
                       </p>
                       <p className="mt-1 text-lg font-bold text-foreground">
@@ -470,14 +470,14 @@ const ReferralDetail = ({
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <FileText className="h-4 w-4" />
                 </div>
-                <p className="text-[11px] font-semibold text-primary">
+                <p className="text-xs font-semibold text-primary">
                   Investigations & Treatments
                 </p>
               </div>
             </CardHeader>
             <CardContent className="space-y-4 border-t border-dashed border-border/60 pt-4 text-sm">
               <div>
-                <p className="text-[11px] font-semibold text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Investigation Results
                 </p>
                 <p className="mt-1 leading-relaxed text-muted-foreground">
@@ -487,7 +487,7 @@ const ReferralDetail = ({
               <Separator />
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Treatment Before Referral
                   </p>
                   <p className="mt-1 leading-relaxed text-muted-foreground">
@@ -495,7 +495,7 @@ const ReferralDetail = ({
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Medication On Transfer
                   </p>
                   <p className="mt-1 leading-relaxed text-muted-foreground">
@@ -512,7 +512,7 @@ const ReferralDetail = ({
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Paperclip className="h-4 w-4" />
               </div>
-              <p className="text-[11px] font-semibold text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Attached Documentation
               </p>
             </CardHeader>
@@ -550,7 +550,7 @@ const ReferralDetail = ({
                             {formatBytes(attachment.file_size)} · {humanize(attachment.category)}
                             {dimensions}
                           </p>
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="text-xs text-muted-foreground">
                             {humanize(attachment.verification)} · Uploaded {formatDate(attachment.uploaded_at)}
                           </p>
                         </div>
@@ -576,7 +576,7 @@ const ReferralDetail = ({
               <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <ClipboardList className="h-4 w-4" />
               </div>
-              <p className="text-[11px] font-semibold text-primary">
+              <p className="text-xs font-semibold text-primary">
                 Reason for Referral
               </p>
             </CardHeader>
@@ -586,17 +586,17 @@ const ReferralDetail = ({
               </p>
               <div className="grid gap-3 text-xs md:grid-cols-3">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Category
                   </p>
-                  <span className="inline-flex rounded-full bg-rose-50 px-3 py-1 text-[11px] font-medium text-rose-700 ring-1 ring-rose-100">
+                  <span className="inline-flex rounded-full bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700 ring-1 ring-rose-100">
                     {referral.referral_form?.reason_for_referral_category ||
                       targetDepartmentName ||
                       "General referral"}
                   </span>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Condition
                   </p>
                   <p className="text-sm font-medium capitalize">
@@ -604,7 +604,7 @@ const ReferralDetail = ({
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Mode of Transport
                   </p>
                   <p className="flex items-center gap-2 text-sm font-medium">
@@ -626,7 +626,7 @@ const ReferralDetail = ({
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <User className="h-4 w-4" />
                 </div>
-                <p className="text-[11px] font-semibold text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Accompanying Person
                 </p>
               </div>
@@ -643,10 +643,10 @@ const ReferralDetail = ({
           {/* Patient information (dark card) */}
           <Card className="overflow-hidden rounded-xl border-0 bg-slate-900 text-slate-50 shadow-md">
             <CardHeader className="flex flex-row items-start justify-between gap-4 pb-3">
-              <p className="text-[11px] font-semibold text-slate-400">
+              <p className="text-xs font-semibold text-slate-500">
                 Patient Information
               </p>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-700/80 text-slate-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-700/80 text-slate-500">
                 <User className="h-5 w-5" strokeWidth={1.5} />
               </div>
             </CardHeader>
@@ -655,23 +655,23 @@ const ReferralDetail = ({
                 <p className="text-lg font-bold tracking-tight text-white">
                   {patientName}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="mt-0.5 text-xs text-slate-500">
                   DOB: {formatDate(referral.patient?.date_of_birth)} ({referral.patient ? calculateAge(referral.patient.date_of_birth, referral.created_at) : "-"} yrs)
                 </p>
               </div>
               <div className="space-y-0 border-t border-slate-700/80 pt-3">
                 <div className="flex items-center justify-between py-2.5 border-b border-slate-700/80">
-                  <span className="text-slate-400">Gender</span>
+                  <span className="text-slate-500">Gender</span>
                   <span className="font-medium text-white capitalize">
                     {referral.patient?.sex || "N/A"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between py-2.5 border-b border-slate-700/80">
-                  <span className="text-slate-400">Phone</span>
+                  <span className="text-slate-500">Phone</span>
                   <span className="font-medium text-white">{referral.patient?.phone_number || "N/A"}</span>
                 </div>
                 <div className="flex items-center justify-between py-2.5">
-                  <span className="text-slate-400">SMS Allowed</span>
+                  <span className="text-slate-500">SMS Allowed</span>
                   <span className="font-medium text-white">{referral.patient?.allow_sms ? "Yes" : "No"}</span>
                 </div>
               </div>
@@ -685,7 +685,7 @@ const ReferralDetail = ({
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Building2 className="h-4 w-4" />
                 </div>
-                <p className="text-[11px] font-semibold text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Referring From
                 </p>
               </div>
@@ -711,7 +711,7 @@ const ReferralDetail = ({
           {/* System log (using comments) */}
           <Card className="border-0 shadow-sm ring-1 ring-border/60">
             <CardHeader className="pb-3">
-              <p className="text-[11px] font-semibold text-muted-foreground">
+              <p className="text-xs font-semibold text-muted-foreground">
                 System Log
               </p>
             </CardHeader>
@@ -728,7 +728,7 @@ const ReferralDetail = ({
                   >
                     <p className="font-medium text-foreground">
                       {c.author}{" "}
-                      <span className="text-[11px] font-normal text-muted-foreground">
+                      <span className="text-xs font-normal text-muted-foreground">
                         ({ROLE_LABELS[c.role] || c.role})
                         </span>
                     </p>

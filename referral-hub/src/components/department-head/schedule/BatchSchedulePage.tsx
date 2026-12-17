@@ -142,7 +142,7 @@ function BatchResultView({
                     {['Outcome', 'Patient', 'Scheduled For', 'Notes'].map((h) => (
                       <th
                         key={h}
-                        className="px-4 py-2.5 text-left text-[11px] font-semibold text-muted-foreground"
+                        className="px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                       >
                         {h}
                       </th>
@@ -157,7 +157,7 @@ function BatchResultView({
                           <OutcomeIcon outcome={d.outcome} />
                           <Badge
                             variant={d.outcome === 'SCHEDULED' ? 'default' : 'secondary'}
-                            className={`text-[10px] ${
+                            className={`text-xs ${
                               d.outcome === 'SCHEDULED'
                                 ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-100'
                                 : ''

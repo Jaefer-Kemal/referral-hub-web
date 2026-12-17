@@ -249,7 +249,7 @@ export default function RegionalPage() {
                         />
                         <span
                           className={cn(
-                            "text-[10px] font-bold w-12 text-right",
+                            "text-xs font-bold w-12 text-right",
                             (stats.acceptanceRate ?? 0) > 80
                               ? "text-green-500"
                               : (stats.acceptanceRate ?? 0) > 60
@@ -310,7 +310,7 @@ export default function RegionalPage() {
                     </span>
                   </div>
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[10px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground">Critical</span>
                       <span className="font-bold text-red-500">
                         {criticalPct.toFixed(0)}%
@@ -321,7 +321,7 @@ export default function RegionalPage() {
                       className="h-1.5 [&>div]:bg-red-500"
                     />
 
-                    <div className="flex items-center justify-between text-[10px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-muted-foreground">Urgent</span>
                       <span className="font-bold text-orange-500">
                         {urgentPct.toFixed(0)}%
@@ -332,8 +332,8 @@ export default function RegionalPage() {
                       className="h-1.5 [&>div]:bg-orange-500"
                     />
 
-                    <div className="flex items-center justify-between text-[10px]">
-                      <span className="text-muted-foreground">Routine</span>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-muted-foreground">Stable</span>
                       <span className="font-bold text-green-500">
                         {routinePct.toFixed(0)}%
                       </span>

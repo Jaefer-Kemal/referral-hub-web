@@ -297,7 +297,7 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
                 ML scoring is running in the background.
               </p>
               {pendingRemainingMs > 0 ? (
-                <p className="mt-2 text-[11px] text-blue-600">
+                <p className="mt-2 text-xs text-blue-600">
                   Rerun available in{" "}
                   {formatDuration(Math.ceil(pendingRemainingMs / 1000))} if no
                   result
@@ -475,7 +475,7 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
         ) : null}
 
         {mlStatus === "SUCCESS" || mlStatus === "FAILED" || showAnalyzing ? (
-          <p className="text-center text-[11px] font-medium italic text-slate-500">
+          <p className="text-center text-xs font-medium italic text-slate-500">
             {isDemoSample
               ? "Sample score for the demo. Not for clinical use."
               : "AI-generated suggestion. Please verify clinically."}
@@ -519,14 +519,14 @@ export function MlInsightsCard({ referralId, referral }: MlInsightsCardProps) {
             </Button>
             {referral.ml_successful_rerun_count != null &&
             referral.ml_successful_rerun_count > 0 ? (
-              <p className="text-center text-[11px] text-muted-foreground">
+              <p className="text-center text-xs text-muted-foreground">
                 Successful reruns: {referral.ml_successful_rerun_count}/
                 {MAX_SUCCESSFUL_RERUNS}
               </p>
             ) : null}
           </div>
         ) : isReceivingSpecialist && rerunBlockedReason ? (
-          <p className="border-t border-blue-100 pt-4 text-center text-[11px] text-muted-foreground">
+          <p className="border-t border-blue-100 pt-4 text-center text-xs text-muted-foreground">
             {rerunBlockedReason}
           </p>
         ) : null}

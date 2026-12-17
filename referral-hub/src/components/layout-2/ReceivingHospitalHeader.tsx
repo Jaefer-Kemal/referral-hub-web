@@ -56,7 +56,7 @@ export function ReceivingHospitalHeader() {
           </div>
           <Avatar className="h-10 w-10 border border-border">
             <AvatarImage
-              src="/user.png"
+              src={user?.profile_image_url || undefined}
               alt={user ? `${user.first_name} ${user.last_name}` : "User"}
             />
             <AvatarFallback className="bg-primary/10 text-primary">

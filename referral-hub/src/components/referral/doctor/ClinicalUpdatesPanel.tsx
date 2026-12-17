@@ -127,11 +127,11 @@ export function ClinicalUpdatesPanel({
                     {entry.update_reason?.replace(/_/g, " ")}
                   </span>
                   {entry.requires_review && (
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-xs">
                       Needs review
                     </Badge>
                   )}
-                  <span className="text-[10px] text-muted-foreground ml-auto">
+                  <span className="text-xs text-muted-foreground ml-auto">
                     {entry.created_at
                       ? new Date(entry.created_at).toLocaleString()
                       : ""}

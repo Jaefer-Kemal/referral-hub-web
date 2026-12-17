@@ -33,7 +33,7 @@ export function ChatHeaderLink({ className }: { className?: string }) {
       <Link href={href} aria-label="Messages">
         <MessageSquare className="h-5 w-5 text-slate-600 dark:text-slate-400" />
         {unread > 0 && (
-          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground ring-2 ring-background">
+          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground ring-2 ring-background">
             {unread > 99 ? "99+" : unread}
           </span>
         )}

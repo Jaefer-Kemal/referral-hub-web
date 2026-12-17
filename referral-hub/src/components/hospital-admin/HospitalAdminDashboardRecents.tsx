@@ -85,7 +85,7 @@ function RecentActivityCard() {
                         {describeAudit(log.action_type, log.resource)}
                       </p>
                     </div>
-                    <Badge variant="outline" className="text-[10px] capitalize">
+                    <Badge variant="outline" className="text-xs capitalize">
                       {category.toLowerCase()}
                     </Badge>
                   </div>
@@ -168,7 +168,7 @@ function RecentReferralLogsCard() {
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <StatusBadge status={entry.from_status} />
-                  <span className="text-slate-400" aria-label="changed to">→</span>
+                  <span className="text-slate-500" aria-label="changed to">→</span>
                   <StatusBadge status={entry.to_status} />
                 </div>
                 {entry.role && (

@@ -30,7 +30,7 @@ function TriageCard({ referral, onView }: TriageCardProps) {
     >
       <div>
         <div className="flex items-center justify-between mb-2">
-          <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${severityColors[severity]}`}>
+          <span className={`text-xs font-bold uppercase px-2 py-0.5 rounded-full ${severityColors[severity]}`}>
             {severity}
           </span>
         </div>
@@ -95,7 +95,7 @@ export function TriageBoard() {
                   />
                 ))}
                 {statusReferrals.length === 0 && (
-                  <div className="h-24 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex items-center justify-center text-xs text-slate-400">
+                  <div className="h-24 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex items-center justify-center text-xs text-slate-500">
                     Empty Queue
                   </div>
                 )}

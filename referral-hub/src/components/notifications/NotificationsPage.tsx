@@ -89,7 +89,7 @@ function EventTypeBadge({ eventType }: { eventType: string }) {
           : "border-slate-200 bg-slate-50 text-slate-700";
 
   return (
-    <Badge variant="outline" className={cn("text-[10px] font-medium", className)}>
+    <Badge variant="outline" className={cn("text-xs font-medium", className)}>
       {eventType.replace(/_/g, " ")}
     </Badge>
   );

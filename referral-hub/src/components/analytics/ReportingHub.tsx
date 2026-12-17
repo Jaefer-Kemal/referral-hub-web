@@ -560,7 +560,7 @@ export function ReportingHub() {
                       <div className="flex items-center justify-between mb-4">
                         <div>
                           <h3 className="text-sm font-bold text-foreground">Report Preview</h3>
-                          <p className="text-[10px] text-muted-foreground mt-1">
+                          <p className="text-xs text-muted-foreground mt-1">
                             {selectedMetrics.length} metric{selectedMetrics.length !== 1 ? 's' : ''} selected
                           </p>
                         </div>

@@ -104,11 +104,11 @@ export function HospitalAdminReferralDetail({ referralId }: { referralId: string
                 <div key={item.history_id ?? idx} className="rounded-lg border p-3 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-xs">
                         {statusLabel(item.from_status)}
                       </Badge>
                       <span className="text-muted-foreground">→</span>
-                      <Badge className="text-[10px]">
+                      <Badge className="text-xs">
                         {statusLabel(item.to_status)}
                       </Badge>
                     </div>

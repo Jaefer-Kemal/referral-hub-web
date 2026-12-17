@@ -49,11 +49,11 @@ export function DeptCapacity() {
     <Card className="border-none shadow-md overflow-hidden bg-white mb-6">
       <CardHeader className="flex flex-row items-center justify-between py-5 sm:py-6 px-4 sm:px-6 pb-2">
         <CardTitle className="text-sm font-bold text-slate-700 tracking-tight">Today's Summary</CardTitle>
-        <ClipboardList className="h-4 w-4 text-slate-400" />
+        <ClipboardList className="h-4 w-4 text-slate-500" />
       </CardHeader>
       <CardContent className="px-4 sm:px-6 pb-6">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-8 text-slate-400">
+          <div className="flex flex-col items-center justify-center py-8 text-slate-500">
             <Loader2 className="h-6 w-6 animate-spin mb-2" />
             <p className="text-xs">Loading summary...</p>
           </div>
@@ -111,7 +111,7 @@ export function DeptCapacity() {
                     {todayStats.urgent} Urgent {todayStats.urgent === 1 ? 'Case' : 'Cases'}
                   </p>
                 </div>
-                <p className="text-[10px] text-orange-600 mt-1">
+                <p className="text-xs text-orange-600 mt-1">
                   Requires immediate attention
                 </p>
               </div>

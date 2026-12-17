@@ -395,7 +395,7 @@ const ReferralReview = () => {
                       </div>
                       <Badge
                         variant="outline"
-                        className={`shrink-0 text-[9px] font-black uppercase tracking-tighter px-2 py-0.5 border-2 ${
+                        className={`shrink-0 text-xs font-black uppercase tracking-tighter px-2 py-0.5 border-2 ${
                           selectedId === r.id 
                             ? "bg-rose-500 text-white border-rose-500 animate-pulse" 
                             : "bg-rose-50 text-rose-600 border-rose-100"
@@ -466,7 +466,7 @@ const ReferralReview = () => {
                     </blockquote>
                     <div className="flex items-center gap-2">
                       <div className="h-px w-6 bg-rose-300" />
-                      <p className="text-[11px] font-bold text-rose-700">
+                      <p className="text-xs font-bold text-rose-700">
                         — {referral?.comments?.[referral.comments.length - 1]?.author || "INTAKE SPECIALIST"}
                       </p>
                     </div>
@@ -1056,7 +1056,7 @@ const ReferralReview = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <div className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
-                    <span className="text-[11px] font-bold text-muted-foreground">
+                    <span className="text-xs font-bold text-muted-foreground">
                       Editing Draft
                     </span>
                   </div>
@@ -1125,8 +1125,8 @@ const ReferralReview = () => {
                   <AlertCircle className="h-4 w-4 text-amber-600" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-foreground">Important Note</p>
-                  <p className="text-[10px] text-muted-foreground leading-relaxed mt-1">
+                  <p className="text-xs font-bold text-foreground">Important Note</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed mt-1">
                     Resubmitting will reset the liaison review process. Ensure all requested changes are present before
                     submitting.
                   </p>

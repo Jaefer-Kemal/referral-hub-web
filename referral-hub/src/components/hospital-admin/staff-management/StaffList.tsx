@@ -61,12 +61,12 @@ export const StaffList = ({
       <Table>
         <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
           <TableRow>
-            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">NAME & ID</TableHead>
-            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">ROLE</TableHead>
-            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">DEPARTMENT</TableHead>
-            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">PERMISSIONS</TableHead>
-            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400">STATUS</TableHead>
-            <TableHead className="py-4 px-6 text-xs font-bold text-slate-400 text-right">ACTIONS</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-500">NAME & ID</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-500">ROLE</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-500">DEPARTMENT</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-500">PERMISSIONS</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-500">STATUS</TableHead>
+            <TableHead className="py-4 px-6 text-xs font-bold text-slate-500 text-right">ACTIONS</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -104,7 +104,7 @@ export const StaffList = ({
                       </Avatar>
                       <div>
                         <p className="font-bold text-sm text-slate-900 dark:text-slate-50">{fullName}</p>
-                        <p className="text-xs text-slate-400 mt-0.5">{staff.email}</p>
+                        <p className="text-xs text-slate-500 mt-0.5">{staff.email}</p>
                       </div>
                     </div>
                   </TableCell>
@@ -118,7 +118,7 @@ export const StaffList = ({
                   </TableCell>
                   <TableCell className="py-4 px-6">
                     {/* Permissions can be derived from role or added to model later */}
-                    <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-medium px-2 py-0 border-none rounded-md">
+                    <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium px-2 py-0 border-none rounded-md">
                       Standard
                     </Badge>
                   </TableCell>
@@ -135,7 +135,7 @@ export const StaffList = ({
                   <TableCell className="py-4 px-6 text-right" onClick={(e) => e.stopPropagation()}>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500 hover:text-slate-600 dark:hover:text-slate-200">
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>

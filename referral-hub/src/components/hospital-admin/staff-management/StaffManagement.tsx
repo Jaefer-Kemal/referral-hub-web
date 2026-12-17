@@ -108,9 +108,9 @@ export const StaffManagement = () => {
 
       {/* Filters & View Toggle */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
           <Select value={deptId} onValueChange={setDeptId}>
-            <SelectTrigger className="w-[200px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg">
+            <SelectTrigger className="w-full sm:w-[200px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg">
               <SelectValue placeholder="All departments" />
             </SelectTrigger>
             <SelectContent>
@@ -124,7 +124,7 @@ export const StaffManagement = () => {
           </Select>
 
           <Select value={roleFilter} onValueChange={setRoleFilter}>
-            <SelectTrigger className="w-[190px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg">
+            <SelectTrigger className="w-full sm:w-[190px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg">
               <SelectValue placeholder="All roles" />
             </SelectTrigger>
             <SelectContent>
@@ -141,7 +141,7 @@ export const StaffManagement = () => {
             value={statusFilter}
             onValueChange={(v) => setStatusFilter(v as 'all' | 'active' | 'inactive')}
           >
-            <SelectTrigger className="w-[150px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg">
+            <SelectTrigger className="w-full sm:w-[150px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -151,13 +151,13 @@ export const StaffManagement = () => {
             </SelectContent>
           </Select>
           
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <div className="relative w-full sm:w-auto">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
             <Input
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search by name or email..."
-              className="pl-9 w-[260px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg"
+              className="pl-9 w-full sm:w-[260px] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 rounded-lg"
             />
           </div>
         </div>
@@ -208,8 +208,8 @@ export const StaffManagement = () => {
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between mt-auto py-4">
-        <p className="text-xs font-bold text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 mt-auto py-4">
+        <p className="text-xs font-bold text-slate-500">
           SHOWING {totalItems > 0 ? (page - 1) * PAGE_SIZE + 1 : 0}-{Math.min(page * PAGE_SIZE, totalItems)} OF {totalItems}
         </p>
         <div className="flex items-center gap-2">

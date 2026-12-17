@@ -135,7 +135,7 @@ export function SystemAdminUsersTable({
                             alt={`${user.first_name ?? ""} ${user.last_name ?? ""}`.trim()}
                             className="object-cover object-center"
                           />
-                          <AvatarFallback className="bg-muted text-[11px] font-medium text-muted-foreground">
+                          <AvatarFallback className="bg-muted text-xs font-medium text-muted-foreground">
                             {getUserInitials(user)}
                           </AvatarFallback>
                         </Avatar>

@@ -115,25 +115,25 @@ export const ActivityList = ({
         <Table>
           <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
             <TableRow>
-              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-500 whitespace-nowrap">
                 Time
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-500 whitespace-nowrap">
                 User
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-500 whitespace-nowrap">
                 Action
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-500 whitespace-nowrap">
                 Resource
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-500 whitespace-nowrap">
                 Category
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 whitespace-nowrap">
+              <TableHead className="text-xs font-bold text-slate-500 whitespace-nowrap">
                 IP
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 min-w-[200px]">
+              <TableHead className="text-xs font-bold text-slate-500 min-w-[200px]">
                 User agent
               </TableHead>
             </TableRow>
@@ -150,7 +150,7 @@ export const ActivityList = ({
                     <span className="block font-medium text-slate-900 dark:text-slate-50">
                       {formatDistanceToNow(parseAuditTimestamp(log.timestamp), { addSuffix: true })}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono">{log.timestamp}</span>
+                    <span className="text-xs text-slate-500 font-mono">{log.timestamp}</span>
                   </TableCell>
                   <TableCell className="align-top py-3 max-w-[220px]">
                     <AuditLogUserCell userId={log.user_id} />
@@ -161,7 +161,7 @@ export const ActivityList = ({
                   <TableCell className="text-sm align-top py-3 max-w-[220px]">
                     <span className="break-words">{log.resource}</span>
                     {log.resource_id ? (
-                      <span className="block text-[10px] font-mono text-slate-400 mt-0.5 break-all">
+                      <span className="block text-xs font-mono text-slate-500 mt-0.5 break-all">
                         {log.resource_id}
                       </span>
                     ) : null}
@@ -177,7 +177,7 @@ export const ActivityList = ({
                   <TableCell className="font-mono text-xs align-top py-3 whitespace-nowrap">
                     {log.ip_address}
                   </TableCell>
-                  <TableCell className="text-[11px] text-slate-500 dark:text-slate-400 align-top py-3 max-w-[280px]">
+                  <TableCell className="text-xs text-slate-500 dark:text-slate-400 align-top py-3 max-w-[280px]">
                     <span className="line-clamp-2 break-all">{log.user_agent}</span>
                   </TableCell>
                 </TableRow>
@@ -188,7 +188,7 @@ export const ActivityList = ({
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-2">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-400">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-500">
           <span className="normal-case font-normal text-xs text-slate-600 dark:text-slate-400">
             {clientFilterActive ? (
               <>

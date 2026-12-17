@@ -287,7 +287,7 @@ export function ScheduleAppointmentDialog({
             {currentAppointmentDate && !isOverrideStage && (
               <>
                 <span className="text-muted-foreground">· current</span>
-                <Badge variant="outline" className="font-mono text-[10px]">
+                <Badge variant="outline" className="font-mono text-xs">
                   {isValid(parseISO(currentAppointmentDate))
                     ? format(parseISO(currentAppointmentDate), 'MMM d, yyyy')
                     : '—'}
@@ -297,14 +297,14 @@ export function ScheduleAppointmentDialog({
             {isRescue && (
               <Badge
                 variant="outline"
-                className="text-[10px] border-red-300 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300"
+                className="text-xs border-red-300 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300"
               >
                 <Sparkles className="h-2.5 w-2.5 mr-1" />
                 Missed — rescuing
               </Badge>
             )}
             {critical && isOverrideStage && (
-              <Badge className="text-[10px] bg-emerald-600 hover:bg-emerald-600 text-white">
+              <Badge className="text-xs bg-emerald-600 hover:bg-emerald-600 text-white">
                 Critical — justification optional
               </Badge>
             )}
@@ -320,7 +320,7 @@ export function ScheduleAppointmentDialog({
                   <Label className="text-xs font-semibold">
                     Pick a date <span className="text-red-500">*</span>
                   </Label>
-                  <span className="text-[10px] text-muted-foreground tabular-nums">
+                  <span className="text-xs text-muted-foreground tabular-nums">
                     {isValid(parseISO(date))
                       ? format(parseISO(date), 'EEE, MMM d, yyyy')
                       : '—'}
@@ -360,7 +360,7 @@ export function ScheduleAppointmentDialog({
                     {selectedOption.has_override && (
                       <Badge
                         variant="outline"
-                        className="border-amber-300 bg-amber-50 text-amber-800 text-[10px] dark:bg-amber-950/30 dark:text-amber-300"
+                        className="border-amber-300 bg-amber-50 text-amber-800 text-xs dark:bg-amber-950/30 dark:text-amber-300"
                       >
                         Override active
                       </Badge>
@@ -374,7 +374,7 @@ export function ScheduleAppointmentDialog({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-md border border-dashed border-border bg-muted/20 px-3 py-2 text-[11px] text-muted-foreground">
+                <div className="rounded-md border border-dashed border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
                   No capacity preview for this day. The booking will succeed
                   if the department’s baseline limit hasn’t been reached yet.
                 </div>
@@ -397,7 +397,7 @@ export function ScheduleAppointmentDialog({
                   className="text-sm resize-none"
                   maxLength={500}
                 />
-                <p className="text-[10px] text-muted-foreground text-right tabular-nums">
+                <p className="text-xs text-muted-foreground text-right tabular-nums">
                   {notes.length}/500
                 </p>
               </div>
@@ -420,7 +420,7 @@ export function ScheduleAppointmentDialog({
                         : date}
                       .
                     </p>
-                    <p className="text-[11px] leading-relaxed">
+                    <p className="text-xs leading-relaxed">
                       Booking now will consume the department’s overbook
                       buffer{' '}
                       <span className="font-semibold">
@@ -435,7 +435,7 @@ export function ScheduleAppointmentDialog({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 gap-1 text-amber-900 hover:bg-amber-100 text-[11px] dark:text-amber-200 dark:hover:bg-amber-900/40"
+                  className="h-7 gap-1 text-amber-900 hover:bg-amber-100 text-xs dark:text-amber-200 dark:hover:bg-amber-900/40"
                   onClick={() => setStage('schedule')}
                   disabled={isSubmitting}
                 >
@@ -494,7 +494,7 @@ export function ScheduleAppointmentDialog({
                   </Label>
                   {justificationRequired && (
                     <span
-                      className={`text-[10px] tabular-nums ${
+                      className={`text-xs tabular-nums ${
                         justificationLong
                           ? 'text-emerald-700 dark:text-emerald-400'
                           : 'text-muted-foreground'
@@ -527,7 +527,7 @@ export function ScheduleAppointmentDialog({
                 {justificationRequired &&
                   justification.length > 0 &&
                   !justificationLong && (
-                    <p className="text-[11px] text-amber-700 dark:text-amber-400">
+                    <p className="text-xs text-amber-700 dark:text-amber-400">
                       Need at least 10 characters.
                     </p>
                   )}

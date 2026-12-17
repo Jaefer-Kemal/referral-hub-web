@@ -117,7 +117,7 @@ export function ReferralTable({
     <div className="flex flex-col h-full">
       {/* ── Scrollable table area ─────────────────────────────────────── */}
       <div className="flex-1 overflow-x-auto overflow-y-auto min-h-0 min-w-0">
-        <Table className="min-w-[720px]">
+        <Table className="sm:min-w-[720px]">
           <TableHeader className="sticky top-0 z-10 bg-muted/60 backdrop-blur-sm">
             <TableRow className="hover:bg-transparent border-b border-border/60">
 
@@ -133,7 +133,7 @@ export function ReferralTable({
               <TableHead className="hidden md:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
                 Condition
               </TableHead>
-              <TableHead className="px-4 py-3 text-xs font-medium text-muted-foreground">
+              <TableHead className="hidden sm:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
                 Status
               </TableHead>
               <TableHead className="hidden lg:table-cell px-4 py-3 text-xs font-medium text-muted-foreground">
@@ -180,6 +180,14 @@ export function ReferralTable({
                           <span className="text-sm font-medium text-foreground leading-tight">
                             {fullName || "Unknown Patient"}
                           </span>
+                          {/* On phones the other columns are hidden, so the essentials sit under the name. */}
+                          <span className="sm:hidden mt-1 text-xs text-muted-foreground line-clamp-2">
+                            {ref.diagnosis || "—"}
+                          </span>
+                          <span className="sm:hidden mt-1.5 flex flex-wrap items-center gap-1.5">
+                            <UrgencyBadge level={ref.condition_at_referral} />
+                            <StatusBadge status={ref.status} />
+                          </span>
                         </Link>
                       </TableCell>
 
@@ -201,7 +209,7 @@ export function ReferralTable({
                         </Link>
                       </TableCell>
 
-                      <TableCell className="p-0">
+                      <TableCell className="hidden sm:table-cell p-0">
                         <Link href={`${detailHrefPrefix}/${ref.id}`} className="flex items-center px-4 py-3 h-full">
                           <StatusBadge status={ref.status} />
                         </Link>

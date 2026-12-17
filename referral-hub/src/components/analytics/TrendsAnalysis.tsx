@@ -139,14 +139,14 @@ function HeatmapGrid({
       <div className="grid grid-cols-13 gap-1">
         <div className="col-span-1" />
         {months.map((m) => (
-          <div key={m} className="text-[9px] font-bold text-muted-foreground text-center">
+          <div key={m} className="text-xs font-bold text-muted-foreground text-center">
             {m}
           </div>
         ))}
       </div>
       {seasonalityMatrix.map((row) => (
         <div key={row.year} className="grid grid-cols-13 gap-1 h-8 items-center">
-          <div className="text-[10px] font-bold text-muted-foreground">{row.year}</div>
+          <div className="text-xs font-bold text-muted-foreground">{row.year}</div>
           {row.data.map((val, i) => {
             const intensity = safePercent(val, maxValue);
             let color = "bg-blue-500/15";
@@ -163,7 +163,7 @@ function HeatmapGrid({
                 )}
                 title={`${months[i]} ${row.year}: ${val} referrals`}
               >
-                <div className="absolute hidden group-hover:block bg-popover text-popover-foreground border border-border text-[9px] px-2 py-1 rounded shadow-lg -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-50">
+                <div className="absolute hidden group-hover:block bg-popover text-popover-foreground border border-border text-xs px-2 py-1 rounded shadow-lg -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap z-50">
                   {val} referrals
                 </div>
               </div>
@@ -389,7 +389,7 @@ export function TrendsAnalysis() {
                       type="monotone"
                       dataKey="accepted"
                       name="Accepted"
-                      stroke="#22c55e"
+                      stroke="#15803d"
                       strokeWidth={2}
                       fill="transparent"
                     />
@@ -397,7 +397,7 @@ export function TrendsAnalysis() {
                       type="monotone"
                       dataKey="rejected"
                       name="Rejected"
-                      stroke="#ef4444"
+                      stroke="#b91c1c"
                       strokeWidth={2}
                       fill="transparent"
                     />
@@ -405,7 +405,7 @@ export function TrendsAnalysis() {
                       type="monotone"
                       dataKey="emergency"
                       name="Emergency"
-                      stroke="#f97316"
+                      stroke="#c2410c"
                       strokeWidth={2}
                       fill="transparent"
                     />
@@ -474,7 +474,7 @@ export function TrendsAnalysis() {
               )}
             </div>
             {granularity !== "month" && (
-              <p className="text-[10px] text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 mb-4">
+              <p className="text-xs text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 mb-4">
                 Seasonality heatmap below uses monthly aggregates regardless of chart
                 granularity.
               </p>
@@ -507,7 +507,7 @@ export function TrendsAnalysis() {
               </h2>
               <TrendingUp className="h-5 w-5 text-muted-foreground" />
             </div>
-            <p className="text-[10px] text-muted-foreground mb-4 relative z-10">
+            <p className="text-xs text-muted-foreground mb-4 relative z-10">
               Simple estimate from the last three periods in referral-trends data—not a
               separate ML service.
             </p>
@@ -536,7 +536,7 @@ export function TrendsAnalysis() {
                   <span className="text-xs font-bold text-muted-foreground">
                     Estimate confidence
                   </span>
-                  <span className="text-[10px] font-black">
+                  <span className="text-xs font-black">
                     {projection.confidence.toFixed(1)}%
                   </span>
                 </div>

@@ -71,7 +71,7 @@ function OverrideRow({
             {targetDate}
           </span>
           {isPast && (
-            <Badge variant="outline" className="text-[10px] font-normal">
+            <Badge variant="outline" className="text-xs font-normal">
               Past
             </Badge>
           )}
@@ -111,7 +111,7 @@ function OverrideRow({
             Revoke
           </Button>
         ) : isActive && isPast ? (
-          <span className="text-[11px] text-muted-foreground italic">
+          <span className="text-xs text-muted-foreground italic">
             Read-only (past)
           </span>
         ) : null}
@@ -309,7 +309,7 @@ export default function CapacityOverridesPage() {
                       (h) => (
                         <th
                           key={h}
-                          className="px-4 py-3 text-left text-[11px] font-semibold text-muted-foreground whitespace-nowrap"
+                          className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground whitespace-nowrap"
                         >
                           {h}
                         </th>

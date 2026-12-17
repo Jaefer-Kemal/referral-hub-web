@@ -209,7 +209,7 @@ export function DoctorReferralWorkspace({
                       <div className="min-w-0">
                         <p className="font-medium truncate">{c.full_name ?? "—"}</p>
                         {c.granted_at && (
-                          <p className="text-[10px] text-muted-foreground">
+                          <p className="text-xs text-muted-foreground">
                             Since {new Date(c.granted_at).toLocaleDateString()}
                           </p>
                         )}

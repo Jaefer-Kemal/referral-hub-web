@@ -75,7 +75,7 @@ export function AuditLogUserCell({ userId }: AuditLogUserCellProps) {
 
           {isLoading && (
             <div className="flex justify-center py-8">
-              <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+              <Loader2 className="h-8 w-8 animate-spin text-slate-500" />
             </div>
           )}
 

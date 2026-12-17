@@ -230,7 +230,7 @@ export function ExpectedPatientsTable() {
       </div>
 
       <div className="overflow-x-auto">
-        <Table className="min-w-[760px]">
+        <Table className="md:min-w-[760px]">
           <TableHeader className="bg-muted/40">
             <TableRow className="border-b border-border">
               <TableHead className="text-xs font-medium text-muted-foreground py-3 px-4 sm:px-6">
@@ -316,17 +316,17 @@ export function ExpectedPatientsTable() {
                         </p>
                         {patient.arrival_status === "ARRIVED" ||
                         patient.arrival_status === "ADMITTED" ? (
-                          <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-[10px]">
+                          <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-xs">
                             Checked in
                           </Badge>
                         ) : patient.arrival_status === "MISSED" ? (
-                          <Badge className="bg-red-100 text-red-700 hover:bg-red-100 text-[10px]">
+                          <Badge className="bg-red-100 text-red-700 hover:bg-red-100 text-xs">
                             Missed
                           </Badge>
                         ) : (
                           <Badge
                             variant="outline"
-                            className="text-[10px] text-muted-foreground"
+                            className="text-xs text-muted-foreground"
                           >
                             Awaiting arrival
                           </Badge>

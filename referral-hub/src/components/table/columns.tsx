@@ -172,7 +172,7 @@ export const columns: ColumnDef<ReferralRow>[] = [
       const id = (row.original as any).id || (row.original as any).ID;
       
       const content = (
-        <span className="inline-flex max-w-[90px] truncate rounded-md bg-sky-50 px-2 py-1 font-mono text-[10px] font-semibold text-sky-700 ring-1 ring-sky-100">
+        <span className="inline-flex max-w-[90px] truncate rounded-md bg-sky-50 px-2 py-1 font-mono text-xs font-semibold text-sky-700 ring-1 ring-sky-100">
           {icdCode || "N/A"}
         </span>
       );
@@ -199,7 +199,7 @@ export const columns: ColumnDef<ReferralRow>[] = [
       const label = getDepartmentLabel(row.original, meta);
 
       return (
-        <Badge variant="outline" className="max-w-[160px] truncate border-primary/15 bg-primary/5 px-2.5 py-1 text-[10px] font-semibold normal-case tracking-normal text-primary">
+        <Badge variant="outline" className="max-w-[160px] truncate border-primary/15 bg-primary/5 px-2.5 py-1 text-xs font-semibold normal-case tracking-normal text-primary">
           {label}
         </Badge>
       );

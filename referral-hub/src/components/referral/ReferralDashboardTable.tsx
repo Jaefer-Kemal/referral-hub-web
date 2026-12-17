@@ -53,7 +53,7 @@ export function ReferralDashboardTable({
     // keeps the table usable when the parent collapses on small screens.
     <div className="flex h-full min-h-[320px] sm:min-h-[420px] flex-col">
       <div className="min-h-0 flex-1 overflow-x-auto overflow-y-auto">
-        <Table className="min-w-[520px]">
+        <Table className="sm:min-w-[520px]">
           <TableHeader className="sticky top-0 z-10 border-b border-border/40 bg-muted/40 backdrop-blur-sm">
             <TableRow className="border-b-0 hover:bg-transparent">
               <TableHead className="px-4 py-2.5 text-xs font-medium text-muted-foreground">
@@ -128,10 +128,10 @@ export function ReferralDashboardTable({
                             <span className="truncate text-[13px] font-medium text-foreground">
                               {patientName || "Unknown patient"}
                             </span>
-                            <span className="truncate text-[10px] text-muted-foreground">
+                            <span className="truncate text-xs text-muted-foreground">
                               {ref.patient_region || "Region not recorded"}
                             </span>
-                            <span className="truncate text-[10px] text-muted-foreground md:hidden">
+                            <span className="truncate text-xs text-muted-foreground md:hidden">
                               {ref.icd_code
                                 ? `${ref.icd_code} · ${ref.diagnosis || "No diagnosis"}`
                                 : ref.diagnosis || "No diagnosis"}
@@ -147,7 +147,7 @@ export function ReferralDashboardTable({
                             {ref.icd_code && (
                               <Badge
                                 variant="secondary"
-                                className="w-fit font-mono text-[10px]"
+                                className="w-fit font-mono text-xs"
                               >
                                 {ref.icd_code}
                               </Badge>
@@ -179,7 +179,7 @@ export function ReferralDashboardTable({
                         <TableCell className="hidden p-0 lg:table-cell">
                           <Link
                             href={detailHref}
-                            className="flex items-center justify-end px-4 py-2.5 text-[11px] tabular-nums whitespace-nowrap text-muted-foreground"
+                            className="flex items-center justify-end px-4 py-2.5 text-xs tabular-nums whitespace-nowrap text-muted-foreground"
                           >
                             {submittedAt}
                           </Link>
@@ -192,7 +192,7 @@ export function ReferralDashboardTable({
       </div>
 
       <div className="flex shrink-0 flex-col gap-2 border-t border-border/50 bg-muted/10 px-3 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-4">
-        <span className="text-[10px] tabular-nums text-muted-foreground text-center sm:text-left">
+        <span className="text-xs tabular-nums text-muted-foreground text-center sm:text-left">
           {total} referral{total === 1 ? "" : "s"} · Page {page + 1} of{" "}
           {totalPages}
         </span>

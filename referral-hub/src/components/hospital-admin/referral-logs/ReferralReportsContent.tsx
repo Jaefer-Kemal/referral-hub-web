@@ -98,7 +98,7 @@ export const ReferralReportsContent = ({
   return (
     <div className="space-y-8">
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
         <Input
           placeholder="Filter tables by hospital or department…"
           value={q}
@@ -149,8 +149,8 @@ export const ReferralReportsContent = ({
           <Table>
             <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
               <TableRow>
-                <TableHead className="text-xs font-bold text-slate-400">Hospital</TableHead>
-                <TableHead className="text-xs font-bold text-slate-400 text-right">
+                <TableHead className="text-xs font-bold text-slate-500">Hospital</TableHead>
+                <TableHead className="text-xs font-bold text-slate-500 text-right">
                   Count
                 </TableHead>
               </TableRow>
@@ -184,8 +184,8 @@ export const ReferralReportsContent = ({
           <Table>
             <TableHeader className="bg-slate-50/50 dark:bg-slate-900/50">
               <TableRow>
-                <TableHead className="text-xs font-bold text-slate-400">Department</TableHead>
-                <TableHead className="text-xs font-bold text-slate-400 text-right">
+                <TableHead className="text-xs font-bold text-slate-500">Department</TableHead>
+                <TableHead className="text-xs font-bold text-slate-500 text-right">
                   Referrals
                 </TableHead>
               </TableRow>

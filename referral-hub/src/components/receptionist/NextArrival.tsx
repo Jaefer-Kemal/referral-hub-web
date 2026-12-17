@@ -29,7 +29,7 @@ export function NextArrival() {
     return (
       <Card className="border-none shadow-md overflow-hidden bg-white">
         <CardHeader className="py-5 sm:py-6 px-4 sm:px-6 pb-2">
-          <CardTitle className="text-xs font-bold text-slate-400">Next Arrival</CardTitle>
+          <CardTitle className="text-xs font-bold text-slate-500">Next Arrival</CardTitle>
         </CardHeader>
         <CardContent className="px-4 sm:px-6 pb-6 sm:pb-8 flex flex-col items-center text-center justify-center min-h-[180px] sm:min-h-[200px]">
           <Loader2 className="h-8 w-8 animate-spin text-slate-300" />
@@ -52,7 +52,7 @@ export function NextArrival() {
   return (
     <Card className="border-none shadow-md overflow-hidden bg-white">
       <CardHeader className="py-5 sm:py-6 px-4 sm:px-6 pb-2">
-        <CardTitle className="text-xs font-bold text-slate-400">Next Arrival</CardTitle>
+        <CardTitle className="text-xs font-bold text-slate-500">Next Arrival</CardTitle>
       </CardHeader>
       <CardContent className="px-4 sm:px-6 pb-6 sm:pb-8 flex flex-col items-center text-center">
         {nextArrival ? (
@@ -60,7 +60,7 @@ export function NextArrival() {
             <div className="relative mb-4">
               <div className="h-16 w-16 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 p-2">
                 <Avatar className="h-12 w-12 rounded-lg">
-                  <AvatarImage src="/placeholder-patient.png" alt="Patient" />
+                  
                   <AvatarFallback className="bg-primary/20 text-primary font-bold rounded-lg group-hover:scale-110 transition-transform">
                     {nextArrival.patient_first_name?.[0]}{nextArrival.patient_last_name?.[0]}
                   </AvatarFallback>
@@ -75,12 +75,12 @@ export function NextArrival() {
               <p className="text-base font-bold text-slate-900 tracking-tight">
                 {nextArrival.patient_first_name} {nextArrival.patient_last_name}
               </p>
-              <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-slate-400">
+              <div className="flex items-center justify-center gap-1 text-xs font-medium text-slate-500">
                 <Clock className="h-3 w-3" />
                 <span>{nextArrival.scheduled_time || "N/A"}</span>
               </div>
               {nextArrival.department_name && (
-                <div className="flex items-center justify-center gap-1 text-[10px] font-medium text-slate-500">
+                <div className="flex items-center justify-center gap-1 text-xs font-medium text-slate-500">
                   <MapPin className="h-3 w-3" />
                   <span>{nextArrival.department_name}</span>
                 </div>
@@ -90,7 +90,7 @@ export function NextArrival() {
             {isCheckedIn ? (
               <div className="w-full p-3 bg-green-50 border border-green-200 rounded-lg">
                 <p className="text-xs font-bold text-green-700">✓ Checked In</p>
-                <p className="text-[10px] text-green-600 mt-1">Patient has arrived</p>
+                <p className="text-xs text-green-600 mt-1">Patient has arrived</p>
               </div>
             ) : nextArrival.arrival_status === "ARRIVED" || nextArrival.arrival_status === "ADMITTED" ? (
               <div className="w-full p-3 bg-green-50 border border-green-200 rounded-lg">
@@ -102,7 +102,7 @@ export function NextArrival() {
               <Button 
                 onClick={() => nextId && handleCheckIn(nextId)}
                 disabled={isMarking}
-                className="w-full bg-primary hover:bg-primary/90 text-white font-bold text-[10px] tracking-widest py-5 h-auto rounded-lg shadow-sm disabled:opacity-50"
+                className="w-full bg-primary hover:bg-primary/90 text-white font-bold text-xs tracking-widest py-5 h-auto rounded-lg shadow-sm disabled:opacity-50"
               >
                 {isMarking ? (
                   <>
@@ -124,7 +124,7 @@ export function NextArrival() {
               <p className="text-base font-bold text-slate-900 tracking-tight">
                 No Scheduled Arrivals
               </p>
-              <p className="text-[11px] font-medium text-slate-400">
+              <p className="text-xs font-medium text-slate-500">
                 All clear for now
               </p>
             </div>

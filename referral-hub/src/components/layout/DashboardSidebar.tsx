@@ -1,4 +1,5 @@
 "use client";
+import { RouteMark } from "@/components/brand/RouteMark";
 import {
   Sidebar,
   SidebarContent,
@@ -332,7 +333,7 @@ export function DashboardSidebar() {
             href="/"
             className="flex shrink-0 items-center gap-2 px-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
           >
-            <Activity className="h-6 w-6 shrink-0 text-primary" />
+            <RouteMark className="h-4 w-10 shrink-0 text-primary" />
             <span className="text-lg font-bold text-foreground group-data-[collapsible=icon]:hidden">
               Referral Hub
             </span>

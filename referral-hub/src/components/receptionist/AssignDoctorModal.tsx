@@ -116,24 +116,24 @@ export function AssignDoctorModal({ open, onOpenChange, referralId }: AssignDoct
             <div className="bg-slate-50 p-4 rounded-lg space-y-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-xs font-bold text-slate-400">Patient</p>
+                  <p className="text-xs font-bold text-slate-500">Patient</p>
                   <p className="font-semibold text-slate-900">
                     {referral.patient_first_name} {referral.patient_last_name}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-400">Referral ID</p>
+                  <p className="text-xs font-bold text-slate-500">Referral ID</p>
                   <p className="font-semibold text-slate-900">{referral.referral_id}</p>
                 </div>
                 {referralDepartmentName && (
                   <div className="sm:col-span-2">
-                    <p className="text-xs font-bold text-slate-400">Department</p>
+                    <p className="text-xs font-bold text-slate-500">Department</p>
                     <p className="font-semibold text-slate-900">{referralDepartmentName}</p>
                   </div>
                 )}
                 {me?.department?.name && (
                   <div className="sm:col-span-2">
-                    <p className="text-xs font-bold text-slate-400">Your scope</p>
+                    <p className="text-xs font-bold text-slate-500">Your scope</p>
                     <p className="font-semibold text-slate-900">{me.department.name}</p>
                   </div>
                 )}

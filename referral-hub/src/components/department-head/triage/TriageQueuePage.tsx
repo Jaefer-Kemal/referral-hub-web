@@ -159,7 +159,7 @@ function ArrivalBadge({ status }: { status?: ArrivalStatus | string | null }) {
   const cfg = (status && ARRIVAL_BADGE[status as ArrivalStatus]) || ARRIVAL_FALLBACK;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${cfg.cls}`}
+      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold ${cfg.cls}`}
     >
       <span aria-hidden>{cfg.emoji}</span>
       {cfg.label}
@@ -468,7 +468,7 @@ export default function TriageQueuePage() {
         <CardContent className="p-3 flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
             {/* Arrival status chips */}
-            <span className="text-[11px] font-semibold text-muted-foreground mr-1">
+            <span className="text-xs font-semibold text-muted-foreground mr-1">
               Arrival
             </span>
             {ARRIVAL_OPTIONS.map((opt) => {
@@ -478,7 +478,7 @@ export default function TriageQueuePage() {
                   key={opt.value}
                   type="button"
                   onClick={() => toggleArrival(opt.value)}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all ${
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
                     isOn
                       ? 'bg-primary text-primary-foreground border-primary shadow-sm'
                       : 'bg-background text-foreground border-border hover:bg-muted'
@@ -576,7 +576,7 @@ export default function TriageQueuePage() {
                   { resetPage: true },
                 )
               }
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
                 filters.include_terminal
                   ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300'
                   : 'bg-background text-muted-foreground border-border hover:bg-muted'
@@ -694,7 +694,7 @@ export default function TriageQueuePage() {
                       ].map((h) => (
                         <th
                           key={h}
-                          className="px-4 py-3 text-left text-[11px] font-semibold text-muted-foreground whitespace-nowrap"
+                          className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground whitespace-nowrap"
                         >
                           {h}
                         </th>
@@ -750,12 +750,12 @@ function TriageRow({ patient }: { patient: TriageListItem }) {
       </td>
       <td className="px-4 py-3.5">
         <div className="font-semibold text-foreground">{patient.patient_name}</div>
-        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Building2 className="h-3 w-3" />
           {patient.department_name || '—'}
           {patient.queue_id ? (
             <span
-              className="ml-2 cursor-help font-mono text-[10px] opacity-60"
+              className="ml-2 cursor-help font-mono text-xs opacity-60"
               title={`Audit ID: ${patient.queue_id}`}
             >
               #{patient.queue_id.slice(0, 6)}

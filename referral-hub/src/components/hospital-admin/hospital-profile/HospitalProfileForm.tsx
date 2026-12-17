@@ -212,8 +212,8 @@ export function HospitalProfileForm() {
                 <Badge
                   className={
                     profile.is_active
-                      ? "border-emerald-300/40 bg-emerald-500/25 text-[10px] font-semibold text-emerald-50"
-                      : "border-white/20 bg-white/10 text-[10px] font-semibold text-white/80"
+                      ? "border-emerald-300/40 bg-emerald-500/25 text-xs font-semibold text-emerald-50"
+                      : "border-white/20 bg-white/10 text-xs font-semibold text-white/80"
                   }
                 >
                   {profile.is_active ? "Active" : "Inactive"}

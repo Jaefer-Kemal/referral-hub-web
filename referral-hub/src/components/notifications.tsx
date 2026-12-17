@@ -171,7 +171,7 @@ export function Notifications() {
       >
         <Bell className="h-5 w-5 text-slate-600 dark:text-slate-400" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white ring-2 ring-white dark:ring-slate-950">
+          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white ring-2 ring-white dark:ring-slate-950">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -200,7 +200,7 @@ export function Notifications() {
                 )}
                 <span
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium text-white",
+                    "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-white",
                     connectionClass,
                   )}
                   title={connectionLabel}
@@ -212,7 +212,7 @@ export function Notifications() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-slate-50"
+                  className="h-8 w-8 text-slate-500 hover:text-slate-900 dark:hover:text-slate-50"
                   title="Mark all as read"
                   disabled={isMarkingAll || unreadCount === 0}
                   onClick={() => {
@@ -228,7 +228,7 @@ export function Notifications() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-slate-50"
+                  className="h-8 w-8 text-slate-500 hover:text-slate-900 dark:hover:text-slate-50"
                   onClick={() => setIsOpen(false)}
                 >
                   <X className="h-4 w-4" />
@@ -293,7 +293,7 @@ export function Notifications() {
                               >
                                 {notification.title}
                               </p>
-                              <span className="text-[10px] font-medium text-slate-400 shrink-0">
+                              <span className="text-xs font-medium text-slate-500 shrink-0">
                                 {formatDistanceToNow(createdAt, {
                                   addSuffix: true,
                                 })}

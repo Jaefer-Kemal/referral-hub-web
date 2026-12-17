@@ -93,7 +93,7 @@ function InfoTile({
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] font-medium text-muted-foreground">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         <p className="text-sm font-medium text-foreground truncate">{value}</p>
@@ -218,7 +218,7 @@ export function DoctorProfile() {
               <div className="relative flex items-center justify-center">
                 <Avatar className="h-32 w-32 sm:h-40 sm:w-40 ring-4 ring-primary/10">
                   <AvatarImage
-                    src={previewUrl || user?.profile_image_url || "/user.png"}
+                    src={previewUrl || user?.profile_image_url || undefined}
                     alt={fullName}
                     className="object-cover object-center"
                   />
@@ -255,12 +255,12 @@ export function DoctorProfile() {
                     {fullName}
                   </h2>
                   {user?.is_active ? (
-                    <Badge className="gap-1 bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300 text-[11px]">
+                    <Badge className="gap-1 bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300 text-xs">
                       <ShieldCheck className="h-3 w-3" />
                       {cfg.verified}
                     </Badge>
                   ) : (
-                    <Badge variant="secondary" className="text-[11px]">
+                    <Badge variant="secondary" className="text-xs">
                       Inactive
                     </Badge>
                   )}
@@ -273,7 +273,7 @@ export function DoctorProfile() {
                     {tierLabel && (
                       <Badge
                         variant="outline"
-                        className="text-[10px] font-medium"
+                        className="text-xs font-medium"
                       >
                         {tierLabel} Hospital
                       </Badge>
@@ -281,7 +281,7 @@ export function DoctorProfile() {
                   </p>
                 )}
                 {memberSince && (
-                  <p className="flex items-center gap-1.5 pt-1 text-[11px] text-muted-foreground">
+                  <p className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
                     <Calendar className="h-3 w-3" /> Joined {memberSince}
                   </p>
                 )}
@@ -353,16 +353,16 @@ export function DoctorProfile() {
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 {tierLabel && (
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-xs">
                     {tierLabel}
                   </Badge>
                 )}
                 {hospital.is_active ? (
-                  <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300 text-[10px]">
+                  <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/40 dark:text-emerald-300 text-xs">
                     Active
                   </Badge>
                 ) : (
-                  <Badge variant="secondary" className="text-[10px]">
+                  <Badge variant="secondary" className="text-xs">
                     Inactive
                   </Badge>
                 )}

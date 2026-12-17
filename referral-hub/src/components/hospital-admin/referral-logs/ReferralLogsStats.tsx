@@ -102,7 +102,7 @@ export const ReferralLogsStats = ({
               {stat.trend === 'up' && (
                 <Badge
                   variant="secondary"
-                  className="bg-green-50 text-green-600 border-none text-[10px] font-bold dark:bg-green-950/40 dark:text-green-400"
+                  className="bg-green-50 text-green-600 border-none text-xs font-bold dark:bg-green-950/40 dark:text-green-400"
                 >
                   <TrendingUp className="h-3 w-3 mr-1" />
                   METRICS
@@ -114,7 +114,7 @@ export const ReferralLogsStats = ({
                 {stat.label}
               </p>
               <h3 className="text-3xl font-bold text-slate-900 dark:text-slate-50 mb-1">{stat.value}</h3>
-              <p className="text-xs text-slate-400">{stat.subtext}</p>
+              <p className="text-xs text-slate-500">{stat.subtext}</p>
             </div>
           </CardContent>
         </Card>

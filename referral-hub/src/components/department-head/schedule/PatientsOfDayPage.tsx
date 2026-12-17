@@ -66,7 +66,7 @@ function PatientCard({ patient }: { patient: ScheduledPatient }) {
           <p className="text-xs text-muted-foreground">Score: {score.toFixed(1)}</p>
         )}
       </div>
-      <Badge className={`text-[10px] font-semibold shrink-0 hover:opacity-100 ${cfg.color}`}>
+      <Badge className={`text-xs font-semibold shrink-0 hover:opacity-100 ${cfg.color}`}>
         {cfg.label}
       </Badge>
     </div>
@@ -91,7 +91,7 @@ function ArrivalGroup({
       <CardHeader className="py-3 px-5 border-b border-border">
         <CardTitle className="text-sm font-semibold flex items-center gap-2">
           <span
-            className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold ${cfg.color}`}
+            className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${cfg.color}`}
           >
             {cfg.label}
           </span>

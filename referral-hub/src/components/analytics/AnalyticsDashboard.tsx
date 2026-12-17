@@ -170,7 +170,7 @@ export function ReferralTrends({ queryParams }: { queryParams: MohQueryParams })
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-sm font-semibold text-foreground">Referrals over time</h2>
-          <p className="text-[10px] text-muted-foreground/60 font-medium">
+          <p className="text-xs text-muted-foreground font-medium">
             Volume by period ({queryParams.granularity ?? "month"})
           </p>
         </div>
@@ -263,14 +263,7 @@ export function DiseaseHeatmap({ queryParams }: { queryParams: MohQueryParams })
       <div className="p-6 pb-4 flex items-center justify-between border-b border-border/20">
         <div>
           <h2 className="text-sm font-bold text-foreground">Top Disease Hotspots</h2>
-          <p className="text-[10px] text-muted-foreground/60 font-medium mt-0.5">Regions with highest referral concentration</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-          </div>
-          <span className="text-xs font-bold text-red-500">Active</span>
+          <p className="text-xs text-muted-foreground font-medium mt-0.5">Regions with highest referral concentration</p>
         </div>
       </div>
       
@@ -291,7 +284,7 @@ export function DiseaseHeatmap({ queryParams }: { queryParams: MohQueryParams })
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={cn(
-                          "flex h-5 w-5 shrink-0 items-center justify-center rounded text-[9px] font-black",
+                          "flex h-5 w-5 shrink-0 items-center justify-center rounded text-xs font-black",
                           idx === 0 && "bg-red-500/10 text-red-600 dark:text-red-400",
                           idx === 1 && "bg-orange-500/10 text-orange-600 dark:text-orange-400",
                           idx === 2 && "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400",
@@ -301,19 +294,19 @@ export function DiseaseHeatmap({ queryParams }: { queryParams: MohQueryParams })
                         </span>
                         <h3 className="text-xs font-bold text-foreground truncate">{hotspot.region}</h3>
                       </div>
-                      <p className="text-[10px] text-muted-foreground/70 font-medium pl-7">
+                      <p className="text-xs text-muted-foreground/70 font-medium pl-7">
                         {hotspot.department_name}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
                       <p className="text-sm font-black text-foreground">{hotspot.referral_count}</p>
-                      <p className="text-xs text-muted-foreground/60 font-bold">Cases</p>
+                      <p className="text-xs text-muted-foreground font-bold">Cases</p>
                     </div>
                   </div>
                   
                   <div className="pl-7 space-y-1.5">
-                    <div className="flex items-center justify-between text-[10px]">
-                      <span className="text-muted-foreground/60 font-medium">Intensity</span>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-muted-foreground font-medium">Intensity</span>
                       <span className="font-bold text-foreground">{intensity.toFixed(0)}%</span>
                     </div>
                     <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-muted/50">
@@ -324,7 +317,7 @@ export function DiseaseHeatmap({ queryParams }: { queryParams: MohQueryParams })
                     </div>
                     <div className="flex items-center gap-1.5 pt-1">
                       <div className={cn("h-1.5 w-1.5 rounded-full", severityColor)} />
-                      <span className="text-[9px] font-bold text-muted-foreground/60">
+                      <span className="text-xs font-bold text-muted-foreground">
                         Avg Severity: {hotspot.average_severity_score.toFixed(1)}
                       </span>
                     </div>
@@ -408,7 +401,7 @@ export function RegionalWorkload({ queryParams }: { queryParams: MohQueryParams 
       <h2 className="text-sm font-bold text-foreground mb-1">
         Regional Acceptance Load
       </h2>
-      <p className="text-[10px] text-muted-foreground/60 mb-6">
+      <p className="text-xs text-muted-foreground mb-6">
         Share of received referrals accepted, by region
       </p>
       <div className="space-y-8">
@@ -446,27 +439,27 @@ export function SeverityDistribution({ queryParams }: { queryParams: MohQueryPar
     severityData?.data?.reduce((sum, item) => sum + item.critical_count, 0) || 0;
   const totalUrgent =
     severityData?.data?.reduce((sum, item) => sum + item.urgent_count, 0) || 0;
-  const totalRoutine =
+  const totalStable =
     severityData?.data?.reduce((sum, item) => sum + item.routine_count, 0) || 0;
 
   const chartData = [
     {
       name: "Critical",
       value: Math.round(safePercent(totalCritical, totalReferrals)),
-      color: "#ef4444",
+      color: "#b91c1c",
       count: totalCritical,
     },
     {
       name: "Urgent",
       value: Math.round(safePercent(totalUrgent, totalReferrals)),
-      color: "#f97316",
+      color: "#c2410c",
       count: totalUrgent,
     },
     {
-      name: "Routine",
-      value: Math.round(safePercent(totalRoutine, totalReferrals)),
-      color: "#22c55e",
-      count: totalRoutine,
+      name: "Stable",
+      value: Math.round(safePercent(totalStable, totalReferrals)),
+      color: "#15803d",
+      count: totalStable,
     },
   ];
 
@@ -717,7 +710,7 @@ export function PerformanceMatrix({ queryParams }: { queryParams: MohQueryParams
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-transparent border-none text-xs font-bold text-muted-foreground/60">
+              <TableRow className="hover:bg-transparent border-none text-xs font-bold text-muted-foreground">
                 <TableHead className="py-4 pl-4">Hospital</TableHead>
                 <TableHead className="text-center">Total Referrals</TableHead>
                 <TableHead className="text-center">Acceptance Rate</TableHead>
@@ -737,7 +730,7 @@ export function PerformanceMatrix({ queryParams }: { queryParams: MohQueryParams
                   <TableRow key={hospital.hospital_id} className="border-border group">
                     <TableCell className="py-4 pl-4">
                       <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded flex items-center justify-center text-[10px] font-black bg-blue-100 text-blue-600">
+                        <div className="h-8 w-8 rounded flex items-center justify-center text-xs font-black bg-blue-100 text-blue-600">
                           {idx + 1}
                         </div>
                         <span className="text-xs font-bold text-foreground">
@@ -821,7 +814,7 @@ export function UtilizationLeaderboard({ queryParams }: { queryParams: MohQueryP
   return (
     <div className="bg-card rounded-xl p-6 border border-border/40 shadow-sm h-full flex flex-col">
       <h2 className="text-sm font-semibold text-foreground mb-1">Acceptance by hospital</h2>
-      <p className="text-[10px] text-muted-foreground/60 mb-6">
+      <p className="text-xs text-muted-foreground mb-6">
         Share of received referrals each hospital accepted
       </p>
       <div className="space-y-6 flex-1">

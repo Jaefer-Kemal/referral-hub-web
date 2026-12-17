@@ -184,7 +184,7 @@ function TimelineList({ events }: { events: ArrivalHistoryEvent[] }) {
           <li key={`${ev.at}-${idx}`} className="relative pl-9 pb-5">
             {/* dot + connector */}
             <span
-              className="absolute left-2.5 top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-primary bg-background text-[10px]"
+              className="absolute left-2.5 top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-primary bg-background text-xs"
               aria-hidden
             >
               {TIMELINE_ICON[ev.event] ?? '•'}
@@ -202,7 +202,7 @@ function TimelineList({ events }: { events: ArrivalHistoryEvent[] }) {
               <p className="text-xs text-muted-foreground mt-0.5">{ev.description}</p>
             ) : null}
             {ev.actor_name ? (
-              <p className="text-[11px] text-muted-foreground mt-0.5">— {ev.actor_name}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">— {ev.actor_name}</p>
             ) : null}
           </li>
         );
@@ -336,7 +336,7 @@ export default function TriageDetailPage({ referralId }: Props) {
                     label="Queue ID"
                     value={
                       detail.queue_id ? (
-                        <span className="font-mono text-[11px] opacity-70">
+                        <span className="font-mono text-xs opacity-70">
                           {detail.queue_id.slice(0, 8)}…
                         </span>
                       ) : (
@@ -377,7 +377,7 @@ export default function TriageDetailPage({ referralId }: Props) {
                       ARRIVAL_FALLBACK;
                     return (
                       <span
-                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ${cfg.cls}`}
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold ${cfg.cls}`}
                       >
                         <span aria-hidden>{cfg.emoji}</span>
                         {cfg.label}
@@ -386,7 +386,7 @@ export default function TriageDetailPage({ referralId }: Props) {
                   })()}
                   {detail.referral_status ? (
                     <span
-                      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
                         REFERRAL_BADGE[detail.referral_status] ?? REFERRAL_FALLBACK
                       }`}
                     >
@@ -439,7 +439,7 @@ export default function TriageDetailPage({ referralId }: Props) {
                         {detail.assigned_doctor.email}
                       </a>
                     ) : null}
-                    <Badge variant="outline" className="mt-1 text-[10px]">
+                    <Badge variant="outline" className="mt-1 text-xs">
                       Assigned
                     </Badge>
                   </div>

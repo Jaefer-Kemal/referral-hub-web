@@ -347,7 +347,7 @@ export function TriageQueue() {
                   key={opt.value}
                   type="button"
                   onClick={() => toggleArrival(opt.value)}
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-all ${
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition-all ${
                     isOn
                       ? 'bg-primary text-primary-foreground border-primary shadow-sm'
                       : 'bg-background text-foreground border-border hover:bg-muted'
@@ -442,7 +442,7 @@ export function TriageQueue() {
                   { resetPage: true },
                 )
               }
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all ${
                 filters.include_terminal
                   ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300'
                   : 'bg-background text-muted-foreground border-border hover:bg-muted'
@@ -640,7 +640,7 @@ function TriageRow({ patient }: { patient: TriageListItem }) {
       </td>
       <td className="px-4 py-3.5">
         <div className="font-semibold text-foreground">{patient.patient_name}</div>
-        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Building2 className="h-3 w-3" />
           {patient.department_name || '—'}
 

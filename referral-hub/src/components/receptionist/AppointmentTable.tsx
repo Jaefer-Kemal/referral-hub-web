@@ -140,25 +140,25 @@ export function AppointmentTable() {
       </div>
 
       <div className="overflow-x-auto">
-        <Table className="min-w-[820px]">
+        <Table className="md:min-w-[820px]">
           <TableHeader className="bg-slate-50/50">
             <TableRow className="border-none">
-              <TableHead className="text-xs font-bold text-slate-400 py-6 px-4 sm:px-8">
+              <TableHead className="text-xs font-bold text-slate-500 py-6 px-4 sm:px-8">
                 Patient Details
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 py-6">
+              <TableHead className="text-xs font-bold text-slate-500 py-6">
                 Appointment
               </TableHead>
-              <TableHead className="hidden md:table-cell text-xs font-bold text-slate-400 py-6">
+              <TableHead className="hidden md:table-cell text-xs font-bold text-slate-500 py-6">
                 Department
               </TableHead>
-              <TableHead className="hidden sm:table-cell text-xs font-bold text-slate-400 py-6 text-center">
+              <TableHead className="hidden sm:table-cell text-xs font-bold text-slate-500 py-6 text-center">
                 Urgency
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 py-6">
+              <TableHead className="text-xs font-bold text-slate-500 py-6">
                 Status
               </TableHead>
-              <TableHead className="text-xs font-bold text-slate-400 py-6 text-right px-4 sm:px-8">
+              <TableHead className="text-xs font-bold text-slate-500 py-6 text-right px-4 sm:px-8">
                 Actions
               </TableHead>
             </TableRow>
@@ -167,7 +167,7 @@ export function AppointmentTable() {
             {isLoading ? (
               <TableRow>
                 <TableCell colSpan={6} className="py-12 text-center">
-                  <div className="flex flex-col items-center justify-center text-slate-400">
+                  <div className="flex flex-col items-center justify-center text-slate-500">
                     <Loader2 className="h-6 w-6 animate-spin mb-2" />
                     <p className="text-sm">Loading schedule...</p>
                   </div>
@@ -181,7 +181,7 @@ export function AppointmentTable() {
               </TableRow>
             ) : appointments.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-12 text-center text-slate-400">
+                <TableCell colSpan={6} className="py-12 text-center text-slate-500">
                   No scheduled patients found for the next 48 hours.
                 </TableCell>
               </TableRow>
@@ -218,13 +218,13 @@ export function AppointmentTable() {
                     <TableCell className="py-4 sm:py-6 px-4 sm:px-8">
                       <div className="flex items-center gap-4">
                         <Avatar className="h-10 w-10 rounded-lg bg-slate-100">
-                          <AvatarFallback className="text-[10px] font-bold text-slate-500 bg-slate-100 rounded-lg">
+                          <AvatarFallback className="text-xs font-bold text-slate-500 bg-slate-100 rounded-lg">
                             {initials}
                           </AvatarFallback>
                         </Avatar>
                         <div>
                           <p className="font-bold text-slate-900 text-sm">{fullName}</p>
-                          <p className="text-[10px] font-medium text-slate-400">
+                          <p className="text-xs font-medium text-slate-500">
                             {appt.referral_id}
                           </p>
                         </div>
@@ -235,7 +235,7 @@ export function AppointmentTable() {
                         <p className="font-bold text-slate-700">
                           {appt.scheduled_time || "N/A"}
                         </p>
-                        <p className="text-[10px] font-medium text-slate-400">
+                        <p className="text-xs font-medium text-slate-500">
                           {formatDate(appt.scheduled_date)}
                         </p>
                       </div>
@@ -247,7 +247,7 @@ export function AppointmentTable() {
                     </TableCell>
                     <TableCell className="hidden sm:table-cell text-center">
                       <span
-                        className={`px-2 py-1 rounded text-[10px] font-bold tracking-tight ${urgencyColor}`}
+                        className={`px-2 py-1 rounded text-xs font-bold tracking-tight ${urgencyColor}`}
                       >
                         {appt.urgency || "ROUTINE"}
                       </span>
@@ -296,7 +296,7 @@ export function AppointmentTable() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-slate-400 hover:text-slate-900"
+                              className="h-8 w-8 text-slate-500 hover:text-slate-900"
                             >
                               <MoreVertical className="h-4 w-4" />
                             </Button>
@@ -356,8 +356,8 @@ export function AppointmentTable() {
         </Table>
       </div>
 
-      <div className="p-4 border-t border-slate-50 flex items-center justify-center sm:justify-between bg-white px-4 sm:px-8 text-slate-400">
-        <p className="text-[10px] font-medium text-center sm:text-left">
+      <div className="p-4 border-t border-slate-50 flex items-center justify-center sm:justify-between bg-white px-4 sm:px-8 text-slate-500">
+        <p className="text-xs font-medium text-center sm:text-left">
           Showing {appointments.length} scheduled patients • Next 48 hours
         </p>
       </div>

@@ -44,7 +44,7 @@ export const ActivityFilters = ({
     <div className="flex flex-col gap-4 mb-6">
       <div className="flex flex-wrap items-end gap-3">
         <div className="space-y-1">
-          <label className="text-xs font-bold text-slate-400">
+          <label className="text-xs font-bold text-slate-500">
             Action type (API)
           </label>
           <Input
@@ -55,7 +55,7 @@ export const ActivityFilters = ({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold text-slate-400">
+          <label className="text-xs font-bold text-slate-500">
             Start date
           </label>
           <Input
@@ -66,7 +66,7 @@ export const ActivityFilters = ({
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-bold text-slate-400">
+          <label className="text-xs font-bold text-slate-500">
             End date
           </label>
           <Input
@@ -81,7 +81,7 @@ export const ActivityFilters = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
             <Input
               placeholder="Search this page: user, resource, IP…"
               value={search}

@@ -343,12 +343,12 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
                 </div>
                 <div className="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-1 text-sm text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
-                    <Mail className="h-4 w-4 text-slate-400" />
+                    <Mail className="h-4 w-4 text-slate-500" />
                     {staff.email}
                   </span>
                   {staff.national_id ? (
                     <span className="inline-flex items-center gap-1.5">
-                      <Hash className="h-4 w-4 text-slate-400" />
+                      <Hash className="h-4 w-4 text-slate-500" />
                       {staff.national_id}
                     </span>
                   ) : null}
@@ -356,7 +356,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
               </div>
             </div>
             <div className="flex flex-col items-center md:items-end gap-2 shrink-0">
-              <span className="text-xs font-bold text-slate-400">
+              <span className="text-xs font-bold text-slate-500">
                 Account status
               </span>
               <Badge
@@ -517,7 +517,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
             </CardHeader>
             <CardContent className="space-y-5 text-sm">
               <div>
-                <p className="text-xs font-bold text-slate-400 mb-1">
+                <p className="text-xs font-bold text-slate-500 mb-1">
                   Hospital
                 </p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
@@ -538,7 +538,7 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
               </div>
               <Separator />
               <div>
-                <p className="text-xs font-bold text-slate-400 mb-1">
+                <p className="text-xs font-bold text-slate-500 mb-1">
                   Department
                 </p>
                 <p className="font-semibold text-slate-900 dark:text-slate-100">{departmentLabel}</p>
@@ -560,23 +560,23 @@ export function StaffDetailProfile({ staffId }: { staffId: string }) {
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <div className="flex gap-3">
-                <UserCircle2 className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+                <UserCircle2 className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-bold text-slate-400">Staff ID</p>
+                  <p className="text-xs font-bold text-slate-500">Staff ID</p>
                   <p className="font-mono text-xs text-slate-700 dark:text-slate-300 break-all">{staff.id}</p>
                 </div>
               </div>
               <div className="flex gap-3">
-                <Calendar className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+                <Calendar className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-bold text-slate-400">Created</p>
+                  <p className="text-xs font-bold text-slate-500">Created</p>
                   <p className="text-slate-700 dark:text-slate-300">{createdLabel}</p>
                 </div>
               </div>
               <div className="flex gap-3">
-                <Calendar className="h-4 w-4 text-slate-400 shrink-0 mt-0.5" />
+                <Calendar className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-bold text-slate-400">Last updated</p>
+                  <p className="text-xs font-bold text-slate-500">Last updated</p>
                   <p className="text-slate-700 dark:text-slate-300">{updatedLabel}</p>
                 </div>
               </div>

@@ -259,7 +259,7 @@ export function IcdCodePicker({
               <p className="text-xs font-medium text-foreground">
                 No ICD-10 codes match
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Try a different search term or category.
               </p>
             </div>

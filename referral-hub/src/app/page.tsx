@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Activity, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { RouteMark } from "@/components/brand/RouteMark";
 import { IS_DEMO } from "@/lib/demo";
 
 const PORTFOLIO_URL = process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://jaeferkemal.pro.et";
@@ -50,10 +51,10 @@ const ROLES = [
 
 // Rows for the queue preview; the same fictional patients as the demo data.
 const QUEUE_PREVIEW = [
-  { score: 90, name: "Rahel Ayele", condition: "Critical", status: "Arrived", when: "Today" },
-  { score: 53, name: "Bethlehem Mengistu", condition: "Urgent", status: "Scheduled", when: "17 Dec" },
-  { score: 33, name: "Almaz Tefera", condition: "Stable", status: "Scheduled", when: "17 Dec" },
-  { score: 21, name: "Kidus Negash", condition: "Stable", status: "Scheduled", when: "16 Dec" },
+  { score: 90, name: "Eden Ayele", condition: "Critical", status: "Arrived", when: "Today" },
+  { score: 53, name: "Bethlehem Mengistu", condition: "Urgent", status: "Scheduled", when: "Tomorrow" },
+  { score: 33, name: "Almaz Tefera", condition: "Stable", status: "Scheduled", when: "Tomorrow" },
+  { score: 21, name: "Kidus Negash", condition: "Stable", status: "Scheduled", when: "In 2 days" },
 ];
 
 function scoreClass(score: number) {
@@ -116,7 +117,7 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           <Link href="/" className="flex shrink-0 items-center gap-2">
-            <Activity className="h-5 w-5 text-primary" aria-hidden="true" />
+            <RouteMark className="h-4 w-10 text-primary" />
             <span className="text-base font-semibold">Referral Hub</span>
           </Link>
           <nav aria-label="Page sections" className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">

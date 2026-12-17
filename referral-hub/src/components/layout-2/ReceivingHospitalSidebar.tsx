@@ -270,7 +270,7 @@ export function ReceivingHospitalSidebar() {
                             <span className="text-sm font-medium">{item.title}</span>
                           </div>
                           {item.badge && (
-                            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-destructive-foreground">
+                            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-xs font-semibold text-destructive-foreground">
                               {item.badge}
                             </span>
                           )}
@@ -299,7 +299,7 @@ export function ReceivingHospitalSidebar() {
                 </span>
                 <div className="flex flex-1 flex-col items-start">
                   <span className="text-sm font-semibold">Sign Out</span>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-xs text-muted-foreground">
                     End the current session
                   </span>
                 </div>

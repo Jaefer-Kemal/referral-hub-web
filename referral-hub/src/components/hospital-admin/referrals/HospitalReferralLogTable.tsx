@@ -95,11 +95,11 @@ export function HospitalReferralLogTable({
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-xs">
                         {formatStatus(entry.from_status)}
                       </Badge>
                       <span className="text-muted-foreground">→</span>
-                      <Badge className="text-[10px]">{formatStatus(entry.to_status)}</Badge>
+                      <Badge className="text-xs">{formatStatus(entry.to_status)}</Badge>
                     </div>
                   </TableCell>
                   <TableCell className="font-mono text-xs text-muted-foreground">

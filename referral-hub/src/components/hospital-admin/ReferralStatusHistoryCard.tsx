@@ -76,13 +76,13 @@ export function ReferralStatusHistoryCard() {
                 <div className="bg-slate-50 p-4 rounded-lg flex-1">
                   <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <Badge variant="outline" className="text-[10px]">
+                      <Badge variant="outline" className="text-xs">
                         {formatStatus(history.from_status)}
                       </Badge>
-                      <span className="text-slate-400">→</span>
-                      <Badge className="text-[10px]">{formatStatus(history.to_status)}</Badge>
+                      <span className="text-slate-500">→</span>
+                      <Badge className="text-xs">{formatStatus(history.to_status)}</Badge>
                     </div>
-                    <p className="text-[10px] text-slate-400 font-medium">
+                    <p className="text-xs text-slate-500 font-medium">
                       {formatTimestamp(history.created_at)}
                     </p>
                   </div>

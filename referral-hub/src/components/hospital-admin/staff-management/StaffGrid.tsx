@@ -70,7 +70,7 @@ export const StaffGrid = ({
               <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500">
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -91,7 +91,7 @@ export const StaffGrid = ({
             
             <div className="mb-4">
               <h4 className="font-bold text-slate-900 dark:text-slate-50 text-lg leading-tight mb-0.5 truncate">{fullName}</h4>
-              <p className="text-xs text-slate-400 truncate">{staff.email}</p>
+              <p className="text-xs text-slate-500 truncate">{staff.email}</p>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -103,14 +103,14 @@ export const StaffGrid = ({
               </div>
               
               <div className="text-sm text-slate-600 dark:text-slate-400">
-                <p className="font-medium text-xs text-slate-400 mb-1">Department</p>
+                <p className="font-medium text-xs text-slate-500 mb-1">Department</p>
                 <p>{deptLabel}</p>
               </div>
 
               <div className="pt-2 border-t border-slate-50 dark:border-slate-800">
-                <p className="font-medium text-xs text-slate-400 mb-2">Permissions</p>
+                <p className="font-medium text-xs text-slate-500 mb-2">Permissions</p>
                 <div className="flex gap-1.5 flex-wrap">
-                  <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-medium px-2 py-0 border-none rounded-md">
+                  <Badge variant="secondary" className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium px-2 py-0 border-none rounded-md">
                     Standard
                   </Badge>
                 </div>

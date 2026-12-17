@@ -95,7 +95,7 @@ export function TriageBoard() {
                   />
                 ))}
                 {statusReferrals.length === 0 && (
-                  <div className="h-24 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex items-center justify-center text-xs text-slate-400">
+                  <div className="h-24 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex items-center justify-center text-xs text-slate-500">
                     Empty Queue
                   </div>
                 )}

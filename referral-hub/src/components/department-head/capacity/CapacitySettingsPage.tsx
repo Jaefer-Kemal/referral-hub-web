@@ -69,7 +69,7 @@ function NumberStepper({
   return (
     <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div className="text-center">
-        <p className="text-[11px] font-semibold text-muted-foreground">
+        <p className="text-xs font-semibold text-muted-foreground">
           {label}
         </p>
 
@@ -324,7 +324,7 @@ export default function CapacitySettingsPage() {
           </p>
         </div>
         {updatedRelative && (
-          <Badge variant="outline" className="text-[11px] gap-1.5 self-start">
+          <Badge variant="outline" className="text-xs gap-1.5 self-start">
             <Sliders className="h-3 w-3" />
             Updated {updatedRelative}
           </Badge>

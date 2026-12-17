@@ -179,7 +179,7 @@ function ConversationListItem({
           </AvatarFallback>
         </Avatar>
         {hasUnread && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground ring-2 ring-background">
+          <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground ring-2 ring-background">
             {conversation.unread_count > 9 ? "9+" : conversation.unread_count}
           </span>
         )}
@@ -196,14 +196,14 @@ function ConversationListItem({
           </p>
           <span
             className={cn(
-              "shrink-0 text-[11px] tabular-nums",
+              "shrink-0 text-xs tabular-nums",
               hasUnread ? "font-medium text-primary" : "text-muted-foreground",
             )}
           >
             {formatListTime(conversation.last_message_at)}
           </span>
         </div>
-        <p className="truncate text-[11px] text-muted-foreground">
+        <p className="truncate text-xs text-muted-foreground">
           {humanizeRole(conversation.other_user_role)} ·{" "}
           {conversation.other_user_hospital}
         </p>
@@ -220,7 +220,7 @@ function ConversationListItem({
         {showStatusRow && (
           <div className="mt-1.5 flex flex-wrap items-center gap-1">
             {isReferral && (
-              <span className="inline-flex items-center gap-0.5 rounded-md bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-medium text-sky-700 dark:text-sky-300">
+              <span className="inline-flex items-center gap-0.5 rounded-md bg-sky-500/10 px-1.5 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
                 <FileText className="h-2.5 w-2.5" />
                 Referral
                 {conversation.referral_status && (
@@ -231,13 +231,13 @@ function ConversationListItem({
               </span>
             )}
             {conversation.is_read_only && (
-              <span className="inline-flex items-center gap-0.5 rounded-md bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+              <span className="inline-flex items-center gap-0.5 rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
                 <ShieldAlert className="h-2.5 w-2.5" />
                 Closed
               </span>
             )}
             {conversation.is_disabled && (
-              <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/10 px-1.5 py-0.5 text-[10px] text-rose-700 dark:text-rose-300">
+              <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/10 px-1.5 py-0.5 text-xs text-rose-700 dark:text-rose-300">
                 <Lock className="h-2.5 w-2.5" />
                 Locked
               </span>
@@ -316,7 +316,7 @@ function ConversationHistorySidebar({
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold tracking-tight">Inbox</h2>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {totalCount} conversation{totalCount === 1 ? "" : "s"}
               {unreadTotal > 0 && (
                 <span className="text-primary">
@@ -360,7 +360,7 @@ function ConversationHistorySidebar({
                 {count > 0 && (
                   <span
                     className={cn(
-                      "rounded-full px-1.5 py-px text-[10px] tabular-nums",
+                      "rounded-full px-1.5 py-px text-xs tabular-nums",
                       listFilter === tab.value
                         ? "bg-primary/10 text-primary"
                         : "bg-muted-foreground/15 text-muted-foreground",
@@ -584,7 +584,7 @@ function ChatThread({
                     )}
                   >
                     {!isMine && msg.sender_name && (
-                      <p className="mb-0.5 text-[10px] font-semibold text-muted-foreground">
+                      <p className="mb-0.5 text-xs font-semibold text-muted-foreground">
                         {msg.sender_name}
                         {msg.sender_role
                           ? ` · ${msg.sender_role.replace(/_/g, " ")}`
@@ -596,7 +596,7 @@ function ChatThread({
                     </p>
                     <p
                       className={cn(
-                        "mt-1 text-[10px]",
+                        "mt-1 text-xs",
                         isMine
                           ? "text-primary-foreground/70"
                           : "text-muted-foreground",

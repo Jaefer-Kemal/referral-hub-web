@@ -38,7 +38,7 @@ function AssignedReferralCard({
             {row.target_department}
           </p>
         </div>
-        <Badge variant="outline" className="text-[10px] capitalize shrink-0">
+        <Badge variant="outline" className="text-xs capitalize shrink-0">
           {row.status?.toLowerCase()}
         </Badge>
       </div>
@@ -170,7 +170,7 @@ export function AssignedReferralsList() {
       {/* Tablet/desktop: table */}
       <div className="hidden md:block rounded-lg border bg-card overflow-hidden">
         <div className="overflow-x-auto">
-          <Table className="min-w-[640px]">
+          <Table className="md:min-w-[640px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Patient</TableHead>
@@ -208,7 +208,7 @@ export function AssignedReferralsList() {
                         {row.target_department}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="text-[10px] capitalize">
+                        <Badge variant="outline" className="text-xs capitalize">
                           {row.status?.toLowerCase()}
                         </Badge>
                       </TableCell>

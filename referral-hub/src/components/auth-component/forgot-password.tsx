@@ -102,7 +102,7 @@ function StepIndicator({ step }: { step: Step }) {
         return (
           <div key={s.n} className="flex items-center gap-2">
             <div
-              className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold transition-colors ${
+              className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                 done
                   ? "bg-primary text-primary-foreground"
                   : active
