@@ -23,7 +23,7 @@ const ROUTE = [
     place: "Receiving hospital",
     role: "Specialist",
     title: "Decides",
-    body: "Reads the case with an AI urgency score beside it, then accepts, declines with a reason, or redirects the patient to a hospital that can take them.",
+    body: "Reads the case with an AI urgency score beside it (a sample score in this demo), then accepts, declines with a reason, or redirects the patient to a hospital that can take them.",
   },
   {
     place: "Receiving hospital",
@@ -42,11 +42,12 @@ const ROUTE = [
 const ROLES = [
   { role: "Referring doctor", does: "Creates referrals and follows each patient to the end." },
   { role: "Liaison officer", does: "Checks referrals before they leave the hospital." },
-  { role: "Receiving specialist", does: "Accepts, declines or redirects, with the AI urgency score." },
+  { role: "Receiving specialist", does: "Accepts, declines or redirects, with a sample AI score." },
   { role: "Department head", does: "Sets daily capacity and runs the schedule." },
   { role: "Receptionist", does: "Checks patients in and assigns their doctor." },
   { role: "Hospital admin", does: "Manages staff accounts and reads the activity log." },
   { role: "Ministry analyst", does: "Sees referrals across every hospital and region." },
+  { role: "System admin", does: "Sets up hospitals, referral routes and accounts." },
 ];
 
 // Rows for the queue preview; the same fictional patients as the demo data.
@@ -76,7 +77,7 @@ function QueuePreview() {
       <table className="w-full text-sm">
         <thead className="sr-only">
           <tr>
-            <th>AI urgency score</th>
+            <th>Sample AI score</th>
             <th>Patient</th>
             <th>Status</th>
           </tr>
@@ -166,7 +167,7 @@ export default function LandingPage() {
             </div>
             {IS_DEMO && (
               <p className="mt-4 text-sm text-muted-foreground">
-                Pick any of the seven roles. No account needed, and nothing you click changes the data.
+                Pick any of the eight roles. No account needed, and nothing you click changes the data.
               </p>
             )}
           </div>
@@ -237,7 +238,7 @@ export default function LandingPage() {
         <section id="roles" className="scroll-mt-20 border-t border-border">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[1fr_1.4fr]">
             <div>
-              <h2 className="text-3xl font-semibold tracking-tight">One system, seven roles</h2>
+              <h2 className="text-3xl font-semibold tracking-tight">One system, eight roles</h2>
               <p className="mt-3 text-lg text-muted-foreground">
                 Each person signs in to the screens their job needs, and nothing else.
               </p>

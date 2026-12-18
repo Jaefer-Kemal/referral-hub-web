@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { StoreProvider } from "@/components/providers/StoreProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { DemoReadOnlyGuard } from "@/components/providers/DemoReadOnlyGuard";
 
 // Same typeface as the portfolio. The variable sits on <html>, so Tailwind's font-sans can read it.
 const sans = Schibsted_Grotesk({
@@ -42,6 +43,7 @@ export default function RootLayout({
           <ThemeProvider>{children}</ThemeProvider>
         </StoreProvider>
         <Toaster />
+        {DEMO_MODE && <DemoReadOnlyGuard />}
       </body>
     </html>
   );

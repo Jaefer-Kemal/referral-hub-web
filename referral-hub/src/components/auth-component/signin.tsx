@@ -79,6 +79,7 @@ const DEMO_ACCOUNTS = [
   { role: "Department head", email: "depthead.ta@hospital.et", note: "Runs the daily schedule" },
   { role: "Hospital admin", email: "admin.ta@hospital.et", note: "Manages staff" },
   { role: "Ministry analyst", email: "analyst@moh.gov.et", note: "Sees national reports" },
+  { role: "System admin", email: "superadmin@moh.gov.et", note: "Hospitals, routes and accounts" },
 ];
 
 // ─── Schemas ───────────────────────────────────────────────────────────────

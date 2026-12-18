@@ -14,7 +14,7 @@ export const StaffHeader = () => {
           Manage hospital personnel, roles, and access permissions across departments.
         </p>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Link href="/hospital-admin/staff-sessions">
           <Button variant="outline" className="flex items-center gap-2">
             <Monitor className="h-4 w-4" />
@@ -26,7 +26,7 @@ export const StaffHeader = () => {
           Export Directory
         </Button>
         <Button 
-          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white border-none"
+          className="flex items-center gap-2"
           onClick={() => setIsCreateModalOpen(true)}
         >
           <UserPlus className="h-4 w-4" />

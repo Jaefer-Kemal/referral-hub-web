@@ -78,7 +78,7 @@ export const HOSPITALS = [
   "Yekatit 12 Hospital",
   "Zewditu Memorial Hospital",
   "Menelik II Hospital",
-  "ALERT Hospital",
+  "Meskerem Hospital",
   "Ras Desta Hospital",
 ];
 
@@ -306,7 +306,7 @@ const LEGACY_REFERRALS: LegacyReferral[] = [
     status: "rejected",
     severity: "medium",
     severityScore: 48,
-    referringHospital: "ALERT Hospital",
+    referringHospital: "Meskerem Hospital",
     referringDoctor: "Dr. Helen Assefa",
     receivingHospital: "Tikur Anbessa Hospital",
     createdAt: "2026-02-25T11:00:00Z",
