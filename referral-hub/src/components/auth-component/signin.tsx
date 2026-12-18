@@ -70,7 +70,9 @@ const SMS_OTP_AVAILABLE =
 // accounts from the back end's seeder. The back end must run with
 // DEMO_READ_ONLY=true so nothing can be changed.
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
-const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || "";
+// The demo accounts are fictional and the demo page signs in with one click, so this password is public by design.
+// It matches SEED_USER_PASSWORD in the API's render.yaml.
+const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || (DEMO_MODE ? "ReferralDemo-2026" : "");
 const DEMO_ACCOUNTS = [
   { role: "Referring doctor", email: "doctor.ta@hospital.et", note: "Creates referrals" },
   { role: "Liaison officer", email: "liaison.ta@hospital.et", note: "Checks and forwards them" },
