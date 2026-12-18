@@ -1,5 +1,6 @@
 "use client";
 
+import { RefCode } from "@/components/ui/ref-code";
 import { matchesRef } from "@/lib/shortRef";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -372,6 +373,7 @@ const LiaisonDashboard = () => {
                           <p className="font-medium text-foreground">
                             {formatPatientName(referral) || "Unknown patient"}
                           </p>
+                          <RefCode id={referral.id} className="text-xs text-muted-foreground" />
                           <p className="mt-0.5 text-xs text-muted-foreground md:hidden">
                             {referral.department || "—"}
                           </p>

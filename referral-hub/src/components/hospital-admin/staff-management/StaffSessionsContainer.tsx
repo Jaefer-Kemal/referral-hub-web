@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import {
   useForceLogoutStaffMutation,
+  useGetStaffQuery,
   useGetStaffSessionsQuery,
 } from "@/features/hospitalAdmin/hospitalAdminApi";
 
@@ -24,6 +25,11 @@ export function StaffSessionsContainer() {
   const [page, setPage] = useState(1);
   const pageSize = 20;
   const { data, isLoading } = useGetStaffSessionsQuery({ page, page_size: pageSize });
+  // The sessions list only carries user IDs, so names come from the staff list.
+  const { data: staffData } = useGetStaffQuery({ page: 1, page_size: 100 });
+  const staffById = new Map(
+    (staffData?.data ?? []).map((m) => [m.id, { name: [m.first_name, m.last_name].filter(Boolean).join(" "), email: m.email }]),
+  );
   const [forceLogout, { isLoading: forcing }] = useForceLogoutStaffMutation();
   const [forcingId, setForcingId] = useState<string | null>(null);
 
@@ -88,15 +94,18 @@ export function StaffSessionsContainer() {
                   const name =
                     session.user_name ||
                     [session.first_name, session.last_name].filter(Boolean).join(" ") ||
+                    staffById.get(session.user_id)?.name ||
                     session.user_email ||
-                    session.user_id;
+                    "Staff member";
                   return (
                     <TableRow key={session.id}>
                       <TableCell>
                         <div>
                           <p className="font-medium">{name}</p>
-                          {session.user_email ? (
-                            <p className="text-xs text-muted-foreground">{session.user_email}</p>
+                          {session.user_email || staffById.get(session.user_id)?.email ? (
+                            <p className="text-xs text-muted-foreground">
+                              {session.user_email || staffById.get(session.user_id)?.email}
+                            </p>
                           ) : null}
                         </div>
                       </TableCell>

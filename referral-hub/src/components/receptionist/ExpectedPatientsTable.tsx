@@ -1,5 +1,6 @@
 "use client";
 
+import { formatRef } from "@/lib/shortRef";
 import {
   Table,
   TableBody,
@@ -37,7 +38,7 @@ import {
 import type { ReceptionistMissReason } from "@/types/receptionist";
 import { useReceptionistDepartmentScope } from "@/lib/useReceptionistDepartmentScope";
 import { UrgencyBadge } from "@/components/StatusBadge";
-import { formatDayTime, shortRef } from "@/lib/referralStatus";
+import { formatDayTime } from "@/lib/referralStatus";
 
 export function ExpectedPatientsTable() {
   const [page, setPage] = useState(1);
@@ -297,7 +298,7 @@ export function ExpectedPatientsTable() {
                             {fullName}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {shortRef(patient.referral_id || patient.id)}
+                            {formatRef(patient.referral_id || patient.id)}
                           </p>
                         </div>
                       </div>

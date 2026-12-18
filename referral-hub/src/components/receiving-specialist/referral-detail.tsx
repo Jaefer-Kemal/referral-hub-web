@@ -1,5 +1,6 @@
 "use client";
 
+import { formatRef } from "@/lib/shortRef";
 import { RefCode } from "@/components/ui/ref-code";
 import React from "react";
 import { IS_DEMO } from "@/lib/demo";
@@ -50,7 +51,6 @@ import { getApiErrorMessage } from "@/lib/apiError";
 import { useRouter } from "next/navigation";
 import { useMlRunState } from "@/hooks/useMlRunState";
 import { StatusBadge } from "@/components/StatusBadge";
-import { shortRef } from "@/lib/referralStatus";
 
 function formatBytes(bytes?: number) {
   if (!bytes || bytes <= 0) return "—";
@@ -508,7 +508,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
                 variant="outline"
                 className="bg-blue-50 text-blue-700 border-blue-200"
               >
-                Referral {shortRef(referral.id)}
+                {formatRef(referral.id)}
               </Badge>
             </CardHeader>
             <CardContent className="p-6 space-y-8">

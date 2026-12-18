@@ -1,5 +1,6 @@
 "use client";
 
+import { formatRef } from "@/lib/shortRef";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import { Activity, ChevronRight, ClipboardList, Loader2 } from "lucide-react";
@@ -15,7 +16,7 @@ import {
   parseAuditTimestamp,
 } from "@/components/hospital-admin/activity-logs/auditLogDisplay";
 import { AuditLogUserCell } from "@/components/hospital-admin/activity-logs/AuditLogUserCell";
-import { statusLabel, shortRef } from "@/lib/referralStatus";
+import { statusLabel } from "@/lib/referralStatus";
 import { describeAudit, isRoutineAudit } from "@/lib/auditText";
 import { StatusBadge } from "@/components/StatusBadge";
 
@@ -160,7 +161,7 @@ function RecentReferralLogsCard() {
                     href={`/hospital-admin/referrals/${entry.referral_id}`}
                     className="text-sm font-semibold text-primary hover:underline"
                   >
-                    Referral {shortRef(entry.referral_id)}
+                    {formatRef(entry.referral_id)}
                   </Link>
                   <span className="text-xs text-slate-500">
                     {formatLogTimestamp(entry.created_at)}

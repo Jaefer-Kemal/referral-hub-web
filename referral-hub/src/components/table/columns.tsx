@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesRef } from "@/lib/shortRef";
+import { RefCode } from "@/components/ui/ref-code";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import {
@@ -238,6 +240,7 @@ export const columns: ColumnDef<ReferralRow>[] = [
           <p className="max-w-[250px] truncate text-xs text-muted-foreground lg:max-w-[360px]">
             {primaryDiagnosis}
           </p>
+          <RefCode id={original.id ?? id} className="text-xs text-muted-foreground" />
         </div>
       );
 
@@ -260,7 +263,7 @@ export const columns: ColumnDef<ReferralRow>[] = [
       const original = row.original as any;
       const primaryDiagnosis = original.diagnosis || original.diagnoses?.find((d: any) => d.is_primary)?.code_info.description || "";
       const searchStr = `${patient?.first_name} ${patient?.last_name} ${primaryDiagnosis}`.toLowerCase();
-      return searchStr.includes(String(value).toLowerCase());
+      return matchesRef((row.original as any).id, String(value)) || searchStr.includes(String(value).toLowerCase());
     },
   },
   {

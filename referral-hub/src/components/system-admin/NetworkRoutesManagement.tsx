@@ -276,11 +276,7 @@ export function NetworkRoutesManagement() {
                     <TableCell className="font-medium">
                       <div className="flex flex-col">
                         <span>
-                          {hospitalMap.get(route.sender_hospital_id) ??
-                            route.sender_hospital_id}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {route.sender_hospital_id}
+                          {hospitalMap.get(route.sender_hospital_id) ?? "Unknown hospital"}
                         </span>
                       </div>
                     </TableCell>
@@ -290,11 +286,7 @@ export function NetworkRoutesManagement() {
                     <TableCell className="font-medium">
                       <div className="flex flex-col">
                         <span>
-                          {hospitalMap.get(route.receiver_hospital_id) ??
-                            route.receiver_hospital_id}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {route.receiver_hospital_id}
+                          {hospitalMap.get(route.receiver_hospital_id) ?? "Unknown hospital"}
                         </span>
                       </div>
                     </TableCell>

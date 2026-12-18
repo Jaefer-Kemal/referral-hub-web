@@ -85,12 +85,8 @@ export function urgencyClasses(level?: string | null): string {
 
 // ── Small display helpers ────────────────────────────────────────────────────
 
-/** Short reference shown instead of a database id, e.g. "#5CFD-C863". */
-export function shortRef(id?: string | null): string {
-  if (!id) return "";
-  const clean = id.replace(/-/g, "").toUpperCase();
-  return `#${clean.slice(0, 4)}-${clean.slice(4, 8)}`;
-}
+// One reference format everywhere (see lib/shortRef.ts). Kept here so older imports keep working.
+export { shortRef } from "./shortRef";
 
 /** "17 Dec 2026"; drops the time when it is midnight (date-only scheduling). */
 export function formatDay(value?: string | null): string {

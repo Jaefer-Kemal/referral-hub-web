@@ -1,5 +1,6 @@
 "use client";
 
+import { formatRef } from "@/lib/shortRef";
 import {
   Table,
   TableBody,
@@ -225,7 +226,7 @@ export function AppointmentTable() {
                         <div>
                           <p className="font-bold text-slate-900 text-sm">{fullName}</p>
                           <p className="text-xs font-medium text-slate-500">
-                            {appt.referral_id}
+                            {formatRef(appt.referral_id)}
                           </p>
                         </div>
                       </div>

@@ -1,4 +1,5 @@
 'use client'
+import { formatRef } from "@/lib/shortRef";
 import { RefCode } from "@/components/ui/ref-code";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ import { useGetUserByIdQuery } from "@/features/users/usersApi";
 import ReferralPdfExportButton from "./ReferralPdfExportButton";
 import { SenderReferralActions } from "./SenderReferralActions";
 import { useGetMeQuery } from "@/features/users/usersApi";
-import { shortRef, statusExplanation, statusLabel } from "@/lib/referralStatus";
+import { statusExplanation, statusLabel } from "@/lib/referralStatus";
 
 function formatName(parts: Array<string | null | undefined>) {
   return parts.filter(Boolean).join(" ");
@@ -230,7 +231,7 @@ const ReferralDetail = ({
                 )}
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                Referral {shortRef(referral.id)}, created {formatDateTime(referral.created_at)}
+                {formatRef(referral.id)}, created {formatDateTime(referral.created_at)}
               </p>
             </div>
 
