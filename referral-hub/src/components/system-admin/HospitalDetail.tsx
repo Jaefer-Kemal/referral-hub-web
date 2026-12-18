@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyIdButton } from "@/components/ui/ref-code";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -274,7 +275,7 @@ export function HospitalDetail({ hospitalId }: HospitalDetailProps) {
             <h1 className="text-2xl font-semibold tracking-tight">
               {hospital.name}
             </h1>
-            <p className="text-xs text-muted-foreground">ID: {hospital.id}</p>
+            <CopyIdButton id={hospital.id} />
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -526,9 +527,7 @@ export function HospitalDetail({ hospitalId }: HospitalDetailProps) {
                           {departmentNameById[department.department_id] ??
                             "Department"}
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          ID: {department.department_id}
-                        </p>
+                        <CopyIdButton id={department.department_id} />
                       </div>
                     </TableCell>
                     <TableCell className="px-6 py-4 text-sm text-muted-foreground">

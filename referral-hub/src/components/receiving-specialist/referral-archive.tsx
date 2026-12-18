@@ -1,5 +1,6 @@
 "use client";
 
+import { matchesRef } from "@/lib/shortRef";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -79,7 +80,7 @@ export function ReferralArchive() {
       result = result.filter(
         (ref) =>
           getPatientFullName(ref).toLowerCase().includes(query) ||
-          ref.id.toLowerCase().includes(query) ||
+          matchesRef(ref.id, query) ||
           (ref.diagnosis ?? "").toLowerCase().includes(query) ||
           (ref.patient_region ?? "").toLowerCase().includes(query),
       );
@@ -202,7 +203,7 @@ export function ReferralArchive() {
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search patient, diagnosis..."
+                placeholder="Search patient, diagnosis or Ref code…"
                 className="pl-8 h-9 bg-background"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

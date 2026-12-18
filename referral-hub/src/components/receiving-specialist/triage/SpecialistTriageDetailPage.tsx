@@ -1,5 +1,7 @@
 'use client';
 
+import { formatRef } from "@/lib/shortRef";
+import { RefCode } from "@/components/ui/ref-code";
 import Link from 'next/link';
 import { useState } from 'react';
 import { format, formatDistanceToNow, parseISO, isValid } from 'date-fns';
@@ -282,7 +284,7 @@ export function SpecialistTriageDetailPage({
         </Link>
         <ChevronRight className="h-3 w-3" />
         <span className="text-foreground/80 font-mono">
-          {referralId.slice(0, 8)}…
+          {formatRef(referralId)}
         </span>
       </div>
 
@@ -657,12 +659,8 @@ export function SpecialistTriageDetailPage({
             </CardHeader>
             <CardContent className="p-4 space-y-1.5">
               <InfoRow
-                label="Referral ID"
-                value={<span className="font-mono text-xs">{detail.referral_id.slice(0, 8)}…</span>}
-              />
-              <InfoRow
-                label="Queue ID"
-                value={<span className="font-mono text-xs">{detail.queue_id.slice(0, 8)}…</span>}
+                label="Reference"
+                value={<RefCode id={detail.referral_id} className="text-xs" />}
               />
               <InfoRow
                 label="ML severity"

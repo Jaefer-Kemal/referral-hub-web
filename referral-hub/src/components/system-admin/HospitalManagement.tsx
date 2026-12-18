@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyIdButton } from "@/components/ui/ref-code";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -763,9 +764,7 @@ export function HospitalManagement() {
                         >
                           {hospital.name}
                         </Link>
-                        <p className="text-xs text-muted-foreground">
-                          ID: {hospital.id}
-                        </p>
+                        <CopyIdButton id={hospital.id} />
                       </div>
                     </TableCell>
                     <TableCell className="px-6 py-4 text-sm text-muted-foreground">

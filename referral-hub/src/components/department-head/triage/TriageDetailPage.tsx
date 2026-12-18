@@ -1,5 +1,6 @@
 'use client';
 
+import { RefCode } from "@/components/ui/ref-code";
 import Link from 'next/link';
 import { format, isValid, parseISO } from 'date-fns';
 import {
@@ -333,12 +334,10 @@ export default function TriageDetailPage({ referralId }: Props) {
                     icon={Building2}
                   />
                   <InfoRow
-                    label="Queue ID"
+                    label="Reference"
                     value={
-                      detail.queue_id ? (
-                        <span className="font-mono text-xs opacity-70">
-                          {detail.queue_id.slice(0, 8)}…
-                        </span>
+                      detail.referral_id ? (
+                        <RefCode id={detail.referral_id} className="text-xs" />
                       ) : (
                         '—'
                       )

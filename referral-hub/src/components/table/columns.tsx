@@ -117,7 +117,7 @@ function getDepartmentLabel(
   const mapped = meta?.departmentNames?.[departmentId];
   if (mapped) return mapped;
   if (meta?.departmentsLoading) return "Loading…";
-  return `${departmentId.slice(0, 8)}…`;
+  return "Department";
 }
 
 export const columns: ColumnDef<ReferralRow>[] = [

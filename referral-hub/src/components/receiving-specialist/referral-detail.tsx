@@ -1,5 +1,6 @@
 "use client";
 
+import { RefCode } from "@/components/ui/ref-code";
 import React from "react";
 import { IS_DEMO } from "@/lib/demo";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -405,6 +406,7 @@ const ReferralDetail = ({ referralId }: { referralId: string }) => {
               {patientFullName}
             </h1>
             <StatusBadge status={referral.status} />
+            <RefCode id={referral.id} className="text-sm text-muted-foreground" />
             {referral.ml_severity_score != null ? (
               <Badge
                 variant="outline"

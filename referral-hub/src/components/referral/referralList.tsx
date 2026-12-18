@@ -1,7 +1,8 @@
 "use client";
+import { matchesRef } from "@/lib/shortRef";
 import { useGetReferralsQuery } from "@/features/referral/referralApi";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { ReferralTable } from "./ReferralTable";
 import { Button } from "@/components/ui/button";
@@ -13,17 +14,36 @@ const ReferralList = () => {
   const router = useRouter();
 
   const pageSize = 10;
+  const query = search.trim().toLowerCase();
+  const searching = query.length > 0;
+  // While searching, fetch a larger batch and filter it here, so a reference code works as well as a name.
   const {
     data: response,
     isLoading,
     isFetching,
   } = useGetReferralsQuery({
-    page,
-    limit: pageSize,
+    page: searching ? 0 : page,
+    limit: searching ? 100 : pageSize,
   });
 
-  const referrals = response?.data ?? [];
-  const total = response?.total ?? 0;
+  const fetched = response?.data ?? [];
+  const matched = useMemo(
+    () =>
+      searching
+        ? fetched.filter(
+            (r) =>
+              matchesRef(r.id, search) ||
+              [r.patient_first_name, r.patient_middle_name, r.patient_last_name, r.diagnosis, r.department, r.status]
+                .filter(Boolean)
+                .join(" ")
+                .toLowerCase()
+                .includes(query),
+          )
+        : fetched,
+    [fetched, searching, search, query],
+  );
+  const referrals = searching ? matched.slice(page * pageSize, (page + 1) * pageSize) : fetched;
+  const total = searching ? matched.length : (response?.total ?? 0);
 
   const showActions = "referring_doctor";
 
@@ -40,7 +60,7 @@ const ReferralList = () => {
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search referrals..."
+              placeholder="Search patient, diagnosis or Ref code…"
               className="pl-9"
               value={search}
               onChange={(e) => {

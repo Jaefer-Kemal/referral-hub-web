@@ -48,7 +48,7 @@ export const ReferralReportsContent = ({
 
   const deptName = (id: string) => {
     const d = deptList.find((x) => x.id === id);
-    return d?.name ?? `${id.slice(0, 8)}…`;
+    return d?.name ?? "Department";
   };
 
   const chartData = useMemo(

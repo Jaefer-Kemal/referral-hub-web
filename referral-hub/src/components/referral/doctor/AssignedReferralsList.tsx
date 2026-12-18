@@ -1,5 +1,6 @@
 "use client";
 
+import { matchesRef } from "@/lib/shortRef";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Loader2 } from "lucide-react";
@@ -78,8 +79,10 @@ export function AssignedReferralsList() {
 
   const rows = data?.data ?? [];
   const filtered = search.trim()
-    ? rows.filter((r) =>
-        r.patient_name?.toLowerCase().includes(search.trim().toLowerCase()),
+    ? rows.filter(
+        (r) =>
+          matchesRef(r.id, search) ||
+          r.patient_name?.toLowerCase().includes(search.trim().toLowerCase()),
       )
     : rows;
   const totalPages = data?.total
@@ -140,7 +143,7 @@ export function AssignedReferralsList() {
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           className="pl-9 w-full"
-          placeholder="Search patient name…"
+          placeholder="Search patient or Ref code…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />

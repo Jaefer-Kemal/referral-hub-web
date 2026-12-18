@@ -1,5 +1,7 @@
 'use client'
 
+import { matchesRef } from "@/lib/shortRef";
+import { formatRef } from "@/lib/shortRef";
 import { useState, useMemo, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -116,6 +118,20 @@ const ReferralReview = () => {
   const departmentsList = useMemo(() => departments || [], [departments]);
 
   const returnedReferrals = referralsData?.data ?? [];
+  // The search box filters the cards by patient, diagnosis, status or reference code.
+  const visibleReferrals = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return returnedReferrals;
+    return returnedReferrals.filter(
+      (r) =>
+        matchesRef(r.id, searchQuery) ||
+        [r.patient_first_name, r.patient_middle_name, r.patient_last_name, r.diagnosis, r.department, r.status]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+          .includes(q),
+    );
+  }, [returnedReferrals, searchQuery]);
 
   // Auto-select first
   useEffect(() => {
@@ -327,7 +343,7 @@ const ReferralReview = () => {
         <div className="relative w-full max-w-md">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search referrals, patients, or status..."
+            placeholder="Search patient, status or reference (Ref 7F3A…)"
             className="pl-10 h-11 rounded-xl bg-muted/50 border-border/50 focus:bg-background transition-all"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -362,7 +378,10 @@ const ReferralReview = () => {
         ) : (
           <ScrollArea className="w-full whitespace-nowrap">
             <div className="flex w-max space-x-4 pb-4 px-1">
-              {returnedReferrals.map((r) => (
+              {visibleReferrals.length === 0 && (
+                <p className="py-6 text-sm text-muted-foreground">No returned referral matches “{searchQuery}”.</p>
+              )}
+              {visibleReferrals.map((r) => (
                 <Card
                   key={r.id}
                   onClick={() => setSelectedId(r.id)}
@@ -389,7 +408,7 @@ const ReferralReview = () => {
                         </h3>
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
-                            #REF-{r.id.slice(0, 8)}
+                            {formatRef(r.id)}
                           </span>
                         </div>
                       </div>

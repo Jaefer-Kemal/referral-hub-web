@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyIdButton } from "@/components/ui/ref-code";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -148,9 +149,7 @@ export function SystemAdminUsersTable({
                           <p className="text-xs text-muted-foreground">
                             {user.email}
                           </p>
-                          <p className="text-xs text-muted-foreground">
-                            ID: {user.id}
-                          </p>
+                          <CopyIdButton id={user.id} />
                         </div>
                       </div>
                     </TableCell>

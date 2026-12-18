@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyIdButton } from "@/components/ui/ref-code";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   Layers,
@@ -509,9 +510,7 @@ export function DepartmentManagement() {
                         <p className="font-medium text-foreground">
                           {department.name}
                         </p>
-                        <p className="text-xs text-muted-foreground">
-                          ID: {department.id}
-                        </p>
+                        <CopyIdButton id={department.id} />
                       </div>
                     </TableCell>
                     <TableCell className="px-6 py-4 text-sm text-muted-foreground">

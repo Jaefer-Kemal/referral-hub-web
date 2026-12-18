@@ -1,5 +1,6 @@
 'use client';
 
+import { RefCode } from "@/components/ui/ref-code";
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -753,13 +754,8 @@ function TriageRow({ patient }: { patient: TriageListItem }) {
         <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
           <Building2 className="h-3 w-3" />
           {patient.department_name || '—'}
-          {patient.queue_id ? (
-            <span
-              className="ml-2 cursor-help font-mono text-xs opacity-60"
-              title={`Audit ID: ${patient.queue_id}`}
-            >
-              #{patient.queue_id.slice(0, 6)}
-            </span>
+          {patient.referral_id ? (
+            <RefCode id={patient.referral_id} className="ml-2 text-xs opacity-70" />
           ) : null}
         </div>
       </td>

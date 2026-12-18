@@ -1,3 +1,4 @@
+import { RefCode } from "@/components/ui/ref-code";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -89,8 +90,8 @@ export function ReferralDetailsModal({ open, onOpenChange, referralId }: Referra
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-xs font-bold text-slate-500">Referral ID</p>
-                    <p className="text-sm font-bold text-slate-900 font-mono">{data.referral_id || data.id}</p>
+                    <p className="text-xs font-bold text-slate-500">Reference</p>
+                    <p className="text-sm font-bold text-slate-900"><RefCode id={data.referral_id || data.id} /></p>
                   </div>
                   <div>
                     <p className="text-xs font-bold text-slate-500">Status</p>

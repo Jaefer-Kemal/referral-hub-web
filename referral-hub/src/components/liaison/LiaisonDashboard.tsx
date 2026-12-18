@@ -1,5 +1,6 @@
 "use client";
 
+import { matchesRef } from "@/lib/shortRef";
 import { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -120,6 +121,7 @@ function matchesSearch(referral: ReferralListItem, query: string) {
   const diagnosis = (referral.diagnosis ?? "").toLowerCase();
   const status = statusLabel(referral.status).toLowerCase();
   return (
+    matchesRef(referral.id, query) ||
     patient.includes(q) ||
     departmentName.includes(q) ||
     diagnosis.includes(q) ||

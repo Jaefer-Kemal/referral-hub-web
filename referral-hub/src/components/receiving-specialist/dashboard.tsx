@@ -1,4 +1,5 @@
 "use client";
+import { matchesRef } from "@/lib/shortRef";
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ export default function Dashboard() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return referrals;
     return referrals.filter((r) =>
+      matchesRef(r.id, searchQuery) ||
       [r.patient_first_name, r.patient_middle_name, r.patient_last_name, r.diagnosis, r.department, statusLabel(r.status), urgencyLabel(r.condition_at_referral)]
         .filter(Boolean)
         .join(" ")
@@ -85,7 +87,7 @@ export default function Dashboard() {
             <Input
               type="search"
               aria-label="Search incoming referrals"
-              placeholder="Search patient, diagnosis or status"
+              placeholder="Search patient, diagnosis, status or Ref code"
               className="h-9 bg-background pl-8"
               value={searchQuery}
               onChange={(e) => {

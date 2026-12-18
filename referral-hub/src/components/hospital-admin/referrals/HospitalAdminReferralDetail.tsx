@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyIdButton, RefCode } from "@/components/ui/ref-code";
 import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -50,7 +51,10 @@ export function HospitalAdminReferralDetail({ referralId }: { referralId: string
         </Link>
         <div>
           <h1 className="text-2xl font-bold">Referral details</h1>
-          <p className="text-sm text-muted-foreground">ID: {referral.id}</p>
+          <p className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            <RefCode id={referral.id} />
+            <CopyIdButton id={referral.id} />
+          </p>
         </div>
       </div>
 

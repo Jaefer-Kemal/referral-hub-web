@@ -1,5 +1,6 @@
 "use client";
 
+import { formatRef } from "@/lib/shortRef";
 import Link from "next/link";
 import {
   type OnChangeFn,
@@ -90,7 +91,7 @@ export function HospitalReferralLogTable({
                       href={`/hospital-admin/referrals/${entry.referral_id}`}
                       className="font-mono text-xs text-primary hover:underline"
                     >
-                      {entry.referral_id.slice(0, 8)}…
+                      {formatRef(entry.referral_id)}
                     </Link>
                   </TableCell>
                   <TableCell>
@@ -103,7 +104,7 @@ export function HospitalReferralLogTable({
                     </div>
                   </TableCell>
                   <TableCell className="font-mono text-xs text-muted-foreground">
-                    {entry.changed_by_id.slice(0, 8)}…
+                    Staff member
                   </TableCell>
                   <TableCell>{entry.role || "—"}</TableCell>
                   <TableCell className="text-sm text-muted-foreground whitespace-nowrap">

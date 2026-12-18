@@ -1,4 +1,5 @@
 'use client'
+import { RefCode } from "@/components/ui/ref-code";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -217,6 +218,7 @@ const ReferralDetail = ({
                   {patientName || "Referral"}
                 </h1>
                 <StatusBadge status={referral.status} />
+                <RefCode id={referral.id} className="text-sm text-muted-foreground" />
                 <PriorityIndicator
                   severity={severity}
                 />

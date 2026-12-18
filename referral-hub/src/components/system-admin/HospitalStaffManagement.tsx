@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyIdButton } from "@/components/ui/ref-code";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -299,7 +300,7 @@ export function HospitalStaffManagement() {
               {selectedHospital?.region
                 ? `${selectedHospital.region} • `
                 : ""}
-              ID: {selectedHospitalId}
+              <CopyIdButton id={selectedHospitalId} />
             </p>
           </div>
         </div>

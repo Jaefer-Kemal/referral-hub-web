@@ -1,4 +1,5 @@
 "use client";
+import { RefCode } from "@/components/ui/ref-code";
 import { IS_DEMO } from "@/lib/demo";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -383,6 +384,9 @@ export function ReferralDetailView({ referral_id }: ReferralDetailViewProps) {
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
             {[referral.patient?.first_name, referral.patient?.last_name].filter(Boolean).join(" ") || "Referral"}
           </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            <RefCode id={referral.id} />
+          </p>
           <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1.5">
             <DoctorIcon className="h-4 w-4" />
             Submitted by:

@@ -1,5 +1,6 @@
 "use client";
 
+import { RefCode } from "@/components/ui/ref-code";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import {
@@ -44,7 +45,7 @@ function DepartmentName({
     <span className="truncate">
       {department?.name?.trim() ||
         fallback?.trim() ||
-        id.slice(0, 8) + "…"}
+        "Department"}
     </span>
   );
 }
@@ -180,6 +181,7 @@ export function ReferralTable({
                           <span className="text-sm font-medium text-foreground leading-tight">
                             {fullName || "Unknown Patient"}
                           </span>
+                          <RefCode id={ref.id} className="text-xs text-muted-foreground" />
                           {/* On phones the other columns are hidden, so the essentials sit under the name. */}
                           <span className="sm:hidden mt-1 text-xs text-muted-foreground line-clamp-2">
                             {ref.diagnosis || "—"}

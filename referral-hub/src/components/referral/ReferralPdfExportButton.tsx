@@ -1,5 +1,6 @@
 'use client'
 
+import { formatRef, shortRef } from "@/lib/shortRef";
 import {
   Document,
   Link,
@@ -201,12 +202,12 @@ function ReferralPdfDocument({
   const isEmergency = form?.reason_for_referral_category === "EMERGENCY";
 
   return (
-    <Document title={`Referral-${referral.id.slice(0, 8)}`}>
+    <Document title={`Referral-${shortRef(referral.id)}`}>
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
           <Text style={styles.title}>Referral Details</Text>
           <Text style={styles.subtitle}>
-            Referral #{referral.id.slice(0, 8)} · Submitted {formatDateTime(referral.created_at)}
+            {formatRef(referral.id)} · Submitted {formatDateTime(referral.created_at)}
           </Text>
           <View style={styles.badgeRow}>
             <Text style={styles.badge}>Status: {humanize(referral.status)}</Text>
@@ -331,7 +332,7 @@ export default function ReferralPdfExportButton(props: ReferralPdfExportButtonPr
   return (
     <PDFDownloadLink
       document={<ReferralPdfDocument {...props} />}
-      fileName={`Referral-${props.referral.id.slice(0, 8)}.pdf`}
+      fileName={`Referral-${shortRef(props.referral.id)}.pdf`}
       className="inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
     >
       {({ loading }) => (loading ? "Preparing PDF..." : "Export to PDF")}

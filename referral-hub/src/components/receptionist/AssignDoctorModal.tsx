@@ -1,3 +1,4 @@
+import { RefCode } from "@/components/ui/ref-code";
 import { useState, useEffect, useMemo } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -122,8 +123,8 @@ export function AssignDoctorModal({ open, onOpenChange, referralId }: AssignDoct
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-500">Referral ID</p>
-                  <p className="font-semibold text-slate-900">{referral.referral_id}</p>
+                  <p className="text-xs font-bold text-slate-500">Reference</p>
+                  <p className="font-semibold text-slate-900"><RefCode id={referral.referral_id} /></p>
                 </div>
                 {referralDepartmentName && (
                   <div className="sm:col-span-2">

@@ -1,5 +1,6 @@
 'use client';
 
+import { CopyIdButton } from "@/components/ui/ref-code";
 import React, { useState } from 'react';
 import { useGetUserByIdQuery } from '@/features/users/usersApi';
 import type { UserProfile } from '@/types/user';
@@ -108,7 +109,7 @@ export function AuditLogUserCell({ userId }: AuditLogUserCellProps) {
               <dl className="grid gap-2 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground shrink-0">User ID</dt>
-                  <dd className="font-mono text-xs text-right break-all">{user.id}</dd>
+                  <dd className="text-right"><CopyIdButton id={user.id} /></dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground shrink-0">National ID</dt>
